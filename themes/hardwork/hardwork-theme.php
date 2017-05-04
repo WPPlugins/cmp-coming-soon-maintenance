@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html <?php language_attributes(); ?>>
+    <head>
+    	<meta charset="<?php bloginfo( 'charset' ); ?>">
+    	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- SEO -->
+        <meta name="description" content="<?php echo esc_attr( stripslashes(get_option('niteoCS_descr', 'Just another Coming Soon Page')) ); ?>">
+        <title><?php echo esc_html( stripslashes(get_option('niteoCS_title', get_bloginfo('name').' Coming soon!')) ); ?></title>
+
+        <?php
+        // get saved style options 
+        $ver = '1.5';
+        $font_color = get_option('niteoCS_font_color[hardwork]', '#ffffff');
+        $background_color = get_option('niteoCS_overlay_color[hardwork]', '#000000');
+        $background_opa   = get_option('niteoCS_overlay_opacity[hardwork]', '0.5');
+        $heading_font   = get_option('niteoCS_font_headings', 'Playfair Display');
+        $content_font   = get_option('niteoCS_font_content', 'Raleway');
+        // get saved content options 
+        $logo_id        = get_option('niteoCS_logo_id');
+        $niteoCS_banner = get_option('niteoCS_banner', '2');
+        $unplash_feed   = get_option('niteoCS_unsplash_feed', '0');
+        $social_title   = get_option('niteoCS_soc_title', 'GET SOCIAL WITH US');
+        $body_title     = get_option('niteoCS_body_title', 'SOMETHING IS HAPPENING!');
+        $body           = get_option('niteoCS_body');
+
+        // override options if theme preview isset
+        if ( isset( $theme_preview ) && $theme_preview == 'hardwork' ) {
+            $heading_font  = 'Playfair Display';
+            $content_font  ='Raleway';
+            $logo_id        = '8';
+            $niteoCS_banner = '2';
+            $body_title = 'We will be back soon!';
+            $body = '<p>Everti labores cu sea, ea eam choro semper, usu an quot vocibus euripidis. An vis porro insolens, ea graeci vulputate qui. Qui vidisse evertitur et, ea vis habemus fabellas. Everti labores cu sea, ea eam choro semper, usu an quot vocibus euripidis. An vis porro insolens, ea graeci vulputate qui. Qui vidisse evertitur et, ea vis habemus fabellas.</p>';
+
+        }
+
+        if ( $heading_font == 'custom' ) {
+            $heading_font = get_option('niteoCS_font_headings_custom');
+        }
+
+        if ( $content_font == 'custom' ) {
+            $content_font = get_option('niteoCS_font_content_custom');
+        }
+
+        // migrade social media to new option after update 1.4.0
+        if ( !get_option('niteoCS_socialmedia') ) {
+            $social_media           = array('facebook', 'google-plus', 'twitter', 'instagram', 'skype', '500px', 'deviantart', 'behance', 'dribbble', 'pinterest', 'linkedin', 'tumblr', 'youtube', 'vimeo', 'flickr', 'vk','envelope-o');
+            $i = 0;
+            $new_socials  = array();
+            foreach ( $social_media as $social ) {
+                
+                $social_field = get_option('niteoCS_'.$social);
+
+                $new_socials[$i]['name']    = $social;
+                $new_socials[$i]['url']     = $social_field;
+                $new_socials[$i]['active']  = '1';
+                $new_socials[$i]['hidden']  = $social_field ? '0' : '1';
+                $new_socials[$i]['order']   = $i;
+                $i++;
+
+            }
+            $socialmedia = $new_socials;
+        } else {
+            $socialmedia = stripslashes(get_option('niteoCS_socialmedia'));
+            $socialmedia = json_decode($socialmedia, true);
+        }
+    
+        foreach ($socialmedia as $social) {
+
+            if ( $social['hidden'] == '0' && $social['active'] == '1') {
+                $enable_social = true;
+                break;
+            } else {
+                $enable_social = false; 
+            } 
+        }
+
+        if ( get_option( 'blog_public' ) == 0 ) {
+            echo "<meta name='robots' content='noindex,nofollow' />";
+        } ?>
+        
+        <?php
+        if (  $enable_social === true ) { ?>
+            <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+            <?php
+        } ?>
+        <link rel="stylesheet" href="<?php echo plugin_dir_url( dirname( __FILE__ ) ) . 'hardwork/style.css?ver='.$ver ;?>" type="text/css" media="all"></link>
+
+        <link href="https://fonts.googleapis.com/css?family=<?php echo esc_attr(str_replace(' ', '+', $heading_font));?>|<?php echo esc_attr(str_replace(' ', '+', $content_font));?>:400,400i,700" rel="stylesheet">
+
+        <?php wp_site_icon();?>
+        
+        <style>
+            body,input {font-family:'<?php echo esc_attr($content_font);?>', 'sans-serif';color:<?php echo esc_attr( $font_color ); ?>;}
+            
+            <?php 
+                if ( get_option( 'niteoCS_overlay_checkbox[hardwork]', '1' ) == 1 ) { ?>
+                #background-color {background-color:<?php echo esc_attr( $background_color ); ?>;opacity:<?php echo esc_attr( $background_opa ); ?>;}
+                .social-list{background-color: <?php echo esc_attr( $background_social ); ?>;}
+                <?php 
+            } ?>
+            a{color:<?php echo esc_attr( $font_color ); ?>;}
+            h1,h2,h3,h4,h5,h6 {font-family:'<?php echo esc_attr($heading_font);?>', 'sans-serif';}
+        </style>
+
+        <?php 
+        // custom CSS
+        if ( get_option('niteoCS_custom_css', '') !== '' ) { ?>
+            <!-- custom CSS -->
+            <style>
+            <?php 
+
+            echo stripslashes(wp_filter_nohtml_kses(get_option('niteoCS_custom_css'))); ?> 
+            </style> 
+            <?php
+        } 
+
+        // GOOGLE ANALYTICS
+        if ( get_option('niteoCS_analytics', '') !== '' ) { ?>
+            <!-- Google analytics code -->
+            <script>
+              (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+              (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+              m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+              })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+              ga('create', '<?php echo esc_attr(get_option('niteoCS_analytics'));?>', 'auto');
+              ga('send', 'pageview');
+
+            </script>
+            <?php 
+        } ?>
+
+    </head>
+
+    <?php 
+
+    if ( $heading_font == 'custom' ) {
+        $heading_font = str_replace(' ', '+', get_option('niteoCS_font_headings_custom'));
+    }
+
+    if ( $content_font == 'custom' ) {
+        $content_font = str_replace(' ', '+', get_option('niteoCS_font_content_custom'));
+    }
+    // check for mobile/desktop and determine image size
+    if (preg_match("/(android|avantgo|blackberry|bolt|boost|cricket|docomo|fone|hiptop|mini|mobi|palm|phone|pie|tablet|up\.browser|up\.link|webos|wos)/i", $_SERVER["HTTP_USER_AGENT"])) {
+        $size = 'large';
+    } else {
+        $size = 'full';
+    }
+    // get logo
+    if ( $logo_id != '' ) {
+        $logo_url = wp_get_attachment_image_src( $logo_id, $size);
+    }
+
+    switch ($niteoCS_banner) {
+        // custom media
+        case '0':
+            $banner_id = get_option('niteoCS_banner_id');
+            $background_class = 'image';
+            if ( $banner_id != '' ) {
+                $banner_ids = explode(',', $banner_id);
+                $banner_url = wp_get_attachment_image_src( $banner_ids[mt_rand(0, count( $banner_ids ) - 1)], $size);
+                if ( isset($banner_url[0]) ) {
+                    $banner_url = $banner_url[0];
+                }
+
+            } else {
+                // set construct img
+                $banner_url = plugin_dir_url( dirname( __FILE__ ) ) . 'hardwork/img/hardwork_banner_'.$size.'.jpg';
+            }
+            break;
+
+        case '1':
+            // unsplash
+            $background_class = 'image';
+            switch ( $unplash_feed ) {
+                // SINGLE IMAGE
+                case '0':
+                    $params = array('feed' => '0', 'url' => get_option('niteoCS_unsplash_0', '') );
+                    $banner_url = $this->niteo_unsplash(  $params );
+                    break;
+                // category random
+                case '1':
+                    $params = array('feed' => '1', 'cat' => get_option('niteoCS_unsplash_category'), 'custom_str' => get_option('niteoCS_cat_keyword', '') );
+                    $banner_url = $this->niteo_unsplash(  $params );
+                    break;
+                // collection
+                case '2':
+                    $params = array('feed' => '2', 'url' => get_option('niteoCS_unsplash_2', '') );
+                    $banner_url = $this->niteo_unsplash(  $params );
+                    break;
+                // random photo
+                case '3':
+                    $params = array('feed' => '3', 'url' => get_option('niteoCS_unsplash_3', ''), 'cat' => get_option('niteoCS_unsplash_feat', '0') );
+                    $banner_url = $this->niteo_unsplash(  $params );
+                    break;
+
+                default:
+                    break;
+            }
+
+            break;
+
+        case '2':
+            // default image
+            $background_class = 'image';
+            $banner_url = plugin_dir_url( dirname( __FILE__ ) ) . 'hardwork/img/hardwork_banner_'.$size.'.jpg';
+            break;
+
+        case '3':
+            // Pattern
+            $background_class = 'pattern';
+            $niteoCS_banner_pattern = get_option('niteoCS_banner_pattern', 'sakura');
+
+            if ($niteoCS_banner_pattern != 'custom') {
+                $banner_url = str_replace('themes', '', plugin_dir_url( dirname( __FILE__ ) )) . 'img/patterns/'.esc_attr($niteoCS_banner_pattern).'.png';
+            } else {
+                $banner_url = get_option('niteoCS_banner_pattern_custom');
+            }
+            
+            break;
+        case '4':
+            // Pattern
+            $background_class = 'color';
+            $banner_url = '';
+            $niteoCS_banner_color = get_option('niteoCS_banner_color', '#bdc3c7');
+            echo '<style>#background-image.color{background-color:'.esc_attr($niteoCS_banner_color).';}</style>';
+            break;
+            
+        default:
+            break;
+    }
+    ?>
+
+    <body id="body">
+        <?php 
+        // if banner is unsplash
+        if ( $niteoCS_banner == 1 ) { ?>
+            <script>
+                var screenWidth = Math.round(screen.width*window.devicePixelRatio);
+                var screenHeight = screenWidth / 1.77777;
+                screenHeight = screenHeight.toFixed(0);
+
+                var banner = '<div id="background-wrapper"><div id="background-image" style="background-image:url(\'<?php echo esc_url( $banner_url ); ?>\')"></div><div id="background-color"></div></div>'; 
+                banner = banner.replace('WIDTHxHEIGHT', screenWidth + 'x' + screenHeight);
+                document.getElementById('body').innerHTML = banner;
+            </script>
+            <?php
+
+        } else { ?>
+            <div id="background-wrapper">
+                <div id="background-image" class="<?php echo esc_attr($background_class);?>" style="background-image:url('<?php echo esc_url( $banner_url ); ?>')"></div>
+                <div id="background-color"></div>
+            </div>
+            <?php 
+        }
+        ?>
+
+        <section class="section section-body">
+            <?php 
+                if ( isset($logo_url[0]) ) { ?>
+                <div class="logo-wrapper">
+                    <img src="<?php echo esc_url( $logo_url[0] ); ?>" alt="logo">
+                </div>
+                <?php 
+            } 
+
+            if ( $body_title != '' ) { ?>
+                <h2><?php echo esc_html( $body_title );?></h2>
+                <?php    
+            } 
+
+            echo apply_filters('the_content', stripslashes($body));?>        
+            
+         </section>
+
+        <?php 
+        if ( $enable_social === true ) { 
+
+            //sort array by hidden, then order key
+            function sort_social($a, $b){
+                if ( $a['hidden'] == $b['hidden'] ) {
+                    if( $a['order'] == $b['order'] ) {
+                        return 0;
+                    }
+                    return $a['order'] < $b['order'] ? -1 : 1;
+                } else {
+                     return $a['hidden'] > $b['hidden'] ? 1 : -1;
+                }
+             }
+            uasort($socialmedia  , 'sort_social'); ?>
+
+            <section class="section section-social">
+       
+                <ul class="social-list">
+                <?php
+                foreach ( $socialmedia as $social ) {
+                    if ($social['active'] == '1' && $social['hidden'] == '0') {
+                        if ( $social['name'] == 'envelope-o' ) {
+                            echo '<li><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank"><i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+
+                        } else {
+                            echo '<li><a href="'.esc_url($social['url']).'" target="top"><i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                        }
+                    }
+
+                } //end foreach ?>
+                </ul>
+            </section>
+        <?php
+        } ?>
+
+
+    </body>
+
+</html>

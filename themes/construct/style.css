@@ -1,0 +1,76 @@
+/*
+Theme Name: Construct
+Theme URI: http://cmp.niteo.cz/?cmp_preview=true&theme=construct
+Author: Niteo
+Author URI: http://niteo.cz/
+Version: 1.5
+Description: Premium Theme for CMP Coming Soon & Maintenance plugin
+Text Domain: niteo
+
+Normalizing styles have been helped along thanks to the fine work of
+Nicolas Gallagher and Jonathan Neal http://necolas.github.com/normaalize.css/
+*/
+
+body{margin:0;}
+:focus {outline:none;}
+h1,h2,h3,h4,h5,h6{font-weight: 400;font-size:2em;}
+.section {padding: 50px 2em;text-align: center;position: relative;}
+.section-logo {max-width: 500px; margin: 0 auto;}
+.section-logo img {max-width: 100%;}
+.section-banner{height: 300px;}
+.section-body p{width:70%;max-width: 900px;margin:1em auto;}
+.section-social{background-color: #f8f8f8;}
+.section-footer{background-color: #2a2829;color:#a3a1a2;padding: 1em;}
+.banner{position: absolute;top: 0;right: 0;bottom: 0;left: 0;background-attachment: fixed;background-position: center center;background-repeat: no-repeat;background-size: cover;}
+.banner.pattern{background-size: initial; background-repeat: repeat;}
+.social-list{padding:0;margin-bottom: 0;}
+.social-list li{list-style: none;display: inline-block;    padding: 0 5px;}
+.section-body form{max-width: 400px;margin: 0 auto;margin-top: 70px;margin-bottom: 30px;text-align:left;}
+.section-body form br {display: none;}
+label {display: block;}
+input[type="email"] {width:280px;background-color: #f8f8f8;text-indent: 15px;font-style: italic;border: 1px solid #dcdcdc; border-top-left-radius:5px;border-bottom-left-radius:5px;}
+input[type="submit"] {padding: 0;margin-left:-7px;width: 120px;color: white;font-weight:700;border: none;border-top-right-radius:5px;border-bottom-right-radius:5px;letter-spacing: 1px;cursor:pointer;}
+input[type="email"],
+input[type="submit"] {display: inline-block;line-height: 4em;height: 4em;box-sizing: border-box;vertical-align: middle;}
+.social-list a{display: block;height: 3em;width: 3em;line-height: 3em;background: transparent;-webkit-transition: background 300ms linear;-o-transition: background 300ms linear;transition: background 300ms linear;border-radius: 5px;} 
+.social-list i{font-size: 2em;-webkit-transition: all 300ms linear;-o-transition: all 300ms linear;transition: all 300ms linear;vertical-align: middle;}
+.social-list a:hover i {-webkit-animation: spin 300ms linear;-moz-animation: spin 300ms linear;animation: spin 300ms linear;color:#fff;}
+/* contact form 7 */
+.wpcf7 .screen-reader-response, .wpcf7 .wpcf7-validation-errors {display: none;}
+.wpcf7 .wpcf7-form-control-wrap {position: relative;}
+.wpcf7-form .wpcf7-not-valid-tip {position: absolute;bottom: -3em;left: 15px;right: -100px;text-align: left;}
+/* scrollbar */
+::-webkit-scrollbar {
+    width:9px;
+}
+::-webkit-scrollbar-thumb {
+    background:rgba(0,0,0,0.8);
+    border:none;
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+    border-top-left-radius:0;
+    border-top-right-radius:0;
+}
+::-webkit-scrollbar-track {
+    background:rgba(170,170,170,0.8);
+}            @-moz-keyframes spin {
+    from { -moz-transform: rotate(0deg); }
+    to { -moz-transform: rotate(360deg); }
+}
+@-webkit-keyframes spin {
+    from { -webkit-transform: rotate(0deg); }
+    to { -webkit-transform: rotate(360deg); }
+}
+@keyframes spin {
+    from {transform:rotate(0deg);}
+    to {transform:rotate(360deg);}
+}
+
+@media only screen and (max-width : 480px) {
+    .section {padding: 20px 10px;}
+    input[type="email"],
+    input[type="submit"] {line-height: 3em;height: 3em;}
+    input[type="email"] {width: 70%;}
+    input[type="submit"] {width: 30%;}
+    .section-body p {width:90%;}
+}
