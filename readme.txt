@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 2.9
+Stable tag: 2.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,11 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Everyone loves supports and great feedback! If you find our plugin helpful, you can go to wordpress.org and rate it! alternatively you can click on Donate button :)</p>
 
 == Changelog ==
+<h4>CMP 2.9.1 - 02-Nov-18 - bug fix</h4>
+<ul>
+	<li>Resolved Javascript error after upgrade.</li>
+</ul>
+
 <h4>CMP 2.9 - 02-Nov-18 - New features</h4>
 <ul>
 	<li>Added SEO Image Settings to SEO Settings.</li>

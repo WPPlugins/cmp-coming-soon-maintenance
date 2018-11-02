@@ -231,7 +231,7 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 	if ( isset($_POST['niteoCS_seo_visibility']) ) {
 		update_option('niteoCS_seo_visibility', '0');
 	} else {
-		update_option('niteoCS_seo_visibility', $this->sanitize_checkbox( $_POST['niteoCS_seo_visibility'] ));
+		update_option('niteoCS_seo_visibility', '1');
 	}
 
 	if ( isset($_POST['niteoCS_seo_nocache']) ) {
