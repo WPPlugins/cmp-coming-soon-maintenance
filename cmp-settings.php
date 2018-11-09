@@ -1206,7 +1206,7 @@ add_thickbox();
 
 							<p class="analytics-switch other">
 								<label for="niteoCS_analytics_other"><?php _e('Insert your Analytics Javascript code without script tags.', 'cmp-coming-soon-maintenance');?></label><br>
-								<textare a name="niteoCS_analytics_other" rows="5" class="code"><?php echo stripslashes( esc_js( $niteoCS_analytics_other ) ); ?></textarea>
+								<textarea name="niteoCS_analytics_other" rows="5" class="code"><?php echo stripslashes( esc_js( $niteoCS_analytics_other ) ); ?></textarea>
 							</p>
 						</fieldset>
 					</td>
@@ -1220,13 +1220,11 @@ add_thickbox();
 
 		<div class="table-wrapper-css custom_css">
 			<h3><?php _e('Enter Custom CSS', 'cmp-coming-soon-maintenance');?></h3>
-			
 
 			<textarea name="niteoCS_custom_css" rows="20" id="niteoCS_custom_css" class="code"><?php echo esc_attr( $niteoCS_custom_css ); ?></textarea>
 
-            <p class="cmp-submit">
-                <input type="submit" name="submit" class="button cmp-button submit" value="Save All Changes"/>
-            </p>
+            <?php echo $this->render_settings->submit(); ?>
+            
 		</div>
 
 	</div> <!-- <div class="cmp-settings-wrapper"> -->

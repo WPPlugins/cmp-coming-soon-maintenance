@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cmp-coming-soon-maintenance\n"
-"POT-Creation-Date: 2018-08-03 11:48+0200\n"
-"PO-Revision-Date: 2018-08-03 11:48+0200\n"
+"POT-Creation-Date: 2018-11-09 11:54+0100\n"
+"PO-Revision-Date: 2018-11-09 11:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: Niteothemes <info@niteothemes.com>\n"
 "Language: en\n"
@@ -16,34 +16,34 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: cmp-advanced.php:156
+#: cmp-advanced.php:157
 msgid "CMP Page Whitelist and Blacklist Settings"
 msgstr ""
 
-#: cmp-advanced.php:164 cmp-advanced.php:333
+#: cmp-advanced.php:165 cmp-advanced.php:334
 msgid "Whitelist Settings"
 msgstr ""
 
-#: cmp-advanced.php:169
+#: cmp-advanced.php:170
 msgid "Page Whitelist"
 msgstr ""
 
-#: cmp-advanced.php:175
+#: cmp-advanced.php:176
 msgid "Page Blacklist"
 msgstr ""
 
-#: cmp-advanced.php:181 cmp-advanced.php:344 cmp-settings.php:1054
-#: cmp-settings.php:1055 inc/settings/settings-background.php:391
+#: cmp-advanced.php:182 cmp-advanced.php:345 cmp-settings.php:1178
+#: cmp-settings.php:1179 inc/settings/settings-background.php:358
 #: inc/settings/settings-contact_form-disabled.php:24
 #: inc/settings/settings-contact_form.php:46
 #: inc/settings/settings-counter-disabled.php:19
-#: inc/settings/settings-counter.php:68
+#: inc/settings/settings-counter.php:56
 #: inc/settings/settings-footer-disabled.php:6
 #: inc/settings/settings-logo-disabled.php:28
 #: inc/settings/settings-logo-disabled.php:29 inc/settings/settings-logo.php:28
 #: inc/settings/settings-logo.php:29
 #: inc/settings/settings-slider-disabled.php:22
-#: inc/settings/settings-slider.php:59
+#: inc/settings/settings-slider.php:52
 #: inc/settings/settings-special_effects-disabled.php:24
 #: inc/settings/settings-special_effects.php:36
 #: inc/settings/settings-special_effects.php:45
@@ -52,30 +52,30 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: cmp-advanced.php:190
+#: cmp-advanced.php:191
 msgid ""
 "CMP Whitelist - Select the specific page(s) to display CMP Landing Page."
 msgstr ""
 
-#: cmp-advanced.php:192 cmp-advanced.php:207
+#: cmp-advanced.php:193 cmp-advanced.php:208
 msgid "Homepage"
 msgstr ""
 
-#: cmp-advanced.php:200
+#: cmp-advanced.php:201
 msgid ""
 "By default CMP is enabled on all pages. Leave this field empty to use "
 "default settings."
 msgstr ""
 
-#: cmp-advanced.php:205
+#: cmp-advanced.php:206
 msgid "CMP Blacklist - Select the pages to NOT display CMP landing page."
 msgstr ""
 
-#: cmp-advanced.php:215
+#: cmp-advanced.php:216
 msgid "If you want to exclude some pages from CMP you can select them here."
 msgstr ""
 
-#: cmp-advanced.php:219
+#: cmp-advanced.php:220
 msgid ""
 "CMP landing page is displayed on all pages by default. You can enable Page "
 "Whitelist to display CMP only on specific page(s) or Page Blacklist to "
@@ -83,54 +83,54 @@ msgid ""
 "Page Blacklist here."
 msgstr ""
 
-#: cmp-advanced.php:233
+#: cmp-advanced.php:234
 msgid "CMP User Roles Settings"
 msgstr ""
 
-#: cmp-advanced.php:240
+#: cmp-advanced.php:241
 msgid "User Roles Settings"
 msgstr ""
 
-#: cmp-advanced.php:244
+#: cmp-advanced.php:245
 msgid "Bypass User Roles"
 msgstr ""
 
-#: cmp-advanced.php:252
+#: cmp-advanced.php:253
 msgid "Select User Roles to bypass CMP landing page."
 msgstr ""
 
-#: cmp-advanced.php:271
+#: cmp-advanced.php:272
 msgid "Administrator role always bypass CMP by default."
 msgstr ""
 
-#: cmp-advanced.php:282 cmp-advanced.php:286
+#: cmp-advanced.php:283 cmp-advanced.php:287
 msgid "Top Bar Switch Access"
 msgstr ""
 
-#: cmp-advanced.php:294
+#: cmp-advanced.php:295
 msgid "Select User Roles which can access Top Bar CMP switch mode."
 msgstr ""
 
-#: cmp-advanced.php:311
+#: cmp-advanced.php:312
 msgid "Administrator role can always access Top Bar Switch."
 msgstr ""
 
-#: cmp-advanced.php:325
+#: cmp-advanced.php:326
 msgid "CMP Bypass URL"
 msgstr ""
 
-#: cmp-advanced.php:338 inc/settings/settings-counter-disabled.php:13
-#: inc/settings/settings-counter.php:62
+#: cmp-advanced.php:339 inc/settings/settings-counter-disabled.php:13
+#: inc/settings/settings-counter.php:50
 #: inc/settings/settings-slider-disabled.php:16
-#: inc/settings/settings-slider.php:53
+#: inc/settings/settings-slider.php:46
 msgid "Enabled"
 msgstr ""
 
-#: cmp-advanced.php:355
+#: cmp-advanced.php:356
 msgid "Bypass URL"
 msgstr ""
 
-#: cmp-advanced.php:358
+#: cmp-advanced.php:359
 msgid ""
 "You can use this URL to bypass CMP maintenance page. Once you access your "
 "website with this URL, CMP Cookie will be set with default expiration of 2 "
@@ -138,33 +138,33 @@ msgid ""
 "URL."
 msgstr ""
 
-#: cmp-advanced.php:360
+#: cmp-advanced.php:361
 msgid "Set Bypass Passphrase"
 msgstr ""
 
-#: cmp-advanced.php:363
+#: cmp-advanced.php:364
 msgid ""
 "You can use passphrase which contains letters, numbers, underscores or "
 "dashes only."
 msgstr ""
 
-#: cmp-advanced.php:365
+#: cmp-advanced.php:366
 msgid "Set bypass cookie Expiration Time in seconds"
 msgstr ""
 
-#: cmp-advanced.php:368
+#: cmp-advanced.php:369
 msgid ""
 "You can set custom Bypass CMP Cookie expiration time in seconds (1hour = "
 "3600). Default expiration time is 2 days (172800)."
 msgstr ""
 
-#: cmp-advanced.php:370
+#: cmp-advanced.php:371
 msgid ""
 "Please note this solution is using browser cookies which might not work "
 "correctly if you are using caching plugins."
 msgstr ""
 
-#: cmp-advanced.php:374
+#: cmp-advanced.php:375
 msgid ""
 "You can Enable CMP Bypass where you can set custom URL parameter to bypass "
 "CMP page. You can send this URL to anyone who would like to sneak peak into "
@@ -187,284 +187,338 @@ msgstr ""
 msgid "GET SUPPORT!"
 msgstr ""
 
-#: cmp-settings.php:400
+#: cmp-settings.php:477
 msgid ""
 "JavaScript appears to be disabled in your browser. For this plugin to work "
 "correctly, please enable JavaScript or switch to a more modern browser."
 msgstr ""
 
-#: cmp-settings.php:419
+#: cmp-settings.php:497
 msgid "Settings"
 msgstr ""
 
-#: cmp-settings.php:421
+#: cmp-settings.php:499
 msgid "Global Content"
 msgstr ""
 
-#: cmp-settings.php:423
+#: cmp-settings.php:501
 msgid "Theme Setup"
 msgstr ""
 
-#: cmp-settings.php:425
-msgid "SEO"
+#: cmp-settings.php:503
+msgid "SEO & Analytics"
 msgstr ""
 
-#: cmp-settings.php:427
+#: cmp-settings.php:505
 msgid "Custom CSS"
 msgstr ""
 
-#: cmp-settings.php:429
+#: cmp-settings.php:507
 msgid "Preview"
 msgstr ""
 
-#: cmp-settings.php:438
+#: cmp-settings.php:516
 msgid "General Settings"
 msgstr ""
 
-#: cmp-settings.php:442
+#: cmp-settings.php:520
 msgid "Status"
 msgstr ""
 
-#: cmp-settings.php:456
+#: cmp-settings.php:534
 msgid "Mode"
 msgstr ""
 
-#: cmp-settings.php:461
+#: cmp-settings.php:537
 msgid "Coming Soon & Landing Page"
 msgstr ""
 
-#: cmp-settings.php:462
+#: cmp-settings.php:538
 msgid ""
 "Returns standard 200 HTTP OK response code to indexing robots. Set this "
 "option if you want to use our plugin as \"Coming Soon\" page."
 msgstr ""
 
-#: cmp-settings.php:466
+#: cmp-settings.php:543
 msgid "Maintanance Mode"
 msgstr ""
 
-#: cmp-settings.php:467
+#: cmp-settings.php:544
 msgid ""
 "Returns 503 HTTP Service unavailable code to indexing robots. Set this "
 "option if your site is down due to maintanance and you want to display "
 "Maintanance page."
 msgstr ""
 
-#: cmp-settings.php:471
+#: cmp-settings.php:549
 msgid "Redirect Mode"
 msgstr ""
 
-#: cmp-settings.php:472
+#: cmp-settings.php:550
 msgid ""
 "Choose Redirect Mode if you want to redirect your website to another URL."
 msgstr ""
 
-#: cmp-settings.php:475
+#: cmp-settings.php:553
 msgid "Delay Time in Seconds"
 msgstr ""
 
-#: cmp-settings.php:492
+#: cmp-settings.php:568
 msgid "Available Themes"
 msgstr ""
 
-#: cmp-settings.php:498
+#: cmp-settings.php:574
 msgid "Free Themes"
 msgstr ""
 
-#: cmp-settings.php:531 cmp-settings.php:543 cmp-settings.php:742
+#: cmp-settings.php:611 cmp-settings.php:623 cmp-settings.php:815
 msgid "Active"
 msgstr ""
 
-#: cmp-settings.php:531
+#: cmp-settings.php:611
 msgid "Select"
 msgstr ""
 
-#: cmp-settings.php:534 cmp-settings.php:591
+#: cmp-settings.php:614 cmp-settings.php:671
 msgid "PREVIEW"
 msgstr ""
 
-#: cmp-settings.php:536 cmp-settings.php:593
+#: cmp-settings.php:616 cmp-settings.php:673
 msgid "DETAILS"
 msgstr ""
 
-#: cmp-settings.php:567
+#: cmp-settings.php:647
 msgid "Download more CMP Themes"
 msgstr ""
 
-#: cmp-settings.php:574
+#: cmp-settings.php:654
 msgid "Premium Themes"
 msgstr ""
 
-#: cmp-settings.php:589
-msgid "Get Theme"
+#: cmp-settings.php:669
+#, php-format
+msgid "Get %s"
 msgstr ""
 
-#: cmp-settings.php:619 inc/settings/settings-footer.php:67
+#: cmp-settings.php:699 inc/settings/settings-footer.php:67
 msgid "Content"
 msgstr ""
 
-#: cmp-settings.php:623
+#: cmp-settings.php:703
 msgid "Title"
 msgstr ""
 
-#: cmp-settings.php:626 inc/settings/settings-contact_form.php:62
+#: cmp-settings.php:706 inc/settings/settings-contact_form.php:62
 #: inc/settings/settings-subscribe.php:108
 msgid "Leave empty to disable"
 msgstr ""
 
-#: cmp-settings.php:632
+#: cmp-settings.php:712
 msgid "Message"
 msgstr ""
 
-#: cmp-settings.php:688
+#: cmp-settings.php:761
 msgid "Social Media"
 msgstr ""
 
-#: cmp-settings.php:692
+#: cmp-settings.php:765
 msgid "Social Section Title"
 msgstr ""
 
-#: cmp-settings.php:701
+#: cmp-settings.php:774
 msgid "Social Media Icons"
 msgstr ""
 
-#: cmp-settings.php:703
+#: cmp-settings.php:776
 msgid "Click on Social Icons below to enable Social Media settings."
 msgstr ""
 
-#: cmp-settings.php:721 cmp-settings.php:752
+#: cmp-settings.php:794 cmp-settings.php:827
 msgid "Email Address"
 msgstr ""
 
-#: cmp-settings.php:724 cmp-settings.php:727 cmp-settings.php:764
+#: cmp-settings.php:797 cmp-settings.php:800 cmp-settings.php:839
 msgid "Phone Number"
 msgstr ""
 
-#: cmp-settings.php:742
+#: cmp-settings.php:815
 msgid "Position"
 msgstr ""
 
-#: cmp-settings.php:742
+#: cmp-settings.php:815
 msgid "Website URL"
 msgstr ""
 
-#: cmp-settings.php:768
+#: cmp-settings.php:843
 msgid "Whatsapp Phone Number"
 msgstr ""
 
-#: cmp-settings.php:876
+#: cmp-settings.php:958
 msgid "Customize Fonts"
 msgstr ""
 
-#: cmp-settings.php:880
+#: cmp-settings.php:962
 msgid "Headings Font"
 msgstr ""
 
-#: cmp-settings.php:883
+#: cmp-settings.php:965
 msgid "Font Family from "
 msgstr ""
 
-#: cmp-settings.php:890 cmp-settings.php:939
+#: cmp-settings.php:965
+msgid "Google Fonts"
+msgstr ""
+
+#: cmp-settings.php:972 cmp-settings.php:1020
 msgid "Variant"
 msgstr ""
 
-#: cmp-settings.php:897 cmp-settings.php:946
+#: cmp-settings.php:979 cmp-settings.php:1027
 msgid "Font Size"
 msgstr ""
 
-#: cmp-settings.php:902 cmp-settings.php:951
+#: cmp-settings.php:984 cmp-settings.php:1032
 msgid "Letter Spacing"
 msgstr ""
 
-#: cmp-settings.php:911
+#: cmp-settings.php:993
 msgid "Animation"
 msgstr ""
 
-#: cmp-settings.php:913 cmp-settings.php:966
+#: cmp-settings.php:995 cmp-settings.php:1047
 msgid "No animation"
 msgstr ""
 
-#: cmp-settings.php:914 cmp-settings.php:967
+#: cmp-settings.php:996 cmp-settings.php:1048
 msgid "Fade In Down"
 msgstr ""
 
-#: cmp-settings.php:915 cmp-settings.php:968
+#: cmp-settings.php:997 cmp-settings.php:1049
 msgid "Fade In Up"
 msgstr ""
 
-#: cmp-settings.php:916 cmp-settings.php:969
+#: cmp-settings.php:998 cmp-settings.php:1050
 msgid "Fade In Left"
 msgstr ""
 
-#: cmp-settings.php:917 cmp-settings.php:970
+#: cmp-settings.php:999 cmp-settings.php:1051
 msgid "Fade In Right"
 msgstr ""
 
-#: cmp-settings.php:927
+#: cmp-settings.php:1009
 msgid "Content Font"
 msgstr ""
 
-#: cmp-settings.php:931
+#: cmp-settings.php:1013
 msgid "Select Font Family from "
 msgstr ""
 
-#: cmp-settings.php:956
+#: cmp-settings.php:1037
 msgid "Line Height"
 msgstr ""
 
-#: cmp-settings.php:964
+#: cmp-settings.php:1045
 msgid "Select Animation"
 msgstr ""
 
-#: cmp-settings.php:976
+#: cmp-settings.php:1057
 msgid "Fonts preview"
 msgstr ""
 
-#: cmp-settings.php:994
+#: cmp-settings.php:1075
 msgid "SEO Settings"
 msgstr ""
 
-#: cmp-settings.php:999
+#: cmp-settings.php:1080
 msgid "Favicon"
 msgstr ""
 
-#: cmp-settings.php:1018
-msgid "Header Title"
+#: cmp-settings.php:1092
+msgid ""
+"By default your standard Favicon will be used but you can override it for "
+"CMP page by selecting different Favicon."
 msgstr ""
 
-#: cmp-settings.php:1027
-msgid "Description"
-msgstr ""
-
-#: cmp-settings.php:1042
-msgid "Website Analytics"
-msgstr ""
-
-#: cmp-settings.php:1050
-msgid "Analytics"
-msgstr ""
-
-#: cmp-settings.php:1060 cmp-settings.php:1061
-msgid "Google Analytics"
-msgstr ""
-
-#: cmp-settings.php:1066 cmp-settings.php:1067
-msgid "Other"
-msgstr ""
-
-#: cmp-settings.php:1076
-msgid "Analytics is disabled"
-msgstr ""
-
-#: cmp-settings.php:1079
-msgid "Insert Google Analytics Tracking ID"
-msgstr ""
-
-#: cmp-settings.php:1086
-msgid "Insert your Analytics Javascript code. Script tags will be stripped."
+#: cmp-settings.php:1100
+msgid "SEO Title"
 msgstr ""
 
 #: cmp-settings.php:1104
+msgid "It is recommended to keep title under 60 characters."
+msgstr ""
+
+#: cmp-settings.php:1110
+msgid "SEO Description"
+msgstr ""
+
+#: cmp-settings.php:1114
+msgid "It is recommended to keep description between 50–300 characters."
+msgstr ""
+
+#: cmp-settings.php:1120
+msgid "SEO Image"
+msgstr ""
+
+#: cmp-settings.php:1132
+msgid ""
+"By default seleceted Background image is displayed on Social Networks if "
+"your Website is shared. You can overwrite the image by selecting your custom "
+"image here."
+msgstr ""
+
+#: cmp-settings.php:1140
+msgid "Search Engine Visibility"
+msgstr ""
+
+#: cmp-settings.php:1143
+msgid ""
+"Discourage search engines from indexing this site - applies only for CMP "
+"page."
+msgstr ""
+
+#: cmp-settings.php:1144
+msgid "It is up to search engines to honor this request."
+msgstr ""
+
+#: cmp-settings.php:1151
+msgid "No-cache Headers"
+msgstr ""
+
+#: cmp-settings.php:1154
+msgid ""
+"Send no-cache headers. If you don't want the CMP page's preview to be cached "
+"by Facebook or other social media then enable this option."
+msgstr ""
+
+#: cmp-settings.php:1166
+msgid "Website Analytics"
+msgstr ""
+
+#: cmp-settings.php:1174
+msgid "Analytics"
+msgstr ""
+
+#: cmp-settings.php:1184 cmp-settings.php:1185
+msgid "Google Analytics"
+msgstr ""
+
+#: cmp-settings.php:1190 cmp-settings.php:1191
+msgid "Other"
+msgstr ""
+
+#: cmp-settings.php:1200
+msgid "Analytics is disabled"
+msgstr ""
+
+#: cmp-settings.php:1203
+msgid "Insert Google Analytics Tracking ID"
+msgstr ""
+
+#: cmp-settings.php:1208
+msgid "Insert your Analytics Javascript code without script tags."
+msgstr ""
+
+#: cmp-settings.php:1222
 msgid "Enter Custom CSS"
 msgstr ""
 
@@ -514,21 +568,19 @@ msgid ""
 "can %s on official Wordpress Support Forum."
 msgstr ""
 
-#: cmp-subscribers.php:24
+#: cmp-subscribers.php:31
 msgid "View / Edit Subscribers"
 msgstr ""
 
-#: cmp-subscribers.php:29
+#: cmp-subscribers.php:36
 msgid "Export All Subscribers"
 msgstr ""
 
-#: cmp-translate.php:68
+#: cmp-translate.php:70
 msgid "Edit Translation Variables"
 msgstr ""
 
-#: cmp-translate.php:73 inc/class-cmp-render_settings.php:36
-#: themes/countdown/countdown-settings.php:38
-#: themes/hardwork/hardwork-settings.php:42
+#: cmp-translate.php:75 inc/class-cmp-render_settings.php:35
 msgid "Save All Changes"
 msgstr ""
 
@@ -602,7 +654,7 @@ msgstr ""
 msgid "CMP - Coming Soon & Maintenance"
 msgstr ""
 
-#: inc/class-cmp-render_html.php:457
+#: inc/class-cmp-render_html.php:493
 msgid "Phone"
 msgstr ""
 
@@ -622,31 +674,31 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: inc/class-cmp-subscribers.php:169
+#: inc/class-cmp-subscribers.php:178
 msgid "ID"
 msgstr ""
 
-#: inc/class-cmp-subscribers.php:170
+#: inc/class-cmp-subscribers.php:179
 msgid "First Name"
 msgstr ""
 
-#: inc/class-cmp-subscribers.php:171
+#: inc/class-cmp-subscribers.php:180
 msgid "Last Name"
 msgstr ""
 
-#: inc/class-cmp-subscribers.php:172 niteo-cmp.php:1305
+#: inc/class-cmp-subscribers.php:181 niteo-cmp.php:1295
 msgid "Email"
 msgstr ""
 
-#: inc/class-cmp-subscribers.php:173
+#: inc/class-cmp-subscribers.php:182
 msgid "Time"
 msgstr ""
 
-#: inc/class-cmp-subscribers.php:174
+#: inc/class-cmp-subscribers.php:183
 msgid "IP Address"
 msgstr ""
 
-#: inc/class-cmp-subscribers.php:258
+#: inc/class-cmp-subscribers.php:267
 msgid "No subscribers yet!"
 msgstr ""
 
@@ -662,7 +714,7 @@ msgstr ""
 msgid "String"
 msgstr ""
 
-#: inc/class-cmp-translate.php:49 niteo-cmp.php:262
+#: inc/class-cmp-translate.php:49 niteo-cmp.php:301
 msgid "Translation"
 msgstr ""
 
@@ -670,191 +722,195 @@ msgstr ""
 msgid "No Translation Variables!"
 msgstr ""
 
-#: inc/settings/settings-background.php:43
+#: inc/settings/settings-background.php:5
 msgid "Blury Beach"
 msgstr ""
 
-#: inc/settings/settings-background.php:44
+#: inc/settings/settings-background.php:6
 msgid "Miaka"
 msgstr ""
 
-#: inc/settings/settings-background.php:45
+#: inc/settings/settings-background.php:7
 msgid "Influenza"
 msgstr ""
 
-#: inc/settings/settings-background.php:46
+#: inc/settings/settings-background.php:8
 msgid "Calm Darya"
 msgstr ""
 
-#: inc/settings/settings-background.php:47
+#: inc/settings/settings-background.php:9
 msgid "Shroom Haze"
 msgstr ""
 
-#: inc/settings/settings-background.php:48
+#: inc/settings/settings-background.php:10
 msgid "Purlple Paradise"
 msgstr ""
 
-#: inc/settings/settings-background.php:49
+#: inc/settings/settings-background.php:11
 msgid "Aqua Marine"
 msgstr ""
 
-#: inc/settings/settings-background.php:50
+#: inc/settings/settings-background.php:12
 msgid "Bloody Mary"
 msgstr ""
 
-#: inc/settings/settings-background.php:51
+#: inc/settings/settings-background.php:13
 msgid "Rose Water"
 msgstr ""
 
-#: inc/settings/settings-background.php:52
+#: inc/settings/settings-background.php:14
 msgid "Horizon"
 msgstr ""
 
-#: inc/settings/settings-background.php:53
+#: inc/settings/settings-background.php:15
 msgid "Youtube"
 msgstr ""
 
-#: inc/settings/settings-background.php:54
+#: inc/settings/settings-background.php:16
 msgid "Sublime Vivid"
 msgstr ""
 
-#: inc/settings/settings-background.php:55
+#: inc/settings/settings-background.php:17
 msgid "Red"
 msgstr ""
 
-#: inc/settings/settings-background.php:56
+#: inc/settings/settings-background.php:18
 msgid "Orange"
 msgstr ""
 
-#: inc/settings/settings-background.php:57
+#: inc/settings/settings-background.php:19
 msgid "Yellow"
 msgstr ""
 
-#: inc/settings/settings-background.php:58
+#: inc/settings/settings-background.php:20
 msgid "Green"
 msgstr ""
 
-#: inc/settings/settings-background.php:59
+#: inc/settings/settings-background.php:21
 msgid "Green Pastel"
 msgstr ""
 
-#: inc/settings/settings-background.php:60
+#: inc/settings/settings-background.php:22
 msgid "Sky blue"
 msgstr ""
 
-#: inc/settings/settings-background.php:61
+#: inc/settings/settings-background.php:23
 msgid "Purple"
 msgstr ""
 
-#: inc/settings/settings-background.php:62
+#: inc/settings/settings-background.php:24
 msgid "Violet"
 msgstr ""
 
-#: inc/settings/settings-background.php:63
+#: inc/settings/settings-background.php:25
 msgid "Light grey"
 msgstr ""
 
-#: inc/settings/settings-background.php:64
+#: inc/settings/settings-background.php:26
 msgid "Grey"
 msgstr ""
 
-#: inc/settings/settings-background.php:65
+#: inc/settings/settings-background.php:27
 msgid "Dark grey"
 msgstr ""
 
-#: inc/settings/settings-background.php:71
+#: inc/settings/settings-background.php:33
 msgid "Graphic Background"
 msgstr ""
 
-#: inc/settings/settings-background.php:78
+#: inc/settings/settings-background.php:40
 msgid "Banner Settings"
 msgstr ""
 
-#: inc/settings/settings-background.php:83
+#: inc/settings/settings-background.php:45
 msgid "Default Media"
 msgstr ""
 
-#: inc/settings/settings-background.php:89
+#: inc/settings/settings-background.php:51
 msgid "Custom Images"
 msgstr ""
 
-#: inc/settings/settings-background.php:95
+#: inc/settings/settings-background.php:57
 msgid "Unsplash library"
 msgstr ""
 
-#: inc/settings/settings-background.php:100
+#: inc/settings/settings-background.php:62
 msgid "Video"
 msgstr ""
 
-#: inc/settings/settings-background.php:105
+#: inc/settings/settings-background.php:67
 msgid "Graphic Pattern"
 msgstr ""
 
-#: inc/settings/settings-background.php:110
-#: inc/settings/settings-background.php:387
+#: inc/settings/settings-background.php:72
+#: inc/settings/settings-background.php:354
 msgid "Solid Color"
 msgstr ""
 
-#: inc/settings/settings-background.php:115
+#: inc/settings/settings-background.php:77
 msgid "Gradient Color"
 msgstr ""
 
-#: inc/settings/settings-background.php:139
+#: inc/settings/settings-background.php:101
 msgid ""
 "Pro Tip! You can select multiple Media from your library by holding CTRL"
 "+click (Command+click if you sit on MacOS) while selecting photos."
 msgstr ""
 
-#: inc/settings/settings-background.php:187
+#: inc/settings/settings-background.php:149
 msgid "Delete Images"
 msgstr ""
 
-#: inc/settings/settings-background.php:194
+#: inc/settings/settings-background.php:156
 msgid "Choose Unsplash Feed"
 msgstr ""
 
-#: inc/settings/settings-background.php:197
+#: inc/settings/settings-background.php:159
 msgid "Random Photo"
 msgstr ""
 
-#: inc/settings/settings-background.php:199
+#: inc/settings/settings-background.php:161
 msgid "Specific Photo"
 msgstr ""
 
-#: inc/settings/settings-background.php:201
+#: inc/settings/settings-background.php:163
 msgid "Random from Collection"
 msgstr ""
 
-#: inc/settings/settings-background.php:203
+#: inc/settings/settings-background.php:165
 msgid "Random from User"
 msgstr ""
 
-#: inc/settings/settings-background.php:208
+#: inc/settings/settings-background.php:170
 msgid "Enter Unsplash Photo URL or Unsplash Photo ID"
 msgstr ""
 
-#: inc/settings/settings-background.php:213
+#: inc/settings/settings-background.php:174
+msgid "Display Unsplash Photo"
+msgstr ""
+
+#: inc/settings/settings-background.php:187
 #, php-format
 msgid "Enter <a href=\"%s\">Unsplash Collection</a> URL or Collection ID."
 msgstr ""
 
-#: inc/settings/settings-background.php:218
+#: inc/settings/settings-background.php:193
 msgid "Limit photos to specific keyword (fashion, nature, technology..)"
 msgstr ""
 
-#: inc/settings/settings-background.php:223
+#: inc/settings/settings-background.php:197
 msgid "Only Unsplash Featured Photos"
 msgstr ""
 
-#: inc/settings/settings-background.php:227
+#: inc/settings/settings-background.php:201
 msgid "Enter Unsplash User ID"
 msgstr ""
 
-#: inc/settings/settings-background.php:231
-msgid "Display Unsplash Photo"
+#: inc/settings/settings-background.php:206
+msgid "Unsplash"
 msgstr ""
 
-#: inc/settings/settings-background.php:240
+#: inc/settings/settings-background.php:206
 msgid ""
 "is a world leading source for free to use high quality stock images. All of "
 "the images that are submitted and published on Unsplash fall under under the "
@@ -862,101 +918,101 @@ msgid ""
 "you can use the image for any personal or commercial use."
 msgstr ""
 
-#: inc/settings/settings-background.php:247
+#: inc/settings/settings-background.php:213
 msgid "Select Video Source"
 msgstr ""
 
-#: inc/settings/settings-background.php:250
+#: inc/settings/settings-background.php:216
 msgid "YouTube"
 msgstr ""
 
-#: inc/settings/settings-background.php:251
+#: inc/settings/settings-background.php:217
 msgid "Custom Video File"
 msgstr ""
 
-#: inc/settings/settings-background.php:252
+#: inc/settings/settings-background.php:218
 msgid "Vimeo (coming soon...)"
 msgstr ""
 
-#: inc/settings/settings-background.php:257
+#: inc/settings/settings-background.php:223
 msgid "Enter Youtube URL"
 msgstr ""
 
-#: inc/settings/settings-background.php:263
+#: inc/settings/settings-background.php:229
 msgid "Enter Vimeo URL"
 msgstr ""
 
-#: inc/settings/settings-background.php:268
+#: inc/settings/settings-background.php:234
 msgid "Select or Upload custom Video file"
 msgstr ""
 
-#: inc/settings/settings-background.php:297
+#: inc/settings/settings-background.php:263
 msgid ""
 "Video backgrounds doesn`t work on mobile devices therefore only thumbnail "
 "video image will be displayed on mobile devices. Upload custom thumbnail "
 "image by pressing button below. "
 msgstr ""
 
-#: inc/settings/settings-background.php:299
+#: inc/settings/settings-background.php:265
 msgid "Media Library"
 msgstr ""
 
-#: inc/settings/settings-background.php:321
+#: inc/settings/settings-background.php:287
 msgid "Select Pattern"
 msgstr ""
 
-#: inc/settings/settings-background.php:328
+#: inc/settings/settings-background.php:294
 msgid "Custom Pattern..."
 msgstr ""
 
-#: inc/settings/settings-background.php:342
+#: inc/settings/settings-background.php:308
 msgid "Select Color"
 msgstr ""
 
-#: inc/settings/settings-background.php:350
+#: inc/settings/settings-background.php:316
 msgid "Select Gradient Background"
 msgstr ""
 
-#: inc/settings/settings-background.php:360
-#: inc/settings/settings-background.php:417
+#: inc/settings/settings-background.php:326
+#: inc/settings/settings-background.php:384
 msgid "Custom Gradient"
 msgstr ""
 
-#: inc/settings/settings-background.php:365
-#: inc/settings/settings-background.php:423
+#: inc/settings/settings-background.php:331
+#: inc/settings/settings-background.php:390
 msgid "Select first gradient color:"
 msgstr ""
 
-#: inc/settings/settings-background.php:367
-#: inc/settings/settings-background.php:427
+#: inc/settings/settings-background.php:334
+#: inc/settings/settings-background.php:393
 msgid "Select second gradient color:"
 msgstr ""
 
-#: inc/settings/settings-background.php:380
+#: inc/settings/settings-background.php:347
 msgid "Background Overlay"
 msgstr ""
 
-#: inc/settings/settings-background.php:383
+#: inc/settings/settings-background.php:350
 msgid "Select Background Overlay"
 msgstr ""
 
-#: inc/settings/settings-background.php:389
+#: inc/settings/settings-background.php:356
 msgid "Gradient"
 msgstr ""
 
-#: inc/settings/settings-background.php:400
+#: inc/settings/settings-background.php:367
 msgid "Background Overlay Color"
 msgstr ""
 
-#: inc/settings/settings-background.php:407
+#: inc/settings/settings-background.php:374
 msgid "Select Gradient Overlay"
 msgstr ""
 
-#: inc/settings/settings-background.php:437
+#: inc/settings/settings-background.php:401
 msgid "Background Overlay Opacity"
 msgstr ""
 
-#: inc/settings/settings-background.php:444
+#: inc/settings/settings-background.php:407
 msgid "Background Blur Amount"
 msgstr ""
 
@@ -1009,12 +1065,12 @@ msgid ""
 msgstr ""
 
 #: inc/settings/settings-counter-disabled.php:2
-#: inc/settings/settings-counter.php:51
+#: inc/settings/settings-counter.php:39
 msgid "Countdown Timer Setup"
 msgstr ""
 
 #: inc/settings/settings-counter-disabled.php:8
-#: inc/settings/settings-counter.php:57 inc/settings/settings-counter.php:94
+#: inc/settings/settings-counter.php:45 inc/settings/settings-counter.php:82
 msgid "Counter setup"
 msgstr ""
 
@@ -1022,43 +1078,39 @@ msgstr ""
 msgid "Countdown Timer is disabled or is not supported by selected Theme."
 msgstr ""
 
-#: inc/settings/settings-counter.php:76
+#: inc/settings/settings-counter.php:64
 msgid "Countdown Timer is disabled."
 msgstr ""
 
-#: inc/settings/settings-counter.php:84
+#: inc/settings/settings-counter.php:72
 msgid "Counter Heading"
 msgstr ""
 
-#: inc/settings/settings-counter.php:90
+#: inc/settings/settings-counter.php:78
 msgid "Click on date input and set a date & time for a Countdown timer."
 msgstr ""
 
-#: inc/settings/settings-counter.php:97
+#: inc/settings/settings-counter.php:85
 msgid "Select Date.."
 msgstr ""
 
-#: inc/settings/settings-counter.php:99
+#: inc/settings/settings-counter.php:87
 msgid "Countdown action:"
 msgstr ""
 
-#: inc/settings/settings-counter.php:103
+#: inc/settings/settings-counter.php:91
 msgid "No action"
 msgstr ""
 
-#: inc/settings/settings-counter.php:104
-msgid "Disable CMP Plugin Page"
+#: inc/settings/settings-counter.php:92
+msgid "Disable CMP Plugin and Display my WordPress Theme"
 msgstr ""
 
-#: inc/settings/settings-counter.php:105
+#: inc/settings/settings-counter.php:93
 msgid "URL redirect"
 msgstr ""
 
-#: inc/settings/settings-counter.php:109
-msgid "Enter custom text"
-msgstr ""
-
-#: inc/settings/settings-counter.php:113
+#: inc/settings/settings-counter.php:97
 msgid "Enter redirect URL"
 msgstr ""
 
@@ -1124,12 +1176,12 @@ msgid "Logo is disabled"
 msgstr ""
 
 #: inc/settings/settings-slider-disabled.php:5
-#: inc/settings/settings-slider.php:42
+#: inc/settings/settings-slider.php:35
 msgid "Image Slider Setup"
 msgstr ""
 
 #: inc/settings/settings-slider-disabled.php:11
-#: inc/settings/settings-slider.php:48 inc/settings/settings-slider.php:74
+#: inc/settings/settings-slider.php:41 inc/settings/settings-slider.php:67
 msgid "Slider setup"
 msgstr ""
 
@@ -1137,34 +1189,42 @@ msgstr ""
 msgid "Slider settings is disabled or is not supported by selected Theme."
 msgstr ""
 
-#: inc/settings/settings-slider.php:67
+#: inc/settings/settings-slider.php:60
 msgid "Slider is disabled."
 msgstr ""
 
-#: inc/settings/settings-slider.php:71
+#: inc/settings/settings-slider.php:64
 msgid ""
 "To display Slider on CMP Landing page make sure you inserted two or more "
 "Custom Photos from Media Library. Slider is also disabled when Specific "
 "Unsplash photo or Default Media is selected."
 msgstr ""
 
-#: inc/settings/settings-slider.php:79
+#: inc/settings/settings-slider.php:70
+msgid "Slider Effect"
+msgstr ""
+
+#: inc/settings/settings-slider.php:75
 msgid "Slide"
 msgstr ""
 
-#: inc/settings/settings-slider.php:83
+#: inc/settings/settings-slider.php:81
 msgid "Fade"
 msgstr ""
 
-#: inc/settings/settings-slider.php:90
+#: inc/settings/settings-slider.php:88
 msgid "Slice"
 msgstr ""
 
-#: inc/settings/settings-slider.php:98
+#: inc/settings/settings-slider.php:96
+msgid "Mask Transition Effect"
+msgstr ""
+
+#: inc/settings/settings-slider.php:104
 msgid "Slider Autostart"
 msgstr ""
 
-#: inc/settings/settings-slider.php:101
+#: inc/settings/settings-slider.php:107
 msgid "Number of Unplash media Slides (applies only for Unsplash photos)"
 msgstr ""
 
@@ -1232,7 +1292,9 @@ msgid ""
 msgstr ""
 
 #: inc/settings/settings-subscribe.php:107
-msgid "Subscribe form Label"
+msgid ""
+"Subscribe Form message (can be GDPR or any custom message). Supports anchor "
+"HTML tags."
 msgstr ""
 
 #: inc/settings/settings-subscribe.php:111
@@ -1286,73 +1348,76 @@ msgstr ""
 msgid "Enable MailChimp Double Opt In"
 msgstr ""
 
-#: niteo-cmp.php:254 niteo-cmp.php:673
+#: inc/settings/settings-subscribe.php:163
+#, php-format
+msgid ""
+"* Did you know you can translate Subscribe Labels/Placeholders to your "
+"language in %s Settings?"
+msgstr ""
+
+#: niteo-cmp.php:293 niteo-cmp.php:677
 msgid "CMP Settings"
 msgstr ""
 
-#: niteo-cmp.php:256
+#: niteo-cmp.php:295
 msgid "Content Settings"
 msgstr ""
 
-#: niteo-cmp.php:260
+#: niteo-cmp.php:299
 msgid "Subscribers"
 msgstr ""
 
-#: niteo-cmp.php:264
+#: niteo-cmp.php:303
 msgid "Upload New Theme"
 msgstr ""
 
-#: niteo-cmp.php:266
+#: niteo-cmp.php:305
 msgid "Help"
 msgstr ""
 
-#: niteo-cmp.php:637
+#: niteo-cmp.php:646
 msgid "Maintenance Mode:"
 msgstr ""
 
-#: niteo-cmp.php:641
+#: niteo-cmp.php:650
 msgid "Coming Soon Mode:"
 msgstr ""
 
-#: niteo-cmp.php:645
+#: niteo-cmp.php:654
 msgid "Redirect Mode:"
 msgstr ""
 
-#: niteo-cmp.php:681
+#: niteo-cmp.php:685
 msgid "CMP Preview"
 msgstr ""
 
-#: niteo-cmp.php:821
+#: niteo-cmp.php:826
 #, php-format
-msgid "There is a <b>recommended</b> update of <b>CMP Theme %s</b> available:"
+msgid "There is a <b>recommended</b> update of <b>CMP Theme: %s</b> available:"
 msgstr ""
 
-#: niteo-cmp.php:821
-msgid " update now"
-msgstr ""
-
-#: niteo-cmp.php:821
+#: niteo-cmp.php:826
 #, php-format
-msgid "view update %s notes."
+msgid " click to update to %s version from NiteoThemes server now"
 msgstr ""
 
-#: niteo-cmp.php:880
+#: niteo-cmp.php:883
 msgid " theme was successfully installed!"
 msgstr ""
 
-#: niteo-cmp.php:884 niteo-cmp.php:968
+#: niteo-cmp.php:887 niteo-cmp.php:968
 msgid "There was an error unzipping the file!"
 msgstr ""
 
-#: niteo-cmp.php:889 niteo-cmp.php:977
+#: niteo-cmp.php:892 niteo-cmp.php:977
 msgid "Error creating Theme subdirectory!"
 msgstr ""
 
-#: niteo-cmp.php:902
+#: niteo-cmp.php:905
 msgid "Unable to upload new Theme file ."
 msgstr ""
 
-#: niteo-cmp.php:902
+#: niteo-cmp.php:905
 msgid ""
 " file extension is not supported. Please upload ZIP file containing CMP "
 "Theme."
@@ -1366,11 +1431,11 @@ msgstr ""
 msgid "General Error during updating Theme files."
 msgstr ""
 
-#: niteo-cmp.php:1305
+#: niteo-cmp.php:1295
 msgid "Date"
 msgstr ""
 
-#: niteo-cmp.php:1349
+#: niteo-cmp.php:1339
 msgid "CMP Settings Saved"
 msgstr ""
 

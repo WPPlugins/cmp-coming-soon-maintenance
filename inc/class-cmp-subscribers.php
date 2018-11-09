@@ -89,10 +89,8 @@ class cmp_subs_list_table extends WP_List_Table {
 	 * @since 1.2
 	 */
 	function process_bulk_action() {
-
         // security check!
 		// check onces and wordpress rights, else DIE
-        // security check!
         if ( isset( $_POST['_wpnonce'] ) && ! empty( $_POST['_wpnonce'] ) ) {
 
             $nonce  = filter_input( INPUT_POST, '_wpnonce', FILTER_SANITIZE_STRING );
@@ -111,12 +109,13 @@ class cmp_subs_list_table extends WP_List_Table {
 		}
 
         $action = $this->current_action();
+
         switch ( $action ) {
 
             case 'delete':
                 // if bulk action
-                if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id']) && is_array($_POST['id'])) {
-            	    foreach ($this->subscriber_list as $key => $subscriber) {
+                if ( $_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id']) && is_array($_POST['id']) ) {
+            	    foreach ( $this->subscriber_list as $key => $subscriber ) {
                         // unset posted ids from subscribers bulk action
 					    if (in_array($subscriber['id'], $_POST['id'])) {
 					    	unset($this->subscriber_list[$key]);
@@ -125,23 +124,33 @@ class cmp_subs_list_table extends WP_List_Table {
                 }
 
             	// if delete action
-            	if ( $_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['id']) ) {
+            	if ( $_SERVER['REQUEST_METHOD'] == 'GET' && isset( $_GET['id'] ) ) {
                     foreach ($this->subscriber_list as $key => $subscriber) {
                         // unset posted id from subscribers delete
-					    if ($subscriber['id'] ==  $_GET['id']) {
-					    	unset($this->subscriber_list[$key]);
+					    if ( $subscriber['id'] ==  $_GET['id'] ) {
+					    	unset( $this->subscriber_list[$key] );
 					    }
                     }
         		}
 
 				// reindex subscribers array
-				$this->subscriber_list = array_values($this->subscriber_list);
+				$this->subscriber_list = array_values( $this->subscriber_list );
+
 				// change subscribers array column id
 				foreach ($this->subscriber_list as $key => $subscriber) {
 					$this->subscriber_list[$key]['id'] = $key;
 				}
 				// save new subscribers array
 				update_option('niteoCS_subscribers_list', $this->subscriber_list);
+
+                // force reload page
+                if ( headers_sent() ) {
+                    echo "<meta http-equiv='refresh' content='" . esc_attr( "0;url=admin.php?page=cmp-subscribers" ) . "' />";
+                } else {
+                    wp_redirect( self_admin_url( "admin.php?page=cmp-subscribers" ) );
+                }
+                exit;
+
                 break;
 
             case 'export':
