@@ -1,12 +1,16 @@
 <?php 
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
-if (isset($_POST['niteoCS_counter']) && is_numeric( $_POST['niteoCS_counter'] )) {
+if ( isset($_POST['niteoCS_counter']) && is_numeric( $_POST['niteoCS_counter'] )) {
 	update_option('niteoCS_counter', sanitize_text_field( $_POST['niteoCS_counter'] ));
 }
 
-if (isset($_POST['niteoCS_counter_date'])) {
+if ( isset($_POST['niteoCS_counter_date']) ) {
 	update_option('niteoCS_counter_date', sanitize_text_field( $_POST['niteoCS_counter_date'] ));
+
+	if ( $_POST['niteoCS_counter_date'] >  time() ) {
+		delete_transient( 'cmp_counter_email' );
+	}
 }
 
 if (isset($_POST['niteoCS_countdown_action'])) {
@@ -93,6 +97,8 @@ $niteoCS_counter_heading 	= get_option('niteoCS_counter_heading', 'STAY TUNED, W
 					 	<option value="redirect" <?php if ( $niteoCS_countdown_action == 'redirect' ) { echo ' selected="selected"'; } ?>><?php _e('URL redirect', 'cmp-coming-soon-maintenance');?></option>
 
 					</select>
+
+					<span class="cmp-hint">* <?php echo sprintf(__('Notification Email will be sent to Administrator email %s once Counter expires.', 'cmp-coming-soon-maintenance'), '('. get_option( 'admin_email' ) . ')');?></span>
 
 					<label for="niteoCS_countdown_redirect" class="counter-action redirect" style="padding-top:1em"><?php _e('Enter redirect URL', 'cmp-coming-soon-maintenance');?>
 						<input type="text" id="niteoCS_countdown_redirect" name="niteoCS_countdown_redirect" value="<?php echo esc_url( $niteoCS_countdown_redirect ); ?>" class="regular-text code"><br>

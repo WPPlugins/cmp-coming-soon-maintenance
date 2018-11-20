@@ -9,6 +9,14 @@ if ( !get_option( 'niteoCS_version' ) ) {
 
 if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 
+	$current_theme 	= get_option('niteoCS_theme', 'countdown');
+	$premium_themes = $this->cmp_premium_themes_installed();
+
+	// delete transients for theme updates, to ensure the updates for latest cmp versions runs again
+	foreach ( $premium_themes as $theme_slug ) {
+		delete_transient( $theme_slug.'_updatecheck' );
+	}
+
 	// add translation string
 	if ( get_option('niteoCS_translation') ) {
 		$translation = json_decode( get_option('niteoCS_translation') );
@@ -97,29 +105,6 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 		}
 	}
 
-	// migrate overlay color and opacity settings after update 2.8
-
-	$current_theme 	= get_option('niteoCS_theme');
-
-	if ( $current_theme ) {
-		$overlay_color 		= get_option('niteoCS_overlay_color['.$current_theme.']');
-		$overlay_opacity 	= get_option('niteoCS_overlay_opacity['.$current_theme.']');
-
-		if ( $overlay_color ) {
-			update_option( 'niteoCS_overlay['.$current_theme.']', 'solid-color' );
-			update_option( 'niteoCS_overlay['.$current_theme.'][color]', $overlay_color );
-		}
-
-		if ( $overlay_opacity ) {
-			update_option( 'niteoCS_overlay['.$current_theme.'][opacity]', $overlay_opacity );
-		}
-		
-		delete_option('niteoCS_overlay_color['.$current_theme.']');
-		delete_option('niteoCS_overlay_opacity['.$current_theme.']');
-
-	}
-
-
 	// check for < 1.8 version where subscriber ID was not set
 	if ( get_option('niteoCS_subscribers_list') ) {
 		$subscribe_list = get_option('niteoCS_subscribers_list');
@@ -139,31 +124,39 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 		}
 	}
 
-	// delete transients for theme updates, to ensure the updates for latest cmp versions runs again
-	foreach ( $this->cmp_premium_themes_installed() as $theme_slug ) {
-		delete_transient( $theme_slug.'_updatecheck' );
+	// migrate overlay color and opacity settings after update 2.8
+	$overlay_color 		= get_option('niteoCS_overlay_color['.$current_theme.']');
+	$overlay_opacity 	= get_option('niteoCS_overlay_opacity['.$current_theme.']');
+
+	if ( $overlay_color ) {
+		update_option( 'niteoCS_overlay['.$current_theme.']', 'color' );
+		update_option( 'niteoCS_overlay['.$current_theme.'][color]', $overlay_color );
+		delete_option('niteoCS_overlay_color['.$current_theme.']');
 	}
 
-	// migrate overlay color and opacity settings after update 2.8
-
-	$current_theme 	= get_option('niteoCS_theme');
-
-	if ( $current_theme ) {
-		$overlay_color 		= get_option('niteoCS_overlay_color['.$current_theme.']');
-		$overlay_opacity 	= get_option('niteoCS_overlay_opacity['.$current_theme.']');
-
-		if ( $overlay_color ) {
-			update_option( 'niteoCS_overlay['.$current_theme.']', 'color' );
-			update_option( 'niteoCS_overlay['.$current_theme.'][color]', $overlay_color );
-		}
-
-		if ( $overlay_opacity ) {
-			update_option( 'niteoCS_overlay['.$current_theme.'][opacity]', $overlay_opacity );
-		}
-		
-		delete_option('niteoCS_overlay_color['.$current_theme.']');
+	if ( $overlay_opacity ) {
+		update_option( 'niteoCS_overlay['.$current_theme.'][opacity]', $overlay_opacity );
 		delete_option('niteoCS_overlay_opacity['.$current_theme.']');
+	}
 
+	// 2.9.3 version - migrate logo per theme settings to only one settings for all themes
+	$logo_type 			= get_option('niteoCS_logo_type['.$current_theme.']');
+	$niteoCS_logo_id 	= get_option('niteoCS_logo_id['.$current_theme.']');
+	$niteoCS_text_logo 	= get_option('niteoCS_text_logo['.$current_theme.']');
+
+	if ( $logo_type ) {
+		update_option( 'niteoCS_logo_type', $logo_type );
+		delete_option('niteoCS_logo_type['.$current_theme.']');
+	}
+
+	if ( $niteoCS_logo_id ) {
+		update_option( 'niteoCS_logo_id', $niteoCS_logo_id );
+		delete_option('niteoCS_logo_id['.$current_theme.']');
+	}
+
+	if ( $niteoCS_text_logo ) {
+		update_option( 'niteoCS_text_logo', $niteoCS_text_logo );
+		delete_option('niteoCS_text_logo['.$current_theme.']');
 	}
 
 	// bump version for next udpate check

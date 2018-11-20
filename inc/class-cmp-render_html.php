@@ -22,6 +22,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     case 'frame':
                     case 'eclipse':
                     case 'element':
+                    case 'vega':
                         // default image
                         $niteoCS_banner = '2';
                         break;
@@ -518,18 +519,44 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
     // Render Logo
     public function cmp_logo( $themeslug, $class = '' ) {
-        $logo_type = get_option('niteoCS_logo_type['.$themeslug.']', 'text');
-        $size = $this->isMobile() ? 'large' : 'full';
+        $logo_type = get_option('niteoCS_logo_type', 'text');
+
+        if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+            $theme  = esc_attr( $_GET['theme'] );
+            switch ( $theme ) {
+                case 'construct':
+                case 'hardwork':
+                case 'eclipse':
+                case 'frame':
+                case 'postery':
+                    $logo_type = 'text';
+                    break;
+
+                case 'stylo':
+                case 'hardwork_premium':
+                case 'fifty':
+                case 'element':
+                case 'apollo':
+                case 'countdown':
+                    $logo_type = 'graphic';
+                    break;
+
+                default:
+                    $logo_type = 'disabled';
+                    break;
+            }
+        }
+
         $html = '';
         $class = ( $class != '' ) ? ' ' . $class : $class;
 
         switch ( $logo_type ) {
             case 'graphic':
                 // get logo id
-                $logo_id = get_option('niteoCS_logo_id['.$themeslug.']');
+                $logo_id = get_option('niteoCS_logo_id');
                 // get logo
                 if ( $logo_id != '' ) {
-                    $logo_url = wp_get_attachment_image_src( $logo_id, $size );
+                    $logo_url = wp_get_attachment_image_src( $logo_id, 'full' );
                 }
 
                 if ( isset($logo_url[0]) ) {
@@ -538,7 +565,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 break;
 
             case 'text':
-                $text_logo = stripslashes(get_option('niteoCS_text_logo['.$themeslug.']', get_bloginfo( 'name', 'display' )));
+                $text_logo = stripslashes(get_option('niteoCS_text_logo', get_bloginfo( 'name', 'display' )));
                 $html = '<div class="logo-wrapper text text-logo-wrapper' . esc_attr( $class ) . '"><h1 class="text-logo">'.esc_html( $text_logo ).'</h1></div>';
                 break;
 
@@ -887,6 +914,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                 case 'element':
                     $title = 'Coming Soon';
+                    break;
+
+                case 'vega':
+                    $title = 'NITEOTHEMES IS *COMING SOON!*';
                     break;
                 
                 default:
@@ -1467,6 +1498,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         // check if content includes iframe, and if yes, include full-width video resize script
         $content = $this->cmp_get_body();
+
         if ( strpos( $content, 'iframe' ) !== false ) { ?>
             <!-- Script for full-width size of embedded UT and VIMEO Iframes -->
             <script>

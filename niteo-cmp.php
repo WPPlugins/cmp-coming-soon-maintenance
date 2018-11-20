@@ -3,7 +3,7 @@
  Plugin Name: 		CMP - Coming Soon & Maintenance Plugin
  Plugin URI: 		https://wordpress.org/plugins/cmp-coming-soon-maintenance/
  Description:       Display customizable landing page for Coming Soon, Maintenance & Under Construction page.
- Version:           2.9.2
+ Version:           2.9.3
  Author:            NiteoThemes
  Author URI:        https://www.niteothemes.com
  Text Domain:       cmp-coming-soon-maintenance
@@ -66,7 +66,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		private function constants() {
 
 			// define constants
-			$this->define( 'CMP_VERSION', '2.9.2' );
+			$this->define( 'CMP_VERSION', '2.9.3' );
 			$this->define( 'CMP_DEBUG', FALSE );
 			$this->define( 'CMP_AUTHOR', 'NiteoThemes' );
 			$this->define( 'CMP_AUTHOR_HOMEPAGE', 'https://niteothemes.com' );
@@ -183,7 +183,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		 * @return array
 		 */
 		public function cmp_countdown_themes() {
-			return array( 'frame', 'countdown', 'postery', 'countdown2', 'stylo', 'element', 'apollo', 'vega' );
+			return array( 'frame', 'countdown', 'postery', 'countdown2', 'stylo', 'element', 'apollo', 'vega', 'agency' );
 		}
 
 		/**
@@ -193,7 +193,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		 * @return array
 		 */
 		public function cmp_font_animation_themes() {
-			return array( 'hardwork_premium', 'fifty', 'orbit', 'stylo', 'apollo', 'vega' );
+			return array( 'hardwork_premium', 'fifty', 'orbit', 'stylo', 'apollo', 'vega', 'agency' );
 		}
 
 		/**
@@ -228,7 +228,17 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		 */
 		public function cmp_add_admin_style() {
 
+			// return of user is not logged in
 			if ( !is_user_logged_in() ) {
+				return;
+			}
+
+			// enqueue cmp admin style - required for topbar and menu icon
+			wp_register_style( 'cmp_admin_style',  plugins_url('/css/cmp-admin-head.css', __FILE__), '', CMP_VERSION);
+			wp_enqueue_style( 'cmp_admin_style' );
+
+			// return if Top Bar Icon is disabled
+			if ( get_option('niteoCS_topbar_icon', '1') == '0' ) {
 				return;
 			}
 
@@ -245,8 +255,6 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				// enqueue topbar script and style only, if current user is allowed to display topbar, or is admin
 				foreach  ( $current_user->roles as $role ) {
 					if ( in_array( $role, $roles_topbar ) ) {
-						wp_register_style( 'cmp_admin_style',  plugins_url('/css/cmp-admin-head.css', __FILE__), '', CMP_VERSION);
-						wp_enqueue_style( 'cmp_admin_style' );
 						wp_register_script( 'cmp_admin_script',  plugins_url('/js/cmp-admin-head.js', __FILE__), array('jquery'), CMP_VERSION);
 						wp_enqueue_script( 'cmp_admin_script' );
 						wp_localize_script( 'cmp_admin_script', 'cmp_ajax', array( 'ajax_url' => admin_url( 'admin-ajax.php' ) ) );
@@ -256,8 +264,6 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 			// this one is for broken wp admin, where current user does not have any roles
 			} else {
-				wp_register_style( 'cmp_admin_style',  plugins_url('/css/cmp-admin-head.css', __FILE__), '', CMP_VERSION);
-				wp_enqueue_style( 'cmp_admin_style' );
 				wp_register_script( 'cmp_admin_script',  plugins_url('/js/cmp-admin-head.js', __FILE__), array('jquery'), CMP_VERSION);
 				wp_enqueue_script( 'cmp_admin_script' );
 			}
@@ -447,8 +453,10 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				}
 			}
 
+			
+
 			// bypass CMP and set cookie for user defined period of time, if bypass is enabled,  bypass ID is set, and match CMP bypass settings
-			if ( isset($_GET['cmp_bypass']) && $_GET['cmp_bypass'] == get_option('niteoCS_bypass_id', md5( get_home_url() )) && get_option('niteoCS_bypass', '0') == '1' ) {
+			if ( isset( $_GET['cmp_bypass'] ) && $_GET['cmp_bypass'] == get_option('niteoCS_bypass_id', md5( get_home_url() )) && get_option('niteoCS_bypass', '0') == '1' ) {
 	            nocache_headers();
 	            header('Cache-Control: max-age=0; private');
 				setcookie('cmp_bypass', get_option('niteoCS_bypass_id', md5( get_home_url() ) ), time() + get_option('niteoCS_bypass_expire', '172800'));
@@ -470,23 +478,60 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 					// if themes with countdown timer
 					if ( in_array($this->cmp_selectedTheme(), $this->cmp_countdown_themes()) ){
-						// if counter is enabled
+
+						// if counter is enabled - default yes
 						if ( get_option('niteoCS_counter', '1') == '1' ) {
-							// if countdown date is set
+
+							// if countdown date is set - default 24 hours
 							if ( get_option('niteoCS_counter_date' ) && get_option('niteoCS_counter_date' ) != '' ) {
-								// if timer < timestamp do set action
+
+								// if timer < timestamp do pre-set action
 								if ( get_option('niteoCS_counter_date' ) < time() ) {
+
+									$action = get_option('niteoCS_countdown_action', 'no-action');
+
+									// end notification email if email transient is not set
+									if ( get_transient('cmp_counter_email') != true ) {
+										switch ( $action ) {
+											case 'no-action':
+												$message = __('Counter expired but it is set to make no action - you should login to your Wordpress Admin and adjust the expired timer or disable Coming Soon / Maintenance Mode.', 'cmp-coming-soon-maintenance');
+												break;
+
+											case 'disable-cmp':
+												$message = __('Counter expired and Coming soon / Maintanance mode was disabled.', 'cmp-coming-soon-maintenance');
+												break;
+
+											case 'redirect':
+												$message = __('Counter expired and your Website is redirected to external URL per settings.', 'cmp-coming-soon-maintenance');
+												break;
+
+												default:
+												break;
+										}
+
+										// send notification email to admin, if not already done
+										$to = get_option( 'admin_email' );
+										$subject = 'Countdown timer just expired on your Coming Soon Page - ' . get_site_url();
+										$body = $message . ' This is auto generated message from CMP - Coming Soon & Maintenance Plugin. ';
+										$headers = array('Content-Type: text/plain; charset=UTF-8');
+										// send email
+										wp_mail( $to, $subject, $body, $headers );
+										// set email transient
+										set_transient( 'cmp_counter_email', true, 0 );
+									}
+
 									// if action set to disable cmp
-									if ( get_option('niteoCS_countdown_action') == 'disable-cmp' ) {
+									if ( $action == 'disable-cmp' ) {
 										update_option('niteoCS_activation', '0');
 									}
 
 									// if action set to redirect
-									if ( get_option('niteoCS_countdown_action') == 'redirect' ) {
+									if ( $action == 'redirect' ) {
 										$redirect_url = esc_url(get_option('niteoCS_countdown_redirect'));
 										header('Location: '.$redirect_url);
 										die();
 									}
+
 								}
 							}
 						}
@@ -609,12 +654,21 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		// display admin topbar notice
 	    public function cmp_admin_bar() {
 
+			if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
+				if ( wp_verify_nonce( $_POST['save_options_field'], 'save_options' ) && current_user_can('publish_pages') && function_exists('get_current_screen') && get_current_screen()->id == 'cmp-settings_page_cmp-advanced') {
+			    	// check POST if user wants to enable or disable the topbar from settings
+					if ( isset( $_POST['niteoCS_topbar_icon'] ) && is_numeric( $_POST['niteoCS_topbar_icon'] ) ) {
+						update_option('niteoCS_topbar_icon', sanitize_text_field( $_POST['niteoCS_topbar_icon'] ));
+					}
+				}
+			}
+
 	    	if ( !$this->cmp_user_can_admin_bar_activation() ) {
 	    		return false;
 	    	}
 
 			// CMP PLUGIN ACTIVATION AND STATUS CHANGE SETTINGS!
-			if ( $_SERVER['REQUEST_METHOD'] == 'POST' && ( function_exists('get_current_screen') && get_current_screen() && get_current_screen()->id == 'toplevel_page_cmp-settings' ) ) {
+			if ( $_SERVER['REQUEST_METHOD'] == 'POST' && ( function_exists('get_current_screen') && get_current_screen()->id == 'toplevel_page_cmp-settings' ) ) {
 
 				// verify nonce and user rights
 				if ( !wp_verify_nonce($_POST['save_options_field'], 'save_options') || !current_user_can('publish_pages') ) {
@@ -622,13 +676,12 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				} 
 
 				if ( isset($_POST['activate']) && is_numeric($_POST['activate']) ) {
-					update_option('niteoCS_activation',  sanitize_text_field($_POST['activate']));
+					update_option('niteoCS_activation', sanitize_text_field($_POST['activate']));
 				}
 
 				if ( isset($_POST['cmp_status']) ) {
-					update_option('niteoCS_status', $this->sanitize_checkbox($_POST['cmp_status']) );
+					update_option('niteoCS_status', $this->sanitize_checkbox($_POST['cmp_status']));
 				} else {
-
 					update_option('niteoCS_status', false);
 				}
 			}
@@ -727,6 +780,8 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			}
 
 			$this->cmp_purge_cache();
+
+			delete_transient( 'cmp_counter_email' );
 		}
 
 		// returns list of premium themes => manually defined
@@ -734,6 +789,8 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			
 			$premium_themes = array();
 
+			// array_push( $premium_themes, array('name' => 'agency', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=agency', 'agency' => '20') );
+	
 			array_push( $premium_themes, array('name' => 'vega', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=vega', 'vega' => '10') );
 
 			array_push( $premium_themes, array('name' => 'apollo', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=apollo', 'apollo' => '10') );
@@ -1653,7 +1710,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				case '2':
 					$page_list = json_decode( get_option('niteoCS_page_blacklist', '[]'), true );
 
-					if ( empty( $page_list ) || in_array( $page_id, $page_list ) ){
+					if ( in_array( $page_id, $page_list ) ){
 						return false;
 
 					} else {
@@ -1700,7 +1757,6 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		// returns version of selected CMP theme
 		public function cmp_theme_version( $theme_slug ) {
 			// if premium theme style.css exists get its version
-
 			if ( in_array( $theme_slug, $this->cmp_premium_themes_installed() ) ) {
 				if ( file_exists( CMP_PREMIUM_THEMES_DIR . $theme_slug . '/style.css' ) ) {
 					$version = get_file_data( CMP_PREMIUM_THEMES_DIR . $theme_slug . '/style.css', array('Version'), '' );
@@ -1970,6 +2026,11 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		 * @return boolean
 		 */
 		public function cmp_user_can_admin_bar_activation() {
+
+			// return if Top Bar Icon is disabled
+			if ( get_option('niteoCS_topbar_icon', '1') == '0' ) {
+				return false;
+			}
 	    	
 	    	require_once(ABSPATH . 'wp-admin/includes/screen.php');
 
@@ -1982,7 +2043,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			// get current user
 			$current_user = wp_get_current_user();
 
-			// if current user cannot access topbar, return
+			// if current user can access topbar, return true
 			foreach  ( $current_user->roles as $role ) {
 				if ( in_array( $role, $roles_topbar ) ) {
 					return true;

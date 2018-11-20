@@ -1,7 +1,8 @@
 <?php 
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
+
 ?>
-<div class="table-wrapper theme-setup">
+<div class="table-wrapper content">
 	<h3><?php _e('Logo Setup', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="theme-setup">
 		<tbody>
@@ -14,19 +15,19 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 					<p>
 						<label title="<?php _e('Text Logo', 'cmp-coming-soon-maintenance');?>">
-						 	<input type="radio" class="cmp-logo" name="niteoCS_logo_type_<?php echo esc_attr($themeslug);?>" value="text"<?php if ( $niteoCS_logo_type == 'text') { echo ' checked="checked"'; } ?>>&nbsp;<?php _e('Text Logo', 'cmp-coming-soon-maintenance');?>
+						 	<input type="radio" class="cmp-logo" name="niteoCS_logo_type" value="text"<?php if ( $niteoCS_logo_type == 'text') { echo ' checked="checked"'; } ?>>&nbsp;<?php _e('Text Logo', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
 
 					<p>
 						<label title="<?php _e('Graphic Logo', 'cmp-coming-soon-maintenance');?>">
-						 	<input type="radio" class="cmp-logo" name="niteoCS_logo_type_<?php echo esc_attr($themeslug);?>" value="graphic"<?php if ( $niteoCS_logo_type == 'graphic') { echo ' checked="checked"'; } ?>>&nbsp;<?php _e('Graphic Logo', 'cmp-coming-soon-maintenance');?>
+						 	<input type="radio" class="cmp-logo" name="niteoCS_logo_type" value="graphic"<?php if ( $niteoCS_logo_type == 'graphic') { echo ' checked="checked"'; } ?>>&nbsp;<?php _e('Graphic Logo', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
 
 					<p>
 						<label title="<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>">
-						 	<input type="radio" class="cmp-logo" name="niteoCS_logo_type_<?php echo esc_attr($themeslug);?>" value="disabled"<?php if ( $niteoCS_logo_type == 'disabled') { echo ' checked="checked"'; } ?>>&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
+						 	<input type="radio" class="cmp-logo" name="niteoCS_logo_type" value="disabled"<?php if ( $niteoCS_logo_type == 'disabled') { echo ' checked="checked"'; } ?>>&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
 
@@ -36,13 +37,13 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 			<td>
 				<fieldset class="cmp-logo-switch text">
 					<p>
-						<input type="text" class="widefat" id="niteoCS-text-logo" name="niteoCS_text_logo_<?php echo esc_attr($themeslug);?>" placeholder="<?php _e('Click to set..', 'cmp-coming-soon-maintenance');?>" value="<?php echo esc_attr($niteoCS_text_logo); ?>" />
+						<input type="text" class="widefat" id="niteoCS-text-logo" name="niteoCS_text_logo" placeholder="<?php _e('Click to set..', 'cmp-coming-soon-maintenance');?>" value="<?php echo esc_attr($niteoCS_text_logo); ?>" />
 					</p>
 				</fieldset>
 
 				<fieldset class="cmp-logo-switch graphic">
 
-			        <input type="hidden" class="widefat" id="niteoCS-logo-id" name="niteoCS_logo_id_<?php echo esc_attr($themeslug);?>" value="<?php echo esc_attr( $niteoCS_logo_id ); ?>" />
+			        <input type="hidden" class="widefat" id="niteoCS-logo-id" name="niteoCS_logo_id" value="<?php echo esc_attr( $niteoCS_logo_id ); ?>" />
 			        <input id="add-logo" type="button" class="button" value="Select Logo" />
 			        
 			        <div class="logo-wrapper">

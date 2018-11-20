@@ -122,6 +122,9 @@ if ( isset( $_POST['niteoCS_roles_topbar'] ) ) {
 	update_option('niteoCS_roles_topbar', '[]');
 }
 
+
+
+
 $niteoCS_page_filter 		= get_option('niteoCS_page_filter', '0');
 
 $niteoCS_page_whitelist		= json_decode(get_option('niteoCS_page_whitelist', '[]'), true);
@@ -137,6 +140,8 @@ $bypass						= get_option('niteoCS_bypass', '0');
 $bypass_id 					= get_option('niteoCS_bypass_id', md5( get_home_url() ));
 
 $bypass_expire 				= get_option('niteoCS_bypass_expire', '172800');
+
+$topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 ?>
 
@@ -231,7 +236,7 @@ $bypass_expire 				= get_option('niteoCS_bypass_expire', '172800');
 
 				<div class="table-wrapper general">
 
-					<h3 class="no-icon"><?php _e('CMP User Roles Settings', 'cmp-coming-soon-maintenance');?></h3>
+					<h3 class="no-icon"><?php _e('CMP Bypass by User Roles', 'cmp-coming-soon-maintenance');?></h3>
 					<table class="general">
 						<tbody>
 						<tr>
@@ -276,45 +281,6 @@ $bypass_expire 				= get_option('niteoCS_bypass_expire', '172800');
 							</td>
 						</tr>
 
-						<tr>
-							<th>
-								<fieldset>
-									<legend class="screen-reader-text">
-										<span><?php _e('Top Bar Switch Access', 'cmp-coming-soon-maintenance');?></span>
-									</legend>
-
-									<p>
-										<h4><?php _e('Top Bar Switch Access', 'cmp-coming-soon-maintenance');?></h4>
-									</p>
-
-								</fieldset>
-							</th>
-
-							<td>
-								<fieldset style="margin-top: 1em;">
-									<h4><?php _e('Select User Roles which can access Top Bar CMP switch mode.', 'cmp-coming-soon-maintenance');?></h4>
-									
-									<select name="niteoCS_roles_topbar[]" class="cmp-user_roles" multiple="multiple">
-
-										<?php 
-										$roles = get_editable_roles();
-
-										foreach ( $roles as $role => $details ) {
-
-											if ( $role != 'administrator') { ?>
-												<option value="<?php echo esc_attr($role);?>" <?php echo in_array( $role, $niteoCS_roles_topbar ) ? 'selected' : '';?>><?php echo esc_attr( $details['name'] );?></option>
-												<?php 
-											}
-										} ?>
-
-									</select>
-
-									<p style="margin-top:0"><?php _e('Administrator role can always access Top Bar Switch.', 'cmp-coming-soon-maintenance');?></p>
-
-								</fieldset>
-
-							</td>
-						</tr>
 						<?php echo $this->render_settings->submit(); ?>
 
 						</tbody>
@@ -384,6 +350,72 @@ $bypass_expire 				= get_option('niteoCS_bypass_expire', '172800');
 
 				</div>
 
+				<div class="table-wrapper general">
+
+					<h3 class="no-icon"><?php _e('CMP Top Bar Icon', 'cmp-coming-soon-maintenance');?></h3>
+					<table class="general">
+						<tbody>
+
+						<tr>
+							<th>
+								<fieldset>
+									<legend class="screen-reader-text">
+										<span><?php _e('CMP Top Bar Icon', 'cmp-coming-soon-maintenance');?></span>
+									</legend>
+
+									<p>
+										<label title="Enabled">
+										 	<input type="radio" class="cmp-topbar-icon" name="niteoCS_topbar_icon" value="1" <?php checked('1', $topbar_icon);?>><?php _e('Enabled', 'cmp-coming-soon-maintenance');?>
+										</label>
+									</p>
+
+									<p>
+										<label title="Disabled">
+										 	<input type="radio" class="cmp-topbar-icon" name="niteoCS_topbar_icon" value="0" <?php checked('0', $topbar_icon);?>><?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
+										</label>
+									</p>
+
+								</fieldset>
+							</th>
+
+							<td>
+								<fieldset class="cmp-topbar-icon-switch x1" style="margin-top: 1em;">
+									<h4><?php _e('You can specify which roles have access to CMP Top Bar icon.', 'cmp-coming-soon-maintenance');?></h4>
+									
+									<select name="niteoCS_roles_topbar[]" class="cmp-user_roles" multiple="multiple">
+
+										<?php 
+										$roles = get_editable_roles();
+
+										foreach ( $roles as $role => $details ) {
+
+											if ( $role != 'administrator') { ?>
+												<option value="<?php echo esc_attr($role);?>" <?php echo in_array( $role, $niteoCS_roles_topbar ) ? 'selected' : '';?>><?php echo esc_attr( $details['name'] );?></option>
+												<?php 
+											}
+										} ?>
+
+									</select>
+
+									<p style="margin-top:0"><?php _e('Administrator role can always access Top Bar Icon', 'cmp-coming-soon-maintenance');?></p>
+
+								</fieldset>
+								
+								<div class="cmp-topbar-icon-switch x0">
+									<p><?php _e('CMP Top Bar Icon is disabled.', 'cmp-coming-soon-maintenance');?></p>
+									<img src="<?php echo plugins_url('/img/topbar.png', __FILE__);?>" alt="CMP Top Bar Icon">
+									<p><?php _e(' If you enable it again, you can quickly enable or disable Coming Soon Mode or check out CMP Preview without visiting CMP Settings Plugin page.', 'cmp-coming-soon-maintenance');?></p>
+								</div>
+
+							</td>
+						</tr>
+						<?php echo $this->render_settings->submit(); ?>
+
+						</tbody>
+					</table>
+
+				</div>
+
 			</div> <!-- <div class="cmp-inputs-wrapper"> -->
 
 		</div> <!-- <div class="cmp-settings-wrapper"> -->
@@ -402,6 +434,7 @@ $bypass_expire 				= get_option('niteoCS_bypass_expire', '172800');
 jQuery(document).ready(function($){
 	toggle_settings('page-whitelist');
 	toggle_settings('cmp-bypass');
+	toggle_settings('cmp-topbar-icon');
 
 	function toggle_settings ( classname ) {
 		// Logo type inputs

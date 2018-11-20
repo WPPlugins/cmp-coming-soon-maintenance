@@ -5,6 +5,8 @@ $themeslug 				= $this->cmp_selectedTheme();
 $downloadable_themes 	= $this->cmp_downloadable_themes();
 $ajax_nonce 			= wp_create_nonce( 'cmp-coming-soon-ajax-secret' );
 
+$logo_type 			= get_option('niteoCS_logo_type[test');
+
 // check onces and wordpress rights, else DIE
 if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 
@@ -29,16 +31,16 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 		update_option('niteoCS_theme', sanitize_text_field($_POST['niteoCS_select_theme']));
 	}
 
-	if (isset($_POST['niteoCS_logo_id_'.$themeslug]) && ( is_numeric($_POST['niteoCS_logo_id_'.$themeslug]) || empty($_POST['niteoCS_logo_id_'.$themeslug]))) {
-		update_option('niteoCS_logo_id['.$themeslug.']', sanitize_text_field($_POST['niteoCS_logo_id_'.$themeslug]));
-	}
-
-	if (isset($_POST['niteoCS_logo_type_'.$themeslug])) {
-		update_option('niteoCS_logo_type['.$themeslug.']', sanitize_text_field($_POST['niteoCS_logo_type_'.$themeslug]));
+	if (isset($_POST['niteoCS_logo_type'])) {
+		update_option('niteoCS_logo_type', sanitize_text_field($_POST['niteoCS_logo_type']));
 	} 
 
-	if (isset($_POST['niteoCS_text_logo_'.$themeslug])) {
-		update_option('niteoCS_text_logo['.$themeslug.']', sanitize_text_field($_POST['niteoCS_text_logo_'.$themeslug]));
+	if (isset($_POST['niteoCS_logo_id']) && ( is_numeric($_POST['niteoCS_logo_id']) || empty($_POST['niteoCS_logo_id']))) {
+		update_option('niteoCS_logo_id', sanitize_text_field($_POST['niteoCS_logo_id']));
+	}
+
+	if (isset($_POST['niteoCS_text_logo'])) {
+		update_option('niteoCS_text_logo', sanitize_text_field($_POST['niteoCS_text_logo']));
 	}
 
 	if (isset($_POST['niteoCS_font_headings_'.$themeslug])) {
@@ -344,9 +346,10 @@ $seo_nocache 				= get_option('niteoCS_seo_nocache', '0');
 $niteoCS_custom_css 		= stripslashes(get_option('niteoCS_custom_css', ''));
 
 //get theme specific settings
-$niteoCS_logo_type 				= get_option('niteoCS_logo_type['.$themeslug.']', 'text');
-$niteoCS_logo_id				= get_option('niteoCS_logo_id['.$themeslug.']');
-$niteoCS_text_logo 				= stripslashes(get_option('niteoCS_text_logo['.$themeslug.']', get_bloginfo( 'name', 'display' )));
+$niteoCS_logo_type 				= get_option('niteoCS_logo_type', 'text');
+$niteoCS_logo_id				= get_option('niteoCS_logo_id');
+$niteoCS_text_logo 				= stripslashes(get_option('niteoCS_text_logo', get_bloginfo( 'name', 'display' )));
+
 $niteoCS_heading_animation 		= get_option('niteoCS_heading_animation['.$themeslug.']', 'fadeInDown');
 $niteoCS_content_animation 		= get_option('niteoCS_content_animation['.$themeslug.']', 'fadeInUp');
 
@@ -496,9 +499,9 @@ add_thickbox();
 		<h2 class="nav-tab-wrapper">
 			<a class="nav-tab nav-tab-active general" href="<?php echo admin_url(); ?>admin.php?page=cmp-settings" data-tab="general"><i class="fa fa-cog" aria-hidden="true"></i><?php _e('Settings', 'cmp-coming-soon-maintenance');?></a>
 
-			<a class="nav-tab content" href="<?php echo admin_url(); ?>admin.php?page=cmp-settings" data-tab="content"><i class="fa fa-pencil-square-o" aria-hidden="true"></i><?php _e('Global Content', 'cmp-coming-soon-maintenance');?></a>
+			<a class="nav-tab content" href="<?php echo admin_url(); ?>admin.php?page=cmp-settings" data-tab="content"><i class="fa fa-pencil-square-o" aria-hidden="true"></i><?php _e('Content', 'cmp-coming-soon-maintenance');?></a>
 
-			<a class="nav-tab theme-setup" href="<?php echo admin_url(); ?>admin.php?page=cmp-settings" data-tab="theme-setup"><i class="fa fa-wrench" aria-hidden="true"></i><?php _e('Theme Setup', 'cmp-coming-soon-maintenance');?></a>
+			<a class="nav-tab theme-setup" href="<?php echo admin_url(); ?>admin.php?page=cmp-settings" data-tab="theme-setup"><i class="fa fa-wrench" aria-hidden="true"></i><?php _e('Customize', 'cmp-coming-soon-maintenance');?></a>
 
 			<a class="nav-tab seo" href="<?php echo admin_url(); ?>admin.php?page=cmp-settings" data-tab="seo"><i class="fa fa-line-chart" aria-hidden="true"></i><?php _e('SEO & Analytics', 'cmp-coming-soon-maintenance');?></a>
 
@@ -693,10 +696,25 @@ add_thickbox();
 		</div>
 
 		<?php 
-		} // if !empty($premium_themes ?> 
+		} // if !empty($premium_themes 
+
+
+		// get logo settings
+		if ( isset( $theme_supports['logo'] ) && $theme_supports['logo'] ) {
+			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-logo.php' ) ) {
+				require ( dirname(__FILE__) . '/inc/settings/settings-logo.php' );
+			}
+
+		} else { 
+			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-logo-disabled.php' ) ) {
+				require ( dirname(__FILE__) . '/inc/settings/settings-logo-disabled.php' );
+			}
+
+		} ?>
+
 
 		<div class="table-wrapper content">
-			<h3><?php _e('Content', 'cmp-coming-soon-maintenance');?></h3>
+			<h3><?php _e('Text Content', 'cmp-coming-soon-maintenance');?></h3>
 			<table class="content">
 				<tbody>
 				<tr class="body-title">
@@ -712,7 +730,12 @@ add_thickbox();
 					<th><?php _e('Message', 'cmp-coming-soon-maintenance');?></th>
 					<td>
 						<?php wp_editor( $this->niteo_sanitize_html( $niteoCS_body ), 'niteoCS_body', $settings = array('textarea_name'=>'niteoCS_body', 'editor_height'=>'300') ); ?>
+
+						<span class="cmp-hint">* <?php _e('WordPress embeds are fully supported. You can also add any custom HTML. No 3rd party shortcodes are currently supported.', 'cmp-coming-soon-maintenance');?></span>
 					</td>
+					
+
+
 				</tr>
 
 				<?php echo $this->render_settings->submit(); ?>
@@ -899,19 +922,6 @@ add_thickbox();
 		} else { 
 			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-footer-disabled.php' ) ) {
 				require_once ( dirname(__FILE__) . '/inc/settings/settings-footer-disabled.php' );
-			}
-
-		} 
-		
-		// get logo settings
-		if ( isset( $theme_supports['logo'] ) && $theme_supports['logo'] ) {
-			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-logo.php' ) ) {
-				require ( dirname(__FILE__) . '/inc/settings/settings-logo.php' );
-			}
-
-		} else { 
-			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-logo-disabled.php' ) ) {
-				require ( dirname(__FILE__) . '/inc/settings/settings-logo-disabled.php' );
 			}
 
 		} 
