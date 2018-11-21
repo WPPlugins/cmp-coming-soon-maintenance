@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 2.9.3
+Stable tag: 2.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,7 +115,12 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Everyone loves supports and great feedback! If you find our plugin helpful, you can go to wordpress.org and rate it! alternatively you can click on Donate button :)</p>
 
 == Changelog ==
-<h4>CMP 2.9.3 - xx-Nov-18 - New features update</h4>
+<h4>CMP 2.9.4 - 21-Nov-18 - small bug fix</h4>
+<ul>
+	<li>Fixed PHP notice error on plugins page - thanks @pressworthammer!</li>
+</ul>
+
+<h4>CMP 2.9.3 - 20-Nov-18 - New features update</h4>
 <ul>
 	<li>New feature: Notification Email will be send to the Website Administrator once the set Counter time expires.</li>
 	<li>New feature: Possibility to enable or disable CMP Icon in Admin Bar.</li>

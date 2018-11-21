@@ -1021,7 +1021,8 @@
 @media screen and (max-width:1270px) {
     .cmp-coming-soon-maintenance .cmp-inputs-wrapper,
     .cmp-coming-soon-maintenance #csoptions {
-        min-width: 100%
+        min-width: 100%;
+        max-width: 100%;
     }
 }
 
