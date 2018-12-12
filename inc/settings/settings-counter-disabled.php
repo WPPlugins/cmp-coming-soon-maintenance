@@ -1,4 +1,4 @@
-<div class="table-wrapper content wrapper-disabled closed">
+<div class="table-wrapper content wrapper-disabled">
 	<h3><?php _e('Countdown Timer Setup', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="content">
 		<tr>
@@ -24,7 +24,7 @@
 			</th>
 
 			<td id="counter-disabled">
-				<p><?php _e('Countdown Timer is disabled or is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
+				<p><?php _e('Countdown Timer is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
 			</td>
 
 		</tr>

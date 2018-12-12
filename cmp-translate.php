@@ -66,22 +66,22 @@ $cmp_translate_table->prepare_items();
 <div class="wrap cmp-coming-soon-maintenance">
 	<h1></h1>
 	<div id="icon-users" class="icon32"></div>
-	<div class="cmp-inputs-wrapper translate-settings">
-		 <h2><?php _e('Edit Translation Variables', 'cmp-coming-soon-maintenance');?></h2>
-		 <form name="cmp_translate_form" method="post" action="admin.php?page=cmp-translate&status=settings-saved">
-			<?php $cmp_translate_table->display(); ?>
-		<p class="cmp-submit">
-			<?php wp_nonce_field('save_options','save_options_field'); ?>
-			<input type="submit" name="Submit" class="button cmp-button submit" value="<?php _e('Save All Changes', 'cmp-coming-soon-maintenance'); ?>" id="submitChanges" />
-		</p>
-		</form>
+    <div class="settings-wrap">
+    	<div class="cmp-inputs-wrapper translate-settings">
+    		 <h2><?php _e('Edit Translation Variables', 'cmp-coming-soon-maintenance');?></h2>
+    		 <form name="cmp_translate_form" method="post" action="admin.php?page=cmp-translate&status=settings-saved">
+    			<?php $cmp_translate_table->display(); ?>
+    		<p class="cmp-submit">
+    			<?php wp_nonce_field('save_options','save_options_field'); ?>
+    			<input type="submit" name="Submit" class="button cmp-button submit" value="<?php _e('Save All Changes', 'cmp-coming-soon-maintenance'); ?>" id="submitChanges" />
+    		</p>
+    		</form>
 
-	</div>
-	<?php 
-	// get sidebar with "widgets"
-	if ( file_exists(dirname(__FILE__) . '/cmp-sidebar.php') ) {
-		require (dirname(__FILE__) . '/cmp-sidebar.php');
-	}
-
-	?>
+    	</div>
+    	<?php 
+    	// get sidebar with "widgets"
+    	if ( file_exists(dirname(__FILE__) . '/cmp-sidebar.php') ) {
+    		require (dirname(__FILE__) . '/cmp-sidebar.php');
+    	} ?>
+    </div>
 </div>

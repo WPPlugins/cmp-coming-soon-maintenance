@@ -31,7 +31,7 @@ $niteoCS_slider_auto 	= get_option('niteoCS_slider_auto['.$themeslug.']', '1');
 
 ?>
 
-<div class="table-wrapper theme-setup slider">
+<div class="table-wrapper content slider">
 	<h3><?php _e('Image Slider Setup', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="theme-setup slider">
 		<tr>

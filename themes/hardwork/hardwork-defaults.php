@@ -26,11 +26,9 @@ if ( isset( $_POST['niteoCS_footer_background_opacity_'.$themeslug] ) ) {
 }
 
 
-$banner_type			= get_option('niteoCS_banner['.$themeslug.']', '4');
-
-$banner_color			= get_option('niteoCS_banner_color['.$themeslug.']', '#e5e5e5');
-$font_color				= get_option('niteoCS_font_color['.$themeslug.']', '#494949');
-
+$banner_type        = get_option('niteoCS_banner', '2');
+$banner_color		= get_option('niteoCS_banner_color['.$themeslug.']', '#e5e5e5');
+$font_color			= get_option('niteoCS_font_color['.$themeslug.']', '#ffffff');
 $footer_background  = get_option('niteoCS_footer_background['.$themeslug.']', '#000000');
 $footer_opacity     = get_option('niteoCS_footer_background_opacity['.$themeslug.']', '0.4');
 

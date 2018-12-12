@@ -2,10 +2,10 @@
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 $themeslug 				= $this->cmp_selectedTheme();
-$downloadable_themes 	= $this->cmp_downloadable_themes();
-$ajax_nonce 			= wp_create_nonce( 'cmp-coming-soon-ajax-secret' );
 
-$logo_type 			= get_option('niteoCS_logo_type[test');
+$downloadable_themes 	= $this->cmp_downloadable_themes();
+
+$ajax_nonce 			= wp_create_nonce( 'cmp-coming-soon-ajax-secret' );
 
 // check onces and wordpress rights, else DIE
 if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
@@ -13,6 +13,8 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 	if( !wp_verify_nonce($_POST['save_options_field'], 'save_options') || !current_user_can('publish_pages') ) {
 		die('Sorry, but this request is invalid');
 	}
+
+	$this->cmp_purge_cache();
 
 	if ( isset($_POST['cmp-activate']) && is_numeric($_POST['cmp-activate']) ) {
 		update_option('niteoCS_activation',  sanitize_text_field($_POST['cmp-activate']));
@@ -24,8 +26,6 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 
 		update_option('niteoCS_status', false);
 	}
-
-	$this->cmp_purge_cache();
 
 	if ( isset($_POST['niteoCS_select_theme']) && in_array($_POST['niteoCS_select_theme'], $this->cmp_themes_available())) {
 		update_option('niteoCS_theme', sanitize_text_field($_POST['niteoCS_select_theme']));
@@ -89,59 +89,59 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 	}
 
 
-	if (isset($_POST['niteoCS_banner_'.$themeslug]) && is_numeric($_POST['niteoCS_banner_'.$themeslug])) {
-		update_option('niteoCS_banner['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_'.$themeslug]));
+	if (isset($_POST['niteoCS_banner']) && is_numeric($_POST['niteoCS_banner'])) {
+		update_option('niteoCS_banner', sanitize_text_field($_POST['niteoCS_banner']));
 	}
 
-	if (isset($_POST['niteoCS_banner_color_'.$themeslug])) {
-		update_option('niteoCS_banner_color['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_color_'.$themeslug]));
+	if (isset($_POST['niteoCS_banner_color'])) {
+		update_option('niteoCS_banner_color', sanitize_text_field($_POST['niteoCS_banner_color']));
 	}
 
 
-	if (isset($_POST['niteoCS_gradient_'.$themeslug])) {
-		update_option('niteoCS_gradient['.$themeslug.']', sanitize_text_field($_POST['niteoCS_gradient_'.$themeslug]));
+	if (isset($_POST['niteoCS_gradient'])) {
+		update_option('niteoCS_gradient', sanitize_text_field($_POST['niteoCS_gradient']));
 	}
 
-	if (isset($_POST['niteoCS_banner_gradient_one_'.$themeslug])) {
-		update_option('niteoCS_banner_gradient_one['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_gradient_one_'.$themeslug]));
+	if (isset($_POST['niteoCS_banner_gradient_one'])) {
+		update_option('niteoCS_banner_gradient_one', sanitize_text_field($_POST['niteoCS_banner_gradient_one']));
 	}
 
-	if (isset($_POST['niteoCS_banner_gradient_two_'.$themeslug])) {
-		update_option('niteoCS_banner_gradient_two['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_gradient_two_'.$themeslug]));
+	if (isset($_POST['niteoCS_banner_gradient_two'])) {
+		update_option('niteoCS_banner_gradient_two', sanitize_text_field($_POST['niteoCS_banner_gradient_two']));
 	}
 
-	if (isset($_POST['niteoCS_banner_pattern_'.$themeslug])) {
-		update_option('niteoCS_banner_pattern['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_pattern_'.$themeslug]));
+	if (isset($_POST['niteoCS_banner_pattern'])) {
+		update_option('niteoCS_banner_pattern', sanitize_text_field($_POST['niteoCS_banner_pattern']));
 	}
 
-	if (isset($_POST['niteoCS_banner_pattern_custom_'.$themeslug])) {
-		update_option('niteoCS_banner_pattern_custom['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_pattern_custom_'.$themeslug]));
+	if (isset($_POST['niteoCS_banner_pattern_custom'])) {
+		update_option('niteoCS_banner_pattern_custom', sanitize_text_field($_POST['niteoCS_banner_pattern_custom']));
 	}
 
-	if (isset($_POST['niteoCS_banner_video_'.$themeslug])) {
-		update_option('niteoCS_banner_video['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_video_'.$themeslug]));
+	if (isset($_POST['niteoCS_banner_video'])) {
+		update_option('niteoCS_banner_video]', sanitize_text_field($_POST['niteoCS_banner_video']));
 	}
 
-	if (isset($_POST['niteoCS_youtube_url_'.$themeslug])) {
-		update_option('niteoCS_youtube_url['.$themeslug.']', sanitize_text_field($_POST['niteoCS_youtube_url_'.$themeslug]));
+	if (isset($_POST['niteoCS_youtube_url'])) {
+		update_option('niteoCS_youtube_url', sanitize_text_field($_POST['niteoCS_youtube_url']));
 	}
 
-	if (isset($_POST['niteoCS_vimeo_url_'.$themeslug])) {
-		update_option('niteoCS_vimeo_url['.$themeslug.']', sanitize_text_field($_POST['niteoCS_vimeo_url_'.$themeslug]));
+	if (isset($_POST['niteoCS_vimeo_url'])) {
+		update_option('niteoCS_vimeo_url', sanitize_text_field($_POST['niteoCS_vimeo_url']));
 	}
 
-	if (isset($_POST['niteoCS_video_thumb_'.$themeslug])) {
-		update_option('niteoCS_video_thumb['.$themeslug.']', sanitize_text_field($_POST['niteoCS_video_thumb_'.$themeslug]));
+	if (isset($_POST['niteoCS_video_thumb'])) {
+		update_option('niteoCS_video_thumb', sanitize_text_field($_POST['niteoCS_video_thumb']));
 	}
 
-	if (isset($_POST['niteoCS_video_file_url'.$themeslug])) {
-		update_option('niteoCS_video_file_url['.$themeslug.']', sanitize_text_field($_POST['niteoCS_video_file_url'.$themeslug]));
+	if (isset($_POST['niteoCS_video_file_url'])) {
+		update_option('niteoCS_video_file_url', sanitize_text_field($_POST['niteoCS_video_file_url']));
 	}
 
-	if (isset($_POST['niteoCS_banner_id_'.$themeslug])) {
+	if (isset($_POST['niteoCS_banner_id'])) {
 			$allnums = true;
 			
-			$ids = explode( ',', $_POST['niteoCS_banner_id_'.$themeslug] );
+			$ids = explode( ',', $_POST['niteoCS_banner_id'] );
 			foreach ( $ids as $id ) {
 
 				if ( !is_numeric($id) ) {
@@ -149,52 +149,52 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 				}
 			}
 
-		if ( $allnums === true || $_POST['niteoCS_banner_id_'.$themeslug] == '' ) {
-			update_option('niteoCS_banner_id['.$themeslug.']', sanitize_text_field($_POST['niteoCS_banner_id_'.$themeslug]));
+		if ( $allnums === true || $_POST['niteoCS_banner_id'] == '' ) {
+			update_option('niteoCS_banner_id', sanitize_text_field($_POST['niteoCS_banner_id']));
 		}
 
 	}
 
-	if (isset($_POST['unsplash_feed_'.$themeslug]) && is_numeric($_POST['unsplash_feed_'.$themeslug])) {
-		update_option('niteoCS_unsplash_feed['.$themeslug.']', sanitize_text_field($_POST['unsplash_feed_'.$themeslug]));
+	if (isset($_POST['unsplash_feed']) && is_numeric($_POST['unsplash_feed'])) {
+		update_option('niteoCS_unsplash_feed', sanitize_text_field($_POST['unsplash_feed']));
 	}
 
-	if (isset($_POST['niteoCS_unsplash_0_'.$themeslug])) {
-		$url = $_POST['niteoCS_unsplash_0_'.$themeslug];
+	if (isset($_POST['niteoCS_unsplash_0'])) {
+		$url = $_POST['niteoCS_unsplash_0'];
 		// if we have url sanitize url
 		if (strpos($url, 'http://') !== false || strpos($url, 'https://') !== false) {
-			update_option('niteoCS_unsplash_0['.$themeslug.']', esc_url_raw($_POST['niteoCS_unsplash_0_'.$themeslug]));
+			update_option('niteoCS_unsplash_0', esc_url_raw($_POST['niteoCS_unsplash_0']));
 		} else {
 			// sanitize string
-			update_option('niteoCS_unsplash_0['.$themeslug.']', sanitize_text_field($_POST['niteoCS_unsplash_0_'.$themeslug]));
+			update_option('niteoCS_unsplash_0', sanitize_text_field($_POST['niteoCS_unsplash_0']));
 		}
 	}
 
-	if (isset($_POST['niteoCS_unsplash_2_'.$themeslug])) {
-		$url = $_POST['niteoCS_unsplash_2_'.$themeslug];
+	if (isset($_POST['niteoCS_unsplash_2'])) {
+		$url = $_POST['niteoCS_unsplash_2'];
 		// if we have url sanitize url
 		if (strpos($url, 'http://') !== false || strpos($url, 'https://') !== false) {
-			update_option('niteoCS_unsplash_2['.$themeslug.']', esc_url_raw($_POST['niteoCS_unsplash_2_'.$themeslug]));
+			update_option('niteoCS_unsplash_2', esc_url_raw($_POST['niteoCS_unsplash_2']));
 		} else {
 			// sanitize string
-			update_option('niteoCS_unsplash_2['.$themeslug.']', sanitize_text_field($_POST['niteoCS_unsplash_2_'.$themeslug]));
+			update_option('niteoCS_unsplash_2', sanitize_text_field($_POST['niteoCS_unsplash_2']));
 		}
 	}
 
-	if (isset($_POST['niteoCS_unsplash_3_'.$themeslug])) {
-		update_option('niteoCS_unsplash_3['.$themeslug.']', sanitize_text_field($_POST['niteoCS_unsplash_3_'.$themeslug]));
+	if (isset($_POST['niteoCS_unsplash_3'])) {
+		update_option('niteoCS_unsplash_3', sanitize_text_field($_POST['niteoCS_unsplash_3']));
 	}
 
-	if (isset($_POST['niteoCS_unsplash_1_'.$themeslug])) {
-		update_option('niteoCS_unsplash_1['.$themeslug.']', sanitize_text_field($_POST['niteoCS_unsplash_1_'.$themeslug]));
+	if (isset($_POST['niteoCS_unsplash_1'])) {
+		update_option('niteoCS_unsplash_1', sanitize_text_field($_POST['niteoCS_unsplash_1']));
 	}
 
 	if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 
-		if (isset($_POST['niteoCS_unsplash_feat_'.$themeslug])) {
-			update_option('niteoCS_unsplash_feat['.$themeslug.']', $this->sanitize_checkbox($_POST['niteoCS_unsplash_feat_'.$themeslug]));
+		if (isset($_POST['niteoCS_unsplash_feat'])) {
+			update_option('niteoCS_unsplash_feat', $this->sanitize_checkbox($_POST['niteoCS_unsplash_feat']));
 		} else {
-			update_option('niteoCS_unsplash_feat['.$themeslug.']', false);
+			update_option('niteoCS_unsplash_feat', false);
 		}
 	}
 
@@ -278,47 +278,59 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 		update_option('niteoCS_redirect_time', sanitize_text_field( $_POST['niteoCS_redirect_time']));
 	}
 
-
 	// background overlay 
-	if ( isset( $_POST['niteoCS_overlay_'.$themeslug] ) ) {
-		update_option( 'niteoCS_overlay['.$themeslug.']', sanitize_text_field( $_POST['niteoCS_overlay_'.$themeslug] ) );
+	if ( isset( $_POST['niteoCS_overlay'] ) ) {
+		update_option( 'niteoCS_overlay', sanitize_text_field( $_POST['niteoCS_overlay'] ) );
 	}
 
-	if ( isset( $_POST['niteoCS_overlay_'.$themeslug.'_color'] ) ) {
-		update_option( 'niteoCS_overlay['.$themeslug.'][color]', sanitize_hex_color( $_POST['niteoCS_overlay_'.$themeslug.'_color'] ) );
+	if ( isset( $_POST['niteoCS_overlay_color'] ) ) {
+		update_option( 'niteoCS_overlay[color]', sanitize_hex_color( $_POST['niteoCS_overlay_color'] ) );
 	}
 
-
-	if ( isset( $_POST['niteoCS_overlay_'.$themeslug.'_opacity'] ) ) {
-		update_option( 'niteoCS_overlay['.$themeslug.'][opacity]', sanitize_text_field( $_POST['niteoCS_overlay_'.$themeslug.'_opacity'] ) );
+	if ( isset( $_POST['niteoCS_overlay_opacity'] ) ) {
+		update_option( 'niteoCS_overlay[opacity]', sanitize_text_field( $_POST['niteoCS_overlay_opacity'] ) );
 	}
 
-	if ( isset( $_POST['niteoCS_overlay_'.$themeslug.'_gradient'] ) ) {
-		update_option('niteoCS_overlay['.$themeslug.'][gradient]', sanitize_text_field( $_POST['niteoCS_overlay_'.$themeslug.'_gradient'] ) );
+	if ( isset( $_POST['niteoCS_overlay_gradient'] ) ) {
+		update_option('niteoCS_overlay[gradient]', sanitize_text_field( $_POST['niteoCS_overlay_gradient'] ) );
 	}
 
-	if ( isset( $_POST['niteoCS_overlay_'.$themeslug.'_gradient_one'] ) ) {
-		update_option('niteoCS_overlay['.$themeslug.'][gradient_one]', sanitize_hex_color( $_POST['niteoCS_overlay_'.$themeslug.'_gradient_one'] ) );
+	if ( isset( $_POST['niteoCS_overlay_gradient_one'] ) ) {
+		update_option('niteoCS_overlay[gradient_one]', sanitize_hex_color( $_POST['niteoCS_overlay_gradient_one'] ) );
 	}
 
-	if ( isset( $_POST['niteoCS_overlay_'.$themeslug.'_gradient_two'] ) ) {
-		update_option('niteoCS_overlay['.$themeslug.'][gradient_two]', sanitize_hex_color( $_POST['niteoCS_overlay_'.$themeslug.'_gradient_two'] ) );
+	if ( isset( $_POST['niteoCS_overlay_gradient_two'] ) ) {
+		update_option('niteoCS_overlay[gradient_two]', sanitize_hex_color( $_POST['niteoCS_overlay_gradient_two'] ) );
 	}
 
-	if (isset($_POST['niteoCS_effect_blur_'.$themeslug]) && is_numeric($_POST['niteoCS_effect_blur_'.$themeslug])) {
-		update_option('niteoCS_effect_blur['.$themeslug.']', sanitize_text_field($_POST['niteoCS_effect_blur_'.$themeslug]));
+	if (isset($_POST['niteoCS_effect_blur']) && is_numeric($_POST['niteoCS_effect_blur'])) {
+		update_option('niteoCS_effect_blur', sanitize_text_field($_POST['niteoCS_effect_blur']));
 	}
 
-	$themeslug 	= sanitize_text_field($_POST['niteoCS_select_theme']);
+	if ( isset($_POST['niteoCS_overlay_text_status']) && $_POST['niteoCS_overlay_text_status'] == 'on' ) {
+		update_option('niteoCS_overlay_text[status]', '1' );
+
+	} else if ( isset($_POST['niteoCS_overlay_text_status']) && $_POST['niteoCS_overlay_text_status'] == 'off' ) {
+		update_option('niteoCS_overlay_text[status]', '0');
+	}
+
+	if ( isset($_POST['niteoCS_overlay_text_heading']) ) {
+		update_option('niteoCS_overlay_text[heading]', $this->niteo_sanitize_html($_POST['niteoCS_overlay_text_heading']));
+	}
+
+	if ( isset($_POST['niteoCS_overlay_text_paragraph']) ) {
+		update_option('niteoCS_overlay_text[paragraph]', $this->niteo_sanitize_html($_POST['niteoCS_overlay_text_paragraph']));
+	}
+
+	if ( isset($_POST['niteoCS_overlay_button_text']) ) {
+		update_option('niteoCS_overlay_text[button_text]', sanitize_text_field($_POST['niteoCS_overlay_button_text']));
+	}
+
+	if ( isset($_POST['niteoCS_overlay_button_url']) ) {
+		update_option('niteoCS_overlay_text[button_url]', sanitize_text_field($_POST['niteoCS_overlay_button_url']));
+	}
 }
 
-$overlay  						= get_option('niteoCS_overlay['.$themeslug.']', 'disabled');
-$overlay_color  				= get_option('niteoCS_overlay['.$themeslug.'][color]', '#0a0a0a');
-$overlay_opa 	 				= get_option('niteoCS_overlay['.$themeslug.'][opacity]', '0.4');
-$overlay_gradient   			= get_option('niteoCS_overlay['.$themeslug.'][gradient]', '#d53369:#cbad6d');
-$overlay_gradient_one_custom 	= get_option('niteoCS_overlay['.$themeslug.'][gradient_one]', '#e5e5e5');
-$overlay_gradient_two_custom 	= get_option('niteoCS_overlay['.$themeslug.'][gradient_two]', '#e5e5e5');
-$effect_blur 					= get_option('niteoCS_effect_blur['.$themeslug.']', '0.0');
 
 // get Settings TAB
 $niteoCS_URL_redirect 		= get_option('niteoCS_URL_redirect');
@@ -353,18 +365,19 @@ $niteoCS_text_logo 				= stripslashes(get_option('niteoCS_text_logo', get_blogin
 $niteoCS_heading_animation 		= get_option('niteoCS_heading_animation['.$themeslug.']', 'fadeInDown');
 $niteoCS_content_animation 		= get_option('niteoCS_content_animation['.$themeslug.']', 'fadeInUp');
 
-$niteoCS_banner_custom_id		= get_option('niteoCS_banner_id['.$themeslug.']');
-$niteoCS_unsplash_feed			= get_option('niteoCS_unsplash_feed['.$themeslug.']', '3');
-$niteoCS_unsplash_0				= get_option('niteoCS_unsplash_0['.$themeslug.']');
-$niteoCS_unsplash_1				= get_option('niteoCS_unsplash_1['.$themeslug.']');
-$niteoCS_unsplash_2				= get_option('niteoCS_unsplash_2['.$themeslug.']');
-$niteoCS_unsplash_3				= get_option('niteoCS_unsplash_3['.$themeslug.']');
-$niteoCS_unsplash_category		= get_option('niteoCS_unsplash_category['.$themeslug.']', 'buildings');
-$niteoCS_cat_keyword    		= get_option('niteoCS_cat_keyword['.$themeslug.']');
-$niteoCS_banner_color			= get_option('niteoCS_banner_color['.$themeslug.']', '#e5e5e5');
-$niteoCS_gradient 				= get_option('niteoCS_gradient['.$themeslug.']', '#ED5565:#D62739');
-$niteoCS_gradient_one_custom 	= get_option('niteoCS_banner_gradient_one['.$themeslug.']', '#e5e5e5');
-$niteoCS_gradient_two_custom	= get_option('niteoCS_banner_gradient_two['.$themeslug.']', '#e5e5e5');
+
+$niteoCS_banner_custom_id		= get_option('niteoCS_banner_id');
+$niteoCS_unsplash_feed			= get_option('niteoCS_unsplash_feed', '3');
+$niteoCS_unsplash_0				= get_option('niteoCS_unsplash_0');
+$niteoCS_unsplash_1				= get_option('niteoCS_unsplash_1');
+$niteoCS_unsplash_2				= get_option('niteoCS_unsplash_2');
+$niteoCS_unsplash_3				= get_option('niteoCS_unsplash_3');
+$niteoCS_unsplash_category		= get_option('niteoCS_unsplash_category', 'buildings');
+$niteoCS_cat_keyword    		= get_option('niteoCS_cat_keyword');
+$niteoCS_banner_color			= get_option('niteoCS_banner_color', '#e5e5e5');
+$niteoCS_gradient 				= get_option('niteoCS_gradient', '#ED5565:#D62739');
+$niteoCS_gradient_one_custom 	= get_option('niteoCS_banner_gradient_one', '#e5e5e5');
+$niteoCS_gradient_two_custom	= get_option('niteoCS_banner_gradient_two', '#e5e5e5');
 
 if ( $niteoCS_gradient != 'custom' ) {
 	$gradient = explode(":", $niteoCS_gradient);
@@ -375,14 +388,27 @@ if ( $niteoCS_gradient != 'custom' ) {
 	$niteoCS_gradient_two 			= '';
 }
 
-$niteoCS_banner_pattern     	= get_option('niteoCS_banner_pattern['.$themeslug.']', 'sakura');
-$niteoCS_banner_pattern_custom  = get_option('niteoCS_banner_pattern_custom['.$themeslug.']');
-$niteoCS_banner_video 			= get_option('niteoCS_banner_video['.$themeslug.']');
-$niteoCS_youtube_url 			= get_option('niteoCS_youtube_url['.$themeslug.']');
-$niteoCS_vimeo_url 				= get_option('niteoCS_vimeo_url['.$themeslug.']');
-$niteoCS_video_thumb 			= get_option('niteoCS_video_thumb['.$themeslug.']');
-$niteoCS_video_file_url 		= get_option('niteoCS_video_file_url['.$themeslug.']');
+$niteoCS_banner_pattern     	= get_option('niteoCS_banner_pattern', 'sakura');
+$niteoCS_banner_pattern_custom  = get_option('niteoCS_banner_pattern_custom');
+$niteoCS_banner_video 			= get_option('niteoCS_banner_video');
+$niteoCS_youtube_url 			= get_option('niteoCS_youtube_url');
+$niteoCS_vimeo_url 				= get_option('niteoCS_vimeo_url');
+$niteoCS_video_thumb 			= get_option('niteoCS_video_thumb');
+$niteoCS_video_file_url 		= get_option('niteoCS_video_file_url');
 
+$overlay  						= get_option('niteoCS_overlay', 'solid-color');
+$overlay_color  				= get_option('niteoCS_overlay[color]', '#0a0a0a');
+$overlay_opa 	 				= get_option('niteoCS_overlay[opacity]', '0.4');
+$overlay_gradient   			= get_option('niteoCS_overlay[gradient]', '#d53369:#cbad6d');
+$overlay_gradient_one_custom 	= get_option('niteoCS_overlay[gradient_one]', '#e5e5e5');
+$overlay_gradient_two_custom 	= get_option('niteoCS_overlay[gradient_two]', '#e5e5e5');
+$effect_blur 					= get_option('niteoCS_effect_blur', '0.0');
+
+$overlay_text_status			= get_option('niteoCS_overlay_text[status]', '1');
+$overlay_text_heading 			= stripslashes(get_option('niteoCS_overlay_text[heading]', 'NEW WEBSITE ON THE WAY!'));
+$overlay_text_paragraph 		= stripslashes(get_option('niteoCS_overlay_text[paragraph]', ''));
+$overlay_button_text 			= stripslashes(get_option('niteoCS_overlay_text[button_text]', 'Call to Action!'));
+$overlay_button_url 			= get_option('niteoCS_overlay_text[button_url]', '');
 
 // create default social media if they do not exists
 if ( !get_option('niteoCS_socialmedia') ) {
@@ -413,9 +439,12 @@ if (file_exists($this->cmp_themePath($this->cmp_selectedTheme()).$this->cmp_sele
 	include ( $this->cmp_themePath($this->cmp_selectedTheme()).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-defaults.php' );
 } 
 
+// set banner type again, if the themes are not upgraded after 2.9.5 release where this settings got theme settings independent
+$banner_type     				= get_option('niteoCS_banner', '2');
+
 // get logo url from id
 if ( $niteoCS_logo_id != '' ) {
-	$logo_url = wp_get_attachment_image_src($niteoCS_logo_id, 'medium');
+	$logo_url = wp_get_attachment_image_src($niteoCS_logo_id, 'large');
 	if ( isset($logo_url[0]) ){
 		$logo_url = $logo_url[0];
 	}
@@ -437,14 +466,12 @@ if ( $niteoCS_seo_img_id != '' ) {
 	}
 }
 
-// get logo url from id
+// get banner url from id
 if ( $niteoCS_banner_pattern == 'custom' && $niteoCS_banner_pattern_custom != '' ) {
 	$pattern_url = wp_get_attachment_image_src($niteoCS_banner_pattern_custom, 'thumbnail');
 	if ( isset($pattern_url[0]) ){
 		$pattern_url = $pattern_url[0];
 	}
-
-
 } else {
 	$pattern_url = plugins_url('/img/patterns/'.esc_attr($niteoCS_banner_pattern).'.png', __FILE__);
 }
@@ -457,19 +484,6 @@ if( isset($_POST['submit_theme']) ) {
 	$this->cmp_theme_upload($_FILES['fileToUpload']);
 }
 
-// Handle Theme update
-if( isset($_GET['action']) && $_GET['action'] == 'update-cmp-theme' && isset($_GET['theme'])) {
-	$slug = sanitize_text_field($_GET['theme']);
-	$theme_url = CMP_UPDATE_URL.'?action=download&slug='.$slug;
-	$update  = array(
-		'name' 		=> $slug,
-		'tmp_name' 	=> '',
-		'type' 		=> 'application/x-zip-compressed',
-		'url' 		=> $theme_url,
-	);
-
-	$this->cmp_theme_update_install($update);
-}
 
 add_thickbox();
 
@@ -487,12 +501,12 @@ add_thickbox();
 
 
 <div class="wrap cmp-coming-soon-maintenance content-settings">
-
 	<h1></h1>
 	
 	<div id="icon-options-general" class="icon32">
 		<br />
 	</div>
+	<div class="settings-wrap">
 	<form method="post"	action="admin.php?page=cmp-settings&status=settings-saved" id="csoptions">
 		
 		<?php wp_nonce_field('save_options','save_options_field'); ?>
@@ -669,7 +683,7 @@ add_thickbox();
 								
 								<div class="buttons-wrapper">
 
-									<a href="<?php echo esc_url ($premium_theme['url'] );?>" target="_blank" class="theme-purchase button hide"><i class="fa fa-download" aria-hidden="true"></i><?php echo sprintf(__('Get %s', 'cmp-coming-soon-maintenance'), ucwords( esc_html( str_replace('_', ' ', $theme_slug) ) ));?></a>
+									<a href="<?php echo esc_url ( $premium_theme['url'] );?>" target="_blank" class="theme-purchase button hide"><i class="fa fa-download" aria-hidden="true"></i><?php echo sprintf(__('Get %s', 'cmp-coming-soon-maintenance'), ucwords( esc_html( str_replace('_', ' ', $theme_slug) ) ));?></a>
 
 									<a href="<?php echo 'http://cmp.niteothemes.com/?cmp_preview=true&selector=true&theme='.$theme_slug.'&utm_source=cmp&utm_medium=referral&utm_campaign='.$theme_slug.'';?>" target="_blank" class="theme-preview button hide"><i class="fa fa-external-link" aria-hidden="true"></i><?php _e('PREVIEW', 'cmp-coming-soon-maintenance');?></a>
 
@@ -678,8 +692,8 @@ add_thickbox();
 								</div>
 
 								<div class="theme-inputs">
-									
 									<span class="theme-title"><?php echo ucwords( esc_html( str_replace('_', ' ', $theme_slug) ) );?></span>
+									<?php echo ( $premium_theme['price'] == '0' ) ? '<span class="theme-version"> ('. __('freebie') .')</span>' : ''; ?>
 								</div>
 							</div>
 
@@ -714,11 +728,11 @@ add_thickbox();
 
 
 		<div class="table-wrapper content">
-			<h3><?php _e('Text Content', 'cmp-coming-soon-maintenance');?></h3>
+			<h3><?php _e('Main Content', 'cmp-coming-soon-maintenance');?></h3>
 			<table class="content">
 				<tbody>
 				<tr class="body-title">
-					<th><?php _e('Title', 'cmp-coming-soon-maintenance');?></th>
+					<th><?php _e('Heading', 'cmp-coming-soon-maintenance');?></th>
 					<td>
 						<fieldset>
 							<input type="text" name="niteoCS_body_title" id="niteoCS_body_title" value="<?php echo esc_attr( $niteoCS_body_title ); ?>" class="regular-text code" placeholder="<?php _e('Leave empty to disable', 'cmp-coming-soon-maintenance');?>">
@@ -745,7 +759,30 @@ add_thickbox();
 
 		</div>
 
-		<?php 
+		<?php
+		// get background settings
+		if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-background.php' ) ) {
+			require ( dirname(__FILE__) . '/inc/settings/settings-background.php' );
+		}
+		
+		// get slider settings 
+		if ( isset( $theme_supports['slider'] ) && $theme_supports['slider'] ) {
+			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-slider.php' ) ) {
+				require  (dirname(__FILE__) . '/inc/settings/settings-slider.php' );
+			}
+
+		} else { 
+			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-slider-disabled.php' ) ) {
+				require ( dirname(__FILE__) . '/inc/settings/settings-slider-disabled.php' );
+			}
+
+		} 
+		
+		// include custom theme content settings
+		if ( file_exists($this->cmp_themePath($this->cmp_selectedTheme()).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-content_settings.php') ) {
+			include ( $this->cmp_themePath($this->cmp_selectedTheme()).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-content_settings.php' );
+		}
+
 		// get counter settings
 		if ( isset( $theme_supports['counter'] ) && $theme_supports['counter'] ) {
 			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-counter.php') ) {
@@ -926,10 +963,6 @@ add_thickbox();
 
 		} 
 
-		// get background settings
-		if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-background.php' ) ) {
-			require ( dirname(__FILE__) . '/inc/settings/settings-background.php' );
-		}
 
 		// special effects for premium themes
 		if ( in_array( $this->cmp_selectedTheme(), $this->cmp_premium_themes_installed() ) || ( isset( $theme_supports['special_effects'] )  && $theme_supports['special_effects'] ) )  { 
@@ -946,18 +979,7 @@ add_thickbox();
 			}	
 		}
 
-		// get slider settings 
-		if ( isset( $theme_supports['slider'] ) && $theme_supports['slider'] ) {
-			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-slider.php' ) ) {
-				require  (dirname(__FILE__) . '/inc/settings/settings-slider.php' );
-			}
 
-		} else { 
-			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-slider-disabled.php' ) ) {
-				require ( dirname(__FILE__) . '/inc/settings/settings-slider-disabled.php' );
-			}
-
-		} 
 
 		// include theme related settings
 		if ( file_exists( $this->cmp_themePath( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-settings.php' ) ) {
@@ -1250,6 +1272,7 @@ add_thickbox();
 	}
 
 	?>
+	</div>
 
 </div> <!-- <div id="wrap"> -->
 

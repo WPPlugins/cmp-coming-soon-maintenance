@@ -34,11 +34,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         }
 
-        
         switch ( $niteoCS_banner ) {
             // custom media
             case '0':
-                $banner_id = get_option('niteoCS_banner_id['.$themeslug.']');
+                $banner_id = get_option('niteoCS_banner_id');
                 
                 if ( $banner_id != '' ) {
                     $banner_ids = explode(',', $banner_id);
@@ -58,30 +57,30 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             case '1':
                 // unsplash
                 $background_class = 'image';
-                $unplash_feed   = get_option('niteoCS_unsplash_feed['.$themeslug.']', '3');
+                $unplash_feed   = get_option('niteoCS_unsplash_feed', '3');
 
                 switch ( $unplash_feed ) {
                     // specific photo from id
                     case '0':
-                        $params = array('feed' => '0', 'url' => get_option('niteoCS_unsplash_0['.$themeslug.']', '') );
+                        $params = array('feed' => '0', 'url' => get_option('niteoCS_unsplash_0', '') );
                         $unsplash = $this->niteo_unsplash(  $params );
                         break;
 
                     // random from user
                     case '1':
-                        $params = array('feed' => '1', 'custom_str' => get_option('niteoCS_unsplash_1['.$themeslug.']', '') );
+                        $params = array('feed' => '1', 'custom_str' => get_option('niteoCS_unsplash_1', '') );
                         $unsplash = $this->niteo_unsplash(  $params );
                         break;
 
                     // random from collection
                     case '2':
-                        $params = array('feed' => '2', 'url' => get_option('niteoCS_unsplash_2['.$themeslug.']', '') );
+                        $params = array('feed' => '2', 'url' => get_option('niteoCS_unsplash_2', '') );
                         $unsplash = $this->niteo_unsplash(  $params );
                         break;
 
                     // random photo
                     case '3':
-                        $params = array('feed' => '3', 'url' => get_option('niteoCS_unsplash_3['.$themeslug.']', ''), 'feat' => get_option('niteoCS_unsplash_feat['.$themeslug.']', '0') );
+                        $params = array('feed' => '3', 'url' => get_option('niteoCS_unsplash_3', ''), 'feat' => get_option('niteoCS_unsplash_feat', '0') );
                         $unsplash = $this->niteo_unsplash(  $params );
                         break;
                     default:
@@ -131,11 +130,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                         unsplash_img = unsplash_img.url + '&fit=crop&' + dimension;
 
 
-                        var image  = '<div id="background-image" class="image" style="background-image:></div>'; 
+                        var image  = '<div id="background-image" class="image" style="background-image:url()"></div>'; 
 
                         var image = document.createElement('div');
                         image.id = 'background-image';
-                        image.class = 'image';
+                        image.className = 'image';
                         image.style.backgroundImage = 'url('+unsplash_img+')';
 
                         var container = document.getElementById("background-wrapper");
@@ -170,13 +169,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             case '3':
                 // Pattern
-                $niteoCS_banner_pattern = get_option('niteoCS_banner_pattern['.$themeslug.']', 'sakura');
+                $niteoCS_banner_pattern = get_option('niteoCS_banner_pattern', 'sakura');
 
                 if ( $niteoCS_banner_pattern != 'custom' ) {
                     $banner_url =  plugin_dir_url( dirname( __FILE__ ) ).'img/patterns/'.esc_attr( $niteoCS_banner_pattern ).'.png';   
 
                 } else {
-                    $banner_url = get_option('niteoCS_banner_pattern_custom['.$themeslug.']');
+                    $banner_url = get_option('niteoCS_banner_pattern_custom');
                     $banner_url = wp_get_attachment_image_src( $banner_url, 'large' );
                     if ( isset($banner_url[0]) ){
                         $banner_url = $banner_url[0];
@@ -187,7 +186,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             case '4':
                 // Color
-                $color = get_option('niteoCS_banner_color['.$themeslug.']', '#e5e5e5');
+                $color = get_option('niteoCS_banner_color', '#e5e5e5');
                 $html ='<div id="background-image" class="color loaded" style="background-color:'.esc_url( $color ).'"></div>';
                 break;
 
@@ -198,10 +197,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             case '6':
                 // Gradient
                 $background_class = 'gradient';
-                $niteoCS_gradient = get_option('niteoCS_gradient['.$themeslug.']', '#1A2980:#26D0CE');
+                $niteoCS_gradient = get_option('niteoCS_gradient', '#1A2980:#26D0CE');
                 if ( $niteoCS_gradient == 'custom' ) {
-    				$niteoCS_gradient_one = get_option('niteoCS_banner_gradient_one['.$themeslug.']', '#e5e5e5');
-    				$niteoCS_gradient_two = get_option('niteoCS_banner_gradient_two['.$themeslug.']', '#e5e5e5');
+    				$niteoCS_gradient_one = get_option('niteoCS_banner_gradient_one', '#e5e5e5');
+    				$niteoCS_gradient_two = get_option('niteoCS_banner_gradient_two', '#e5e5e5');
                 } else {
     				$gradient = explode(":", $niteoCS_gradient);
     				$niteoCS_gradient_one 			= $gradient[0];
@@ -221,6 +220,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             $html .= $overlay;
         }
 
+        // add text overlay
+
+        $html .= $this->background_text_overlay( $themeslug );
+
         return $html;
     }
 
@@ -236,12 +239,12 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             }
         }
 
-        $niteoCS_banner     = get_option('niteoCS_banner['.$themeslug.']', '1');
-        $slider_count       = get_option('niteoCS_slider_count['.$themeslug.']', '3');
-        $slider_effect      = get_option('niteoCS_slider_effect['.$themeslug.']', 'true');
-        $slider_autoplay    = get_option('niteoCS_slider_auto['.$themeslug.']', '1');
+        $niteoCS_banner     = get_option('niteoCS_banner', '1');
+        $slider_count       = get_option('niteoCS_slider_count', '3');
+        $slider_effect      = get_option('niteoCS_slider_effect', 'true');
+        $slider_autoplay    = get_option('niteoCS_slider_auto', '1');
         
-        $banner_id = get_option('niteoCS_banner_id['.$themeslug.']');
+        $banner_id = get_option('niteoCS_banner_id');
         if ( $banner_id != '' ) {
             $banner_ids = explode(',', $banner_id);
         }
@@ -282,30 +285,30 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                     // unsplash
                     case '1':
-                        $unplash_feed   = get_option('niteoCS_unsplash_feed['.$themeslug.']', '3');
+                        $unplash_feed   = get_option('niteoCS_unsplash_feed', '3');
 
                         switch ( $unplash_feed ) {
                             // specific photo from id
                             case '0':
-                                $params = array( 'feed' => '0', 'url' => get_option('niteoCS_unsplash_0['.$themeslug.']', ''), 'count' => $slider_count );
+                                $params = array( 'feed' => '0', 'url' => get_option('niteoCS_unsplash_0', ''), 'count' => $slider_count );
                                 $unsplash = $this->niteo_unsplash(  $params );
                                 break;
 
                             // random from user
                             case '1':
-                                $params = array( 'feed' => '1', 'custom_str' => get_option('niteoCS_unsplash_1['.$themeslug.']', ''), 'count' => $slider_count  );
+                                $params = array( 'feed' => '1', 'custom_str' => get_option('niteoCS_unsplash_1', ''), 'count' => $slider_count  );
                                 $unsplash = $this->niteo_unsplash(  $params );
                                 break;
 
                             // random from collection
                             case '2':
-                                $params = array( 'feed' => '2', 'url' => get_option('niteoCS_unsplash_2['.$themeslug.']', ''), 'count' => $slider_count  );
+                                $params = array( 'feed' => '2', 'url' => get_option('niteoCS_unsplash_2', ''), 'count' => $slider_count  );
                                 $unsplash = $this->niteo_unsplash(  $params );
                                 break;
 
                             // random photo
                             case '3':
-                                $params = array( 'feed' => '3', 'url' => get_option('niteoCS_unsplash_3['.$themeslug.']', ''), 'feat' => get_option('niteoCS_unsplash_feat['.$themeslug.']', '0'), 'count' => $slider_count  );
+                                $params = array( 'feed' => '3', 'url' => get_option('niteoCS_unsplash_3', ''), 'feat' => get_option('niteoCS_unsplash_feat', '0'), 'count' => $slider_count  );
                                 $unsplash = $this->niteo_unsplash(  $params );
                                 break;
 
@@ -422,22 +425,22 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
      **/
     public function background_overlay( $themeslug ) {
 
-        $overlay = get_option('niteoCS_overlay['.$themeslug.']', 'disabled');
-        $opacity = get_option('niteoCS_overlay['.$themeslug.'][opacity]', '0.4');
+        $overlay = get_option('niteoCS_overlay', 'solid-color');
+        $opacity = get_option('niteoCS_overlay[opacity]', '0.4');
         $html = '';
 
         switch ( $overlay ) {
             case 'solid-color':
-                $color = get_option('niteoCS_overlay['.$themeslug.'][color]', '#0a0a0a');              
+                $color = get_option('niteoCS_overlay[color]', '#0a0a0a');              
                 $html = '<div class="background-overlay solid-color" style="background-color:'.esc_attr( $color ).';opacity:'.esc_attr( $opacity ).'"></div>';
                 break;
 
             case 'gradient':
-                $overlay_gradient               = get_option('niteoCS_overlay['.$themeslug.'][gradient]', '#d53369:#cbad6d');
+                $overlay_gradient               = get_option('niteoCS_overlay[gradient]', '#d53369:#cbad6d');
 
                 if ( $overlay_gradient == 'custom' ) {
-                    $gradient_one = get_option('niteoCS_overlay['.$themeslug.'][gradient_one]', '#e5e5e5');
-                    $gradient_two = get_option('niteoCS_overlay['.$themeslug.'][gradient_two]', '#e5e5e5');
+                    $gradient_one = get_option('niteoCS_overlay[gradient_one]', '#e5e5e5');
+                    $gradient_two = get_option('niteoCS_overlay[gradient_two]', '#e5e5e5');
                     
                 } else {
                     $gradient = explode(":", $overlay_gradient);
@@ -455,6 +458,35 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         return $html;
     }
+
+
+    /**
+     * render graphic Overlay text.
+     *
+     * @since 2.9.5
+     * @return HTML 
+     **/
+    public function background_text_overlay( $themeslug ) {
+        $overlay_text_status = get_option('niteoCS_overlay_text[status]', '1');
+
+        // return if overlay is disabled
+        if ( $overlay_text_status == '0' || !in_array( $themeslug, $this->cmp_overlay_text_themes() ) ) {
+            return;
+        }
+
+        $heading           = stripslashes(get_option('niteoCS_overlay_text[heading]', 'NEW WEBSITE ON THE WAY!'));
+        $paragraph         = stripslashes(get_option('niteoCS_overlay_text[paragraph]', ''));
+        $button_text       = stripslashes(get_option('niteoCS_overlay_text[button_text]', 'Call to Action!'));
+        $button_url        = get_option('niteoCS_overlay_text[button_url]', '');
+
+        $heading        = ( $heading == '' ) ? '' : '<h2 class="animated fadeInRight delay-small">'.esc_html( $heading ).'</h2>';
+        $paragraph      = ( $paragraph == '' ) ? '' : '<div class="animated fadeInRight delay-big">'. wpautop( esc_html( $paragraph ) ) . '</div>';
+        $button         = ( $button_text == '' ) ? '' : '<a href="'.esc_html( $button_url ).'" class="button animated fadeInRight delay-huge" target="_blank">'.esc_html( $button_text ).'</a>';
+
+        return '<div class="overlay-content">' . $heading . $paragraph . $button . '</div>';
+
+    }
+
 
     // render Social Icons
     public function cmp_social_icons( $mode = 'icon', $title = false, $themeslug = false, $class = '' ) {
@@ -529,6 +561,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'eclipse':
                 case 'frame':
                 case 'postery':
+                case 'agency':
                     $logo_type = 'text';
                     break;
 
@@ -560,13 +593,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 }
 
                 if ( isset($logo_url[0]) ) {
-                    $html = '<div class="logo-wrapper image' . esc_attr( $class ) . '"><img src="'.esc_url( $logo_url[0] ).'" class="graphic-logo" alt="logo"></div>';
+                    $html = '<div class="logo-wrapper image' . esc_attr( $class ) . '"><a href="'. esc_url( get_site_url() ) .'" style="text-decoration:none"><img src="'.esc_url( $logo_url[0] ).'" class="graphic-logo" alt="logo"></a></div>';
                 }
                 break;
 
             case 'text':
                 $text_logo = stripslashes(get_option('niteoCS_text_logo', get_bloginfo( 'name', 'display' )));
-                $html = '<div class="logo-wrapper text text-logo-wrapper' . esc_attr( $class ) . '"><h1 class="text-logo">'.esc_html( $text_logo ).'</h1></div>';
+                $html = '<div class="logo-wrapper text text-logo-wrapper' . esc_attr( $class ) . '"><a href="'. esc_url( get_site_url() ) .'" style="text-decoration:none"><h1 class="text-logo">'.esc_html( $text_logo ).'</h1></a></div>';
                 break;
 
             case 'disabled':
@@ -615,6 +648,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     case 'element':
                         $placeholder = 'SUBSCRIBE US';
                         break;
+                    case 'hardwork_premium' :
+                        $submit = 'Subscribe';
+                        break;
                     default:
                         break;
                 }
@@ -628,6 +664,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             }
 
             $submit = ( ( $this->cmp_selectedTheme() == 'postery' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'postery' ) ) ? '&#xf1d9;' : $submit;
+            $submit = ( ( $this->cmp_selectedTheme() == 'agency' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'agency' ) ) ? '&#xf105;' : $submit;
 
             ?>
             
@@ -715,7 +752,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                 var ajaxurl = "<?php echo admin_url('admin-ajax.php');?>";
 
-                function AJAXform( formID, buttonID, resultID, emailID, firstnameID, lastnameID, formMethod = 'POST' ){
+                function AJAXform( formID, buttonID, resultID, emailID, firstnameID, lastnameID ){
 
                     var selectForm = document.getElementById(formID); // Select the form by ID.
                     var selectButton = document.getElementById(buttonID); // Select the button by ID.
@@ -751,7 +788,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                         firstname = ( firstnameInput == null ) ? '' : firstnameInput.value;
                         lastname = ( lastnameInput == null ) ? '' : lastnameInput.value;
                  
-                        httpRequest.open(formMethod, ajaxurl, true);
+                        httpRequest.open('POST', ajaxurl, true);
                         httpRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
                         httpRequest.send('action=niteo_subscribe&ajax=true&form_honeypot=&email=' + emailInput.value + '&firstname=' + firstname + '&lastname=' + lastname);
                     }
@@ -770,7 +807,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                 /* Usage */
                 window.addEventListener("load",function(event) {
-                        AJAXform( 'subscribe-form', 'submit-subscribe', 'subscribe-response', 'email-subscribe', 'firstname-subscribe', 'lastname-subscribe', 'POST' );
+                        AJAXform( 'subscribe-form', 'submit-subscribe', 'subscribe-response', 'email-subscribe', 'firstname-subscribe', 'lastname-subscribe' );
                 });
 
             </script>
@@ -861,6 +898,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     $body = '<p>You can use <a href="https://niteothemes.com/projects/cmp-stylo-theme/">Stylo</a> as a landing page, maintenance or coming soon page. It supports both subscriber and contact form, all CMP background options and big beautiful counter.</p>';
                     break;
 
+                case 'agency':
+                    $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ipsum a arcu cursus vitae congue mauris. Eros in cursus turpis massa tincidunt.</p>';
+                    break;
+
                 default:
                     $body = wpautop( stripslashes( get_option('niteoCS_body', '') ) );
                     break;
@@ -918,6 +959,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                 case 'vega':
                     $title = 'NITEOTHEMES IS *COMING SOON!*';
+                    break;
+
+                case 'agency':
+                    $title = 'NEW WEBSITE ON THE WAY!';
                     break;
                 
                 default:
@@ -1051,7 +1096,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         ob_start();
 
         // add blur effect if enabled
-        $blur = get_option('niteoCS_effect_blur['. $themeslug .']', '0.0');
+        $blur = get_option('niteoCS_effect_blur', '0.0');
         if (  $blur != '0.0' ) {
              ?>
             <!-- blur effect -->
@@ -1076,7 +1121,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         if ( in_array( $this->cmp_selectedTheme(), $this->cmp_premium_themes_installed() ) )  { 
 
-            $effect = get_option('niteoCS_special_effect['.$themeslug.']', 'disabled');
+            $effect = get_option('niteoCS_special_effect', 'disabled');
 
             if ( $effect == 'constellation' ) { ?>
                 <!-- constellation effect -->
@@ -1159,9 +1204,8 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 } 
 
                 if ( image != null ) {
-                    image.className += " loaded";
-                    body.className += " loaded";
-
+                    image.classList.add('loaded');
+                    body.classList.add('loaded');
                 }
 
                 <?php
@@ -1195,13 +1239,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 <script src='<?php echo plugins_url('cmp-coming-soon-maintenance/js/vidim.min.js');?>'></script>
                 <script>
                     <?php 
-                    $video_poster   = wp_get_attachment_image_src( get_option('niteoCS_video_thumb['.$themeslug.']'), 'large' );
+                    $video_poster   = wp_get_attachment_image_src( get_option('niteoCS_video_thumb'), 'large' );
 
                     if ( !empty( $video_poster ) ) {
                         $video_poster = $video_poster[0];       
                     }
                     // video
-                    $source = get_option('niteoCS_banner_video['.$themeslug.']');
+                    $source = get_option('niteoCS_banner_video');
                     
                     // sanitize source
                     switch ( $source ) {
@@ -1217,7 +1261,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                     switch ( $source ) {
                         case 'YouTube':
-                            $banner_url = get_option('niteoCS_youtube_url['.$themeslug.']'); ?>
+                            $banner_url = get_option('niteoCS_youtube_url'); ?>
                         
                             var myBackground = new vidim( '#player', {
                                 src: '<?php echo esc_url( $banner_url ); ?>',
@@ -1231,7 +1275,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                             break;
 
                         case 'vimeo':
-                            $banner_url = get_option('niteoCS_vimeo_url['.$themeslug.']'); ?>
+                            $banner_url = get_option('niteoCS_vimeo_url'); ?>
                             var myBackground = new vidim( '#player', {
                                 src: '<?php echo esc_url( $banner_url ); ?>',
                                 type: 'vimeo',
@@ -1242,7 +1286,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                             break;
 
                         case 'video/mp4':
-                            $banner_url = get_option('niteoCS_video_file_url['.$themeslug.']');
+                            $banner_url = get_option('niteoCS_video_file_url');
                             $banner_url = wp_get_attachment_url( $banner_url ); ?>
                             var myBackground = new vidim( '#player', {
                                 src: [
@@ -1265,9 +1309,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             // SLIDER SCRIPTS FOR UNSPLASH or Custom IMAGES
             case '0': 
             case '1': 
-                if ( get_option('niteoCS_slider['.$themeslug.']', '0') == 1 ) {
-                    $slider_effect      = get_option('niteoCS_slider_effect['.$themeslug.']', 'true');
-                    $slider_autoplay    = get_option('niteoCS_slider_auto['.$themeslug.']', '1');
+                if ( get_option('niteoCS_slider', '0') == 1 ) {
+                    $slider_effect      = get_option('niteoCS_slider_effect', 'true');
+                    $slider_autoplay    = get_option('niteoCS_slider_auto', '1');
 
                     switch ( $slider_effect ) {
                         // slice effect scripts
@@ -1357,12 +1401,12 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
 
         // include jquery and CF7 scripts for stylo theme contact form 7
-        if ( $themeslug == 'stylo' && get_option('niteoCS_contact_form_type', 'cf7') == 'cf7' ) {
+        if ( in_array( $themeslug, $this->cmp_cf7_themes() ) && get_option('niteoCS_contact_form_type') == 'cf7' ) {
 
             $site_url = str_replace( '/', '\/', site_url() );
 
             // load jquery if not already loaded by slider 
-            if ( get_option('niteoCS_slider['.$themeslug.']', '1') == 1 && (get_option('niteoCS_banner['.$themeslug.']', '1') == 1 || get_option('niteoCS_banner['.$themeslug.']', '1') == 0 ) ) {              
+            if ( get_option('niteoCS_slider') == 1 && (get_option('niteoCS_banner') == 1 || get_option('niteoCS_banner') == 0 ) ) {              
 
             } else {
                 ?>
@@ -1385,7 +1429,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         // special effects scripts for premium themes
         if ( in_array( $this->cmp_selectedTheme(), $this->cmp_premium_themes_installed() ) )  { 
 
-            $effect = get_option('niteoCS_special_effect['.$themeslug.']', 'disabled');
+            $effect = get_option('niteoCS_special_effect', 'disabled');
 
             switch ( $effect ) {
                 case 'constellation': ?>
@@ -1406,7 +1450,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                               }
                             },
                             "color": {
-                              "value": "<?php echo esc_attr( get_option('niteoCS_special_effect['.$themeslug.'][constellation][color]', '#ffffff') );?>",
+                              "value": "<?php echo esc_attr( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>",
                             },
                             
                             "shape": {
@@ -1442,7 +1486,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                             "line_linked": {
                               "enable": true,
                               "distance": 120,
-                              "color": "<?php echo esc_attr( get_option('niteoCS_special_effect['.$themeslug.'][constellation][color]', '#ffffff') );?>",
+                              "color": "<?php echo esc_attr( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>",
                               "opacity": 0.4,
                               "width": 1
                             },

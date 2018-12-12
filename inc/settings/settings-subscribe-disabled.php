@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 ?>
 
-<div class="table-wrapper content wrapper-disabled closed" id="subscribe-section">
+<div class="table-wrapper content wrapper-disabled" id="subscribe-section">
 	<h3><?php _e('Subscribe Form', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="content">
 	<tbody>
@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 		</th>
 
 		<td id="subscribe-disabled">
-			<p><?php _e('Subscribe Form is disabled or is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
+			<p><?php _e('Subscribe Form is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
 		</td>
 
 	</tbody>

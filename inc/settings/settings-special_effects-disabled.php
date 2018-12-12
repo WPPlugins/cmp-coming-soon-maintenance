@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 ?>
 
-<div class="table-wrapper theme-setup wrapper-disabled closed">
+<div class="table-wrapper theme-setup wrapper-disabled">
 	<h3><?php _e('Special Effects', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="theme-setup">
 	<tbody>
@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 			<td>
 				<fieldset class="special-effect-switch disabled">
-					<p><?php _e('Special Effects are disabled or they are not supported by selected Theme.', 'cmp-coming-soon-maintenance')?></p>
+					<p><?php _e('Special Effects are not supported by selected Theme. Please activate another Theme with Special Effects Support.', 'cmp-coming-soon-maintenance')?></p>
 
 				</fieldset>
 

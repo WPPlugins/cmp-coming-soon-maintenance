@@ -88,9 +88,25 @@ $mailchimp_lists 			= json_decode(get_option('niteoCS_mailchimp_lists', false), 
 			<p><?php _e('Subscribe Form is disabled.', 'cmp-coming-soon-maintenance');?></p>
 		</td>
 
+		<?php if ( $this->cmp_selectedTheme() == 'agency' ): ?>
+
+		<?php 
+		if ( isset($_POST['niteoCS_subscribe_title']) ) {
+			update_option('niteoCS_subscribe_title', esc_html( $_POST['niteoCS_subscribe_title']) );
+		}
+
+		$niteoCS_subscribe_title 	= stripslashes( get_option('niteoCS_subscribe_title', 'SUBSCRIBE US') );
+		?>
+		<td  class="subscribe-switch x1 x2">
+			<label for="niteoCS_subscribe_title"><?php _e('Subcribe Form Title', 'cmp-coming-soon-maintenance');?>
+				<input type="text" name="niteoCS_subscribe_title" id="niteoCS_subscribe_title" value="<?php echo stripslashes( esc_attr($niteoCS_subscribe_title ));?>" class="regular-text code">
+			</label>
+		</td>
+		<?php endif; ?>
+
 		<td id="subscribe-3rdparty" class="subscribe-switch x1">
 			<fieldset>
-				<label class="subscribe" for="niteoCS_subscribe_code">3rd Party Plugin Shortcode
+				<label class="subscribe" for="niteoCS_subscribe_code"><?php _e('3rd Party Plugin Shortcode', 'cmp-coming-soon-maintenance');?>
 					<input type="text" name="niteoCS_subscribe_code" id="niteoCS_subscribe_code" value="<?php echo stripslashes( esc_attr($niteoCS_subscribe_code ));?>" class="regular-text code">
 				</label>
 

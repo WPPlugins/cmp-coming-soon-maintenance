@@ -28,7 +28,7 @@ if ( isset($_POST['niteoCS_social_background_color_'.$themeslug]) ) {
 }
 
 // set theme defaults
-$banner_type     				= get_option('niteoCS_banner['.$themeslug.']', '2');
+$banner_type     				= get_option('niteoCS_banner', '2');
 $active_color      				= get_option('niteoCS_active_color['.$themeslug.']', '#f37004');
 $font_color         			= get_option('niteoCS_font_color['.$themeslug.']', '#686868');
 $background_color   			= get_option('niteoCS_background_color['.$themeslug.']', '#ffffff');

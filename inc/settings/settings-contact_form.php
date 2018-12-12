@@ -58,7 +58,7 @@ $contact_form_label 		= get_option('niteoCS_contact_form_label', 'Get in Touch')
 		<td id="subscribe-3rdparty" class="contact-form-switch cf7">
 			<fieldset>
 
-				<label for="niteoCS_contact_form_label"><?php _e('Contact Form label', 'cmp-coming-soon-maintenance' );?>
+				<label for="niteoCS_contact_form_label"><?php _e('Contact Form Heading', 'cmp-coming-soon-maintenance' );?>
 					<input type="text" name="niteoCS_contact_form_label" value="<?php echo esc_attr( stripslashes( $contact_form_label ) );?>" class="regular-text code" placeholder="<?php _e('Leave empty to disable', 'cmp-coming-soon-maintenance');?>">
 				</label>
 

@@ -67,6 +67,7 @@ jQuery(document).ready(function($){
 	toggle_settings( 'cmp-logo' );
 	toggle_settings( 'background-type' );
 	toggle_settings( 'counter' );
+	toggle_settings( 'overlay-text' );
 
 	toggle_select( 'counter-action' );
 	toggle_select( 'subscribe-method' );
@@ -77,6 +78,7 @@ jQuery(document).ready(function($){
 	jQuery('.cmp-coming-soon-maintenance select:not(.headings-google-font):not(.content-google-font )').select2({
 		width: '100%',
 		minimumResultsForSearch: -1,
+		placeholder: 'Click to select..',
 	});
 
 	jQuery('.cmp-coming-soon-maintenance #cmp-status').click(function(){
@@ -987,6 +989,7 @@ jQuery(document).ready(function($){
 
 			var value = jQuery('.cmp-coming-soon-maintenance .' + classname + ':checked' ).val();
 			value = ( jQuery.isNumeric(value) ) ? 'x' + value : value;
+			value = ( value === undefined ) ? 'off' : value; 
 
 			jQuery('.cmp-coming-soon-maintenance .' + classname + '-switch.' + value).css('display','block');
 			jQuery('.cmp-coming-soon-maintenance .' + classname + '-switch:not(.' + value + ')').css('display','none');
@@ -1000,7 +1003,6 @@ jQuery(document).ready(function($){
 
 		jQuery('.cmp-coming-soon-maintenance .'+classname).change(function() {
 			var value = jQuery('.'+classname ).val();
-
 			value = ( jQuery.isNumeric(value) ) ? 'x' + value : value;
 
 			jQuery('.cmp-coming-soon-maintenance .' + classname + '.' + value).css('display','block');

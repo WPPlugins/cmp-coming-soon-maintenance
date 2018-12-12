@@ -1,4 +1,4 @@
-			<div class="table-wrapper content wrapper-disabled closed" id="copyright-section">
+			<div class="table-wrapper content wrapper-disabled" id="copyright-section">
 				<h3><?php _e('Footer Content', 'cmp-coming-soon-maintenance');?></h3>
 				<table class="content">
 				<tbody>

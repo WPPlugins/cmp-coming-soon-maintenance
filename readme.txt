@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 2.9.4
+Stable tag: 3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,7 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 15. CMP - Element Theme
 16. CMP - Apollo Theme
 17. CMP - Vega Theme
+18. CMP - Agency Theme
 
 
 == Installation ==
@@ -115,6 +116,15 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Everyone loves supports and great feedback! If you find our plugin helpful, you can go to wordpress.org and rate it! alternatively you can click on Donate button :)</p>
 
 == Changelog ==
+<h4>CMP 3.0 - 11-Dec-18</h4>
+<h3>**IMPORTANT NOTICE**</h3>
+<p>Once you update to new CMP version 3.0 you must also update your Premium themes (if you have any) due to compatibility issues!</p>
+<ul>
+	<li>New Premium Theme: CMP Agency! Check it out, it looks awesome!</li>
+	<li>UI Changes: Background image settings moved to Content Tab and is no longer Theme dependent. That means you set the image once and it is consistent for all Themes.</li>
+	<li>New Feature: Added support for WP Rocket Caching Plugin.</li>
+</ul>
+
 <h4>CMP 2.9.4 - 21-Nov-18 - small bug fix</h4>
 <ul>
 	<li>Fixed PHP notice error on plugins page - thanks @pressworthammer!</li>

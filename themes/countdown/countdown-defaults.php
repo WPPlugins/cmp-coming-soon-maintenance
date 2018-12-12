@@ -28,7 +28,7 @@ if (isset($_POST['niteoCS_social_location']) && $_POST['niteoCS_social_location'
 
 
 // get theme defaults
-$banner_type		= get_option('niteoCS_banner['.$themeslug.']', '6');
+$banner_type		= get_option('niteoCS_banner', '2');
 $niteoCS_gradient 	= get_option('niteoCS_gradient['.$themeslug.']', '#1A2980:#26D0CE');
 $active_color		= get_option('niteoCS_active_color['.$themeslug.']', '#e82e1e');
 $font_color			= get_option('niteoCS_font_color['.$themeslug.']', '#ffffff');

@@ -70,7 +70,7 @@ $niteoCS_counter_heading 	= get_option('niteoCS_counter_heading', 'STAY TUNED, W
 
 			<td id="counter-enabled" class="counter-switch x1">
 
-				<?php if ( $this->cmp_selectedTheme() == 'eclipse' ) :
+				<?php if ( $this->cmp_selectedTheme() == 'eclipse' || ( isset( $theme_supports['counter_title'] ) && $theme_supports['counter_title']  ) ) :
 					// heading used in Eclipse theme ?>
 					<fieldset>
 						<label for="niteoCS_counter_heading"><?php _e('Counter Heading', 'cmp-coming-soon-maintenance');?>

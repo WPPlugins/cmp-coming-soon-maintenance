@@ -149,7 +149,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 	<h1></h1>
 	<div id="icon-users" class="icon32"></div>
-
+	<div class="settings-wrap">
 	<form method="post"	action="admin.php?page=cmp-advanced&status=settings-saved" id="csoptions">
 		<?php wp_nonce_field('save_options','save_options_field'); ?>
 		
@@ -261,8 +261,6 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 										<?php 
 										$roles = get_editable_roles();
-
-
 
 										foreach ( $roles as $role => $details ) {
 
@@ -428,6 +426,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 	}
 
 	?>
+	</div>
 </div> <!-- <div id="wrap"> -->
 
 <script>
