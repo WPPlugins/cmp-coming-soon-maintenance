@@ -11,27 +11,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
     	$size = $this->isMobile() ? 'large' : 'full';
         $html = '';
         // change background to default image, if image preview background is set
-        if ( isset( $_GET['background'] ) && is_numeric( $_GET['background'] ) ) {
-            $niteoCS_banner = esc_attr($_GET['background']);
-            $theme          = esc_attr($_GET['theme']);
+        if ( isset( $_GET['background'] ) && !empty($_GET['background']) ) {
+            $niteoCS_banner = esc_attr( $_GET['background'] );
+        }
 
-            if ( $_GET['background'] == '1' ) {
-                // override background=1 (unsplash) to theme specific
-                switch ( $theme ) {
-                    case 'orbit':
-                    case 'frame':
-                    case 'eclipse':
-                    case 'element':
-                    case 'vega':
-                        // default image
-                        $niteoCS_banner = '2';
-                        break;
-                    
-                    default:
-                        break;
-                }
-            }
-
+        // change image background to default media
+        if ( isset( $_GET['background'] ) && $_GET['background'] == 1 )  {
+            $niteoCS_banner = '2';
         }
 
         switch ( $niteoCS_banner ) {
@@ -587,6 +573,18 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             case 'graphic':
                 // get logo id
                 $logo_id = get_option('niteoCS_logo_id');
+
+                if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+                    $theme  = esc_attr( $_GET['theme'] );
+                    switch ( $theme ) {
+                        case 'fifty':
+                            $logo_id = '33';
+                            break;
+
+                        default:
+                            break;
+                    }
+                }
                 // get logo
                 if ( $logo_id != '' ) {
                     $logo_url = wp_get_attachment_image_src( $logo_id, 'full' );
