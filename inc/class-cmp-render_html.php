@@ -20,6 +20,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             $niteoCS_banner = '2';
         }
 
+        // change image background to default media
+        if ( !isset( $_GET['background'] ) && isset($_GET['theme']) )  {
+            $niteoCS_banner = '2';
+        }
+
         switch ( $niteoCS_banner ) {
             // custom media
             case '0':
@@ -216,25 +221,41 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
     // render slider
     public function cmp_slider( $themeslug ) {
-
-        // change to background if preview background is set
-        if ( isset($_GET['background']) && is_numeric($_GET['background']) ) {
-            if ( $_GET['background'] != 1 ) {
-                echo '<div id="background-wrapper">'.$this->cmp_background($_GET['background'], $themeslug).'</div>';
-                return;
-            }
-        }
-
         $niteoCS_banner     = get_option('niteoCS_banner', '1');
         $slider_count       = get_option('niteoCS_slider_count', '3');
         $slider_effect      = get_option('niteoCS_slider_effect', 'true');
         $slider_autoplay    = get_option('niteoCS_slider_auto', '1');
-        
+        $size               = $this->isMobile() ? 'large' : 'full';
+
         $banner_id = get_option('niteoCS_banner_id');
         if ( $banner_id != '' ) {
             $banner_ids = explode(',', $banner_id);
         }
-        $size = $this->isMobile() ? 'large' : 'full';
+
+        // change slider images for theme preview
+        if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+            $theme  = esc_attr( $_GET['theme'] );
+            switch ( $theme ) {
+                case 'fifty':
+                    $banner_ids = array(23, 22, 21);
+                    $slider_effect = 'slice';
+                    break;
+                case 'stylo':
+                    $banner_ids = array(28, 29, 30, 31, 32);
+                    $slider_effect = 'true';
+                    break;
+                case 'apollo':
+                    $banner_ids = array(35, 36, 37);
+                    $slider_effect = 'mask-transition';
+                    break;
+                case 'vega': 
+                    echo $this->cmp_background( '2', $theme ) ;
+                    return false;
+                    break;
+                default:
+                    break;
+            }
+        }
 
         // break slider if only one custom image uploaded
         if ( $niteoCS_banner == '0' && isset( $banner_ids ) && count( $banner_ids ) < 2 ) {
@@ -413,11 +434,30 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         $overlay = get_option('niteoCS_overlay', 'solid-color');
         $opacity = get_option('niteoCS_overlay[opacity]', '0.4');
+        $color = get_option('niteoCS_overlay[color]', '#0a0a0a');   
         $html = '';
 
+        // change saved settings for CMP preview
+        if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+            $theme  = esc_attr( $_GET['theme'] );
+            switch ( $theme ) {
+                case 'fifty':
+                case 'vega':
+                    $opacity = '0';
+                    break;
+                case 'stylo':
+                    $slider_effect = 'true';
+                    break;
+                case 'apollo':
+                    $color = '#ffffff';
+                    break;
+                default:
+                    break;
+            }
+        }
+
         switch ( $overlay ) {
-            case 'solid-color':
-                $color = get_option('niteoCS_overlay[color]', '#0a0a0a');              
+            case 'solid-color':     
                 $html = '<div class="background-overlay solid-color" style="background-color:'.esc_attr( $color ).';opacity:'.esc_attr( $opacity ).'"></div>';
                 break;
 
@@ -648,6 +688,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                         break;
                     case 'hardwork_premium' :
                         $submit = 'Subscribe';
+                        break;
+                    case 'agency' :
+                        $niteoCS_subscribe_label = 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.';
                         break;
                     default:
                         break;
@@ -1310,7 +1353,23 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 if ( get_option('niteoCS_slider', '0') == 1 ) {
                     $slider_effect      = get_option('niteoCS_slider_effect', 'true');
                     $slider_autoplay    = get_option('niteoCS_slider_auto', '1');
-
+                    // change slider images for theme preview
+                    if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+                        $theme  = esc_attr( $_GET['theme'] );
+                        switch ( $theme ) {
+                            case 'fifty':
+                                $slider_effect = 'slice';
+                                break;
+                            case 'stylo':
+                                $slider_effect = 'true';
+                                break;
+                            case 'apollo':
+                                $slider_effect = 'mask-transition';
+                                break;
+                            default:
+                                break;
+                        }
+                    }
                     switch ( $slider_effect ) {
                         // slice effect scripts
                         case 'slice':
