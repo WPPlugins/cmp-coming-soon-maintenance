@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 3.0.2
+Stable tag: 3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,13 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Everyone loves supports and great feedback! If you find our plugin helpful, you can go to wordpress.org and rate it! alternatively you can click on Donate button :)</p>
 
 == Changelog ==
+<h4>CMP 3.1 - 19-Dec-18</h4>
+<ul>
+	<li>New Background Effect for Premium Themes: Floating Bubbles.</li>
+	<li>New Feature: Possibility to add custom external scripts to head and footer.</li>
+	<li>New Social Icon: Github as requested by @alessandro-mana</li>
+</ul>
+
 <h4>CMP 3.0.2 - 13-Dec-18</h4>
 <ul>
 	<li>Resolved issue with not functional Slider Settings after update to 3.0. Please also Update all Downloaded Themes.</li>

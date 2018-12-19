@@ -237,7 +237,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             $theme  = esc_attr( $_GET['theme'] );
             switch ( $theme ) {
                 case 'fifty':
-                    $banner_ids = array(23, 22, 21);
+                    $banner_ids = array(21, 22, 23);
                     $slider_effect = 'slice';
                     break;
                 case 'stylo':
@@ -249,10 +249,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     $slider_effect = 'mask-transition';
                     break;
                 case 'vega': 
-                    echo $this->cmp_background( '2', $theme ) ;
-                    return false;
+                    $banner_ids = array(52, 53);
+                    $slider_effect = 'true';
                     break;
                 default:
+                    $slider_effect = 'true';
                     break;
             }
         }
@@ -445,9 +446,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'vega':
                     $opacity = '0';
                     break;
-                case 'stylo':
-                    $slider_effect = 'true';
-                    break;
                 case 'apollo':
                     $color = '#ffffff';
                     break;
@@ -588,10 +586,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'frame':
                 case 'postery':
                 case 'agency':
+                case 'stylo':
                     $logo_type = 'text';
                     break;
 
-                case 'stylo':
+                
                 case 'hardwork_premium':
                 case 'fifty':
                 case 'element':
@@ -637,7 +636,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             case 'text':
                 $text_logo = stripslashes(get_option('niteoCS_text_logo', get_bloginfo( 'name', 'display' )));
-                $html = '<div class="logo-wrapper text text-logo-wrapper' . esc_attr( $class ) . '"><a href="'. esc_url( get_site_url() ) .'" style="text-decoration:none"><h1 class="text-logo">'.esc_html( $text_logo ).'</h1></a></div>';
+                $html = '<div class="logo-wrapper text text-logo-wrapper' . esc_attr( $class ) . '"><a href="'. esc_url( get_site_url() ) .'" style="text-decoration:none;color:inherit"><h1 class="text-logo">'.esc_html( $text_logo ).'</h1></a></div>';
                 break;
 
             case 'disabled':
@@ -819,6 +818,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                                 if ( result.status == 1 ) {
                                     selectForm.classList.remove('-subscribe-failed');
                                     selectForm.classList.add('-subscribe-successful');
+
+                                    <?php do_action('cmp-successfull-subscribe-action'); ?>
+
                                 } else {
                                     selectForm.classList.add('-subscribe-failed');
                                 }
@@ -859,49 +861,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
     }
 
-    public function cmp_head_scripts() {
-        switch ( get_option('niteoCS_analytics_status', 'disabled') ) {
-            //disabled analytics
-            case 'disabled':
-                break;
-            // google analytics
-            case 'google':
-
-                if ( get_option('niteoCS_analytics', '') !== '' ) { ?>
-                    <!-- Google analytics code -->
-                    <script>
-                      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-                      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-                      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-                      ga('create', '<?php echo esc_attr(get_option('niteoCS_analytics'));?>', 'auto');
-                      ga('send', 'pageview');
-
-                    </script>
-                    <?php 
-                } 
-
-                break;
-            // other js code
-            case 'other':
-                if ( get_option('niteoCS_analytics_other', '') !== '' ) {
-                    $niteoCS_analytics_other = get_option('niteoCS_analytics_other', ''); ?>
-                    <script>
-                      <?php echo stripslashes( esc_js( $niteoCS_analytics_other ) );?>
-
-                    </script>
-                    <?php 
-                } 
-
-                break;
-            default:
-                break;
-        }
-
-        return;
-    }
-
     /**
      * returns body content.
      *
@@ -918,8 +877,14 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     $body = '<p>Everti labores cu sea, ea eam choro semper, usu an quot vocibus euripidis. An vis porro insolens, ea graeci vulputate qui. Qui vidisse evertitur et, ea vis habemus fabellas. Everti labores cu sea, ea eam choro semper, usu an quot vocibus euripidis. An vis porro insolens, ea graeci vulputate qui. Qui vidisse evertitur et, ea vis habemus fabellas.</p>';
                     break;
 
+                case 'eclipse':
+                case 'apollo':
+                case 'vega':
+                    $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Tincidunt augue interdum velit euismod in pellentesque massa placerat.</p><p>Pellentesque id nibh tortor id aliquet. Netus et malesuada fames ac turpis egestas maecenas pharetra convallis. Tincidunt lobortis feugiat vivamus at augue eget arcu.</p>';
+                    break;
+
                 case 'countdown':
-                    $body = '<h2>We are currently improving our site</h2>';
+                    $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nulla posuere sollicitudin aliquam ultrices sagittis.</p>';
                     break;
 
                 case 'frame':
@@ -981,9 +946,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'fifty':
                     $title = 'We will be back soon!';
                     break;
+                case 'countdown':
+                case 'frame':
+                    $title = 'NEW WEBSITE WILL BE ONLINE SOON!';
+                    break;
 
                 case 'eclipse':
-                    $title = 'Free theme for our <a href="https://wordpress.org/plugins/cmp-coming-soon-maintenance/" target="_blank">Coming Soon WordPress plugin.</a>';
+                    $title = 'CMP Theme for our <a href="https://wordpress.org/plugins/cmp-coming-soon-maintenance/" target="_blank">Coming Soon WordPress plugin.</a>';
                     break;
 
                 case 'orbit':
@@ -996,6 +965,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                 case 'element':
                     $title = 'Coming Soon';
+                    break;
+
+                case 'apollo':
+                    $title = 'WEBSITE IS UNDER CONSTRUCTION!';
                     break;
 
                 case 'vega':
@@ -1157,34 +1130,46 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         </style>
         
         <?php 
-
         // check for premium themes special effects
-
         if ( in_array( $this->cmp_selectedTheme(), $this->cmp_premium_themes_installed() ) )  { 
 
             $effect = get_option('niteoCS_special_effect', 'disabled');
 
-            if ( $effect == 'constellation' ) { ?>
-                <!-- constellation effect -->
-                <style>
-                    .particles-js-canvas-el {position: absolute; top:0; left:0;}
-                    <?php 
-                    switch ( $themeslug ) {
-                        case 'frame': ?>
-                             .particles-js-canvas-el {z-index: -1;}
-                             #background-image, .video-banner {z-index: -3;}
-                             .background-overlay {z-index: -2;}
-                             <?php 
-                            break;
+            switch ( $effect ) {
+                 case 'constellation': ?>
+                    <!-- constellation effect -->
+                    <style>
+                        .particles-js-canvas-el {position: absolute; top:0; left:0;}
+                        <?php 
+                        switch ( $themeslug ) {
+                            case 'frame': ?>
+                                 .particles-js-canvas-el {z-index: -1;}
+                                 #background-image, .video-banner {z-index: -3;}
+                                 .background-overlay {z-index: -2;}
+                                 <?php 
+                                break;
 
-                        case 'stylo' ?>
-                            .particles-js-canvas-el {z-index: 1;}
-                            <?php
-                        default:
-                            break;
-                    } ?>
-                </style>
-                <?php
+                            case 'stylo':
+                            case 'eclipse': ?>
+                                .particles-js-canvas-el {z-index: 1;}
+                                <?php
+                            default:
+                                break;
+                        } ?>
+                    </style>
+                    <?php
+                     break;
+
+                 case 'bubbles': ?>
+                    <!-- constellation effect -->
+                    <style>
+                        canvas {position: absolute; top:0; left:0;}
+                    </style>
+                    <?php
+                     break;
+                 
+                 default:
+                     break;
             }
         }
 
@@ -1223,9 +1208,85 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         return false;
     }
 
+    /**
+     * echo HTML head stuff
+     *
+     * @return echo HTML 
+     **/
+    public function cmp_head_scripts() {
 
-    // Render Footer Javascripts
+        $head_scripts = json_decode( get_option('niteoCS_head_scripts', '[]'), true );
+        
+        if ( !empty( $head_scripts ) ) {
+            foreach ( $head_scripts as $script ) {
+                if ( $script != '' ) {
+                    $file = pathinfo( $script );
+                    switch ( $file['extension'] ) {
+                        case 'js':
+                            echo '<script src="' . esc_url( $script ). '"></script>' . PHP_EOL;
+                            break;
+                        case 'css':
+                            echo '<link href="' . esc_url( $script ). '" rel="stylesheet">' . PHP_EOL;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+
+        switch ( get_option('niteoCS_analytics_status', 'disabled') ) {
+            //disabled analytics
+            case 'disabled':
+                break;
+            // google analytics
+            case 'google':
+
+                if ( get_option('niteoCS_analytics', '') !== '' ) { ?>
+                    <!-- Google analytics code -->
+                    <script>
+                      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+                      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+                      ga('create', '<?php echo esc_attr(get_option('niteoCS_analytics'));?>', 'auto');
+                      ga('send', 'pageview');
+
+                    </script>
+                    <?php 
+                } 
+
+                break;
+            // other js code
+            case 'other':
+                if ( get_option('niteoCS_analytics_other', '') !== '' ) {
+                    $niteoCS_analytics_other = get_option('niteoCS_analytics_other', ''); ?>
+                    <script>
+                      <?php echo stripslashes( esc_js( $niteoCS_analytics_other ) );?>
+
+                    </script>
+                    <?php 
+                } 
+
+                break;
+            default:
+                break;
+        }
+
+        return;
+    }
+
+
+    /**
+     * echo Javascripts for Themes.
+     *
+     * @param  array background type, themeslug
+     * @return echo HTML 
+     **/
     public function cmp_javascripts( $background, $themeslug ) {
+
+        $jquery = FALSE;
 
         if ( isset($_GET['background']) && is_numeric($_GET['background']) ) {
             $background = esc_attr($_GET['background']);
@@ -1353,6 +1414,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 if ( get_option('niteoCS_slider', '0') == 1 ) {
                     $slider_effect      = get_option('niteoCS_slider_effect', 'true');
                     $slider_autoplay    = get_option('niteoCS_slider_auto', '1');
+
                     // change slider images for theme preview
                     if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
                         $theme  = esc_attr( $_GET['theme'] );
@@ -1360,16 +1422,15 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                             case 'fifty':
                                 $slider_effect = 'slice';
                                 break;
-                            case 'stylo':
-                                $slider_effect = 'true';
-                                break;
                             case 'apollo':
                                 $slider_effect = 'mask-transition';
                                 break;
                             default:
+                                $slider_effect = 'true';
                                 break;
                         }
                     }
+
                     switch ( $slider_effect ) {
                         // slice effect scripts
                         case 'slice':
@@ -1383,8 +1444,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                         // mask transition effect scripts
                         case 'mask-transition':
-                            ?>
-                            <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>
+                            if ( !$jquery ) {
+                                echo '<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>';
+                                $jquery = TRUE;
+                            } ?>
                             <script src='<?php echo $this->cmp_themeURL($themeslug).$themeslug.'/js/modernizr-custom.js';?>'></script>
                             <script src='<?php echo $this->cmp_themeURL($themeslug).$themeslug.'/js/imagesloaded.pkgd.min.js';?>'></script>
                             <script src='<?php echo $this->cmp_themeURL($themeslug).$themeslug.'/js/mask-transition.js';?>'></script>
@@ -1393,9 +1456,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                             break;
                         // default (true, false) means slick carousel scripts
                         default:
-                            ?>
+                            if ( !$jquery ) {
+                                echo '<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>';
+                                $jquery = TRUE;
+                            } ?>
                             <!-- slick carousel script -->
-                            <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>
                             <script src='https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.js'></script>
                             <script>
                                 $('#slider').slick({
@@ -1462,13 +1527,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             $site_url = str_replace( '/', '\/', site_url() );
 
-            // load jquery if not already loaded by slider 
-            if ( get_option('niteoCS_slider') == 1 && (get_option('niteoCS_banner') == 1 || get_option('niteoCS_banner') == 0 ) ) {              
-
-            } else {
-                ?>
-                <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>
-                <?php 
+            if ( !$jquery ) {
+                echo '<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>';
+                $jquery = TRUE;
             } ?>
             
             <!-- CF7 script -->
@@ -1488,106 +1549,44 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             $effect = get_option('niteoCS_special_effect', 'disabled');
 
+            // overwrite contstellation for preview
+            if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+                $theme  = esc_attr( $_GET['theme'] );
+                switch ( $theme ) {
+                    case 'stylo':
+                    case 'agency':
+                    case 'eclipse':
+                    case 'element':
+                    case 'hardwork_premium':
+                        $effect = 'constellation';
+                        break;
+                    default:
+                        $effect = 'disabled';
+                        break;
+                }
+            }
+
             switch ( $effect ) {
                 case 'constellation': ?>
                     <!-- load external Particles script -->
-                    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+                    <script src="//cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
                     <!-- INI particles -->
                     <script>
-                        /* ---- particles.js config ---- */
-                        var wrapper = document.getElementById('background-wrapper');
-                        var background = ( wrapper === null ) ? 'slider-wrapper' : 'background-wrapper';
-                        particlesJS(background, {
-                          "particles": {
-                            "number": {
-                              "value": 100,
-                              "density": {
-                                "enable": true,
-                                "value_area":1000
-                              }
-                            },
-                            "color": {
-                              "value": "<?php echo esc_attr( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>",
-                            },
+                        var wrapper=document.getElementById("background-wrapper"),background=null===wrapper?"slider-wrapper":"background-wrapper";particlesJS(background,{particles:{number:{value:100,density:{enable:!0,value_area:1e3}},color:{value:"<?php echo esc_attr( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>"},shape:{type:"circle",stroke:{width:0,color:"#fff"},polygon:{nb_sides:5}},opacity:{value:.6,random:!1,anim:{enable:!1,speed:1,opacity_min:.1,sync:!1}},size:{value:2,random:!0,anim:{enable:!1,speed:40,size_min:.1,sync:!1}},line_linked:{enable:!0,distance:120,color:"<?php echo esc_attr( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>",opacity:.4,width:1}},interactivity:{detect_on:"canvas",events:{onhover:{enable:!0,mode:"grab"},onclick:{enable:!1},resize:!0},modes:{grab:{distance:140,line_linked:{opacity:1}},bubble:{distance:400,size:40,duration:2,opacity:8,speed:3},repulse:{distance:200,duration:.4},push:{particles_nb:4},remove:{particles_nb:2}}},retina_detect:!0});
+                    </script>
+                    <?php 
+                    break;
+
+                case 'bubbles':
+                    if ( !$jquery ) {
+                        echo '<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>';
+                        $jquery = TRUE;
+                    } ?>
+                    <!-- INI particles -->
+                    <script>
+
+                        var $wrapper=$("#background-wrapper").length?$("#background-wrapper"):$("#slider-wrapper");$wrapper.append("<canvas></canvas><canvas></canvas><canvas></canvas>"),function(a){var e=$wrapper.children("canvas"),n=e[0],r=e[1],i=e[2],o={circle:{amount:18,layer:3,color:[<?php echo $this->hex2rgba( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>],alpha:.3},line:{amount:12,layer:3,color:[<?php echo $this->hex2rgba( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>],alpha:.3},speed:.5,angle:20};if(n.getContext){n.getContext("2d");var t,l,c,d=r.getContext("2d"),m=i.getContext("2d"),w=window.Math,s=o.angle/360*w.PI*2,p=[],u=[];requestAnimationFrame=window.requestAnimationFrame||window.mozRequestAnimationFrame||window.webkitRequestAnimationFrame||window.msRequestAnimationFrame||window.oRequestAnimationFrame||function(a,e){setTimeout(a,1e3/60)},cancelAnimationFrame=window.cancelAnimationFrame||window.mozCancelAnimationFrame||window.webkitCancelAnimationFrame||window.msCancelAnimationFrame||window.oCancelAnimationFrame||clearTimeout;var h=function(){t=a(window).width(),l=a(window).height(),e.each(function(){this.width=t,this.height=l})},v=function(){var a,e,n,r,i,h,f,y,g,A,F,C,b,x,q=w.sin(s),R=w.cos(s);if(o.circle.amount>0&&o.circle.layer>0){d.clearRect(0,0,t,l);for(var k=0,S=p.length;k<S;k++){var $=(I=p[k]).x,P=I.y,T=I.radius,z=I.speed;$>t+T?$=-T:$<-T?$=t+T:$+=q*z,P>l+T?P=-T:P<-T?P=l+T:P-=R*z,I.x=$,I.y=P,a=$,e=P,n=T,r=I.color,i=I.alpha,h=void 0,(h=d.createRadialGradient(a,e,n,a,e,0)).addColorStop(0,"rgba("+r[0]+","+r[1]+","+r[2]+","+i+")"),h.addColorStop(1,"rgba("+r[0]+","+r[1]+","+r[2]+","+(i-.1)+")"),d.beginPath(),d.arc(a,e,n,0,2*w.PI,!0),d.fillStyle=h,d.fill()}}if(o.line.amount>0&&o.line.layer>0){m.clearRect(0,0,t,l);var G=0;for(S=u.length;G<S;G++){$=(I=u[G]).x,P=I.y;var I,j=I.width;z=I.speed;$>t+j*q?$=-j*q:$<-j*q?$=t+j*q:$+=q*z,P>l+j*R?P=-j*R:P<-j*R?P=l+j*R:P-=R*z,I.x=$,I.y=P,f=$,y=P,g=j,A=I.color,F=I.alpha,void 0,void 0,x=void 0,C=f+w.sin(s)*g,b=y-w.cos(s)*g,(x=m.createLinearGradient(f,y,C,b)).addColorStop(0,"rgba("+A[0]+","+A[1]+","+A[2]+","+F+")"),x.addColorStop(1,"rgba("+A[0]+","+A[1]+","+A[2]+","+(F-.1)+")"),m.beginPath(),m.moveTo(f,y),m.lineTo(C,b),m.lineWidth=3,m.lineCap="round",m.strokeStyle=x,m.stroke()}}c=requestAnimationFrame(v)},f=function(){if(p=[],u=[],o.circle.amount>0&&o.circle.layer>0)for(var a=0;a<o.circle.amount/o.circle.layer;a++)for(var e=0;e<o.circle.layer;e++)p.push({x:w.random()*t,y:w.random()*l,radius:w.random()*(20+5*e)+(20+5*e),color:o.circle.color,alpha:.2*w.random()+(o.circle.alpha-.1*e),speed:o.speed*(1+.5*e)});if(o.line.amount>0&&o.line.layer>0)for(var n=0;n<o.line.amount/o.line.layer;n++)for(var r=0;r<o.line.layer;r++)u.push({x:w.random()*t,y:w.random()*l,width:w.random()*(20+5*r)+(20+5*r),color:o.line.color,alpha:.2*w.random()+(o.line.alpha-.1*r),speed:o.speed*(1+.5*r)});cancelAnimationFrame(c),c=requestAnimationFrame(v)};a(document).ready(function(){h(),f()}),a(window).resize(function(){h(),f()})}}(jQuery);
                             
-                            "shape": {
-                              "type": "circle",
-                              "stroke": {
-                                "width": 0,
-                                "color": "#fff"
-                              },
-                              "polygon": {
-                                "nb_sides": 5
-                              },
-                            },
-                            "opacity": {
-                              "value": 0.6,
-                              "random": false,
-                              "anim": {
-                                "enable": false,
-                                "speed": 1,
-                                "opacity_min": 0.1,
-                                "sync": false
-                              }
-                            },
-                            "size": {
-                              "value": 2,
-                              "random": true,
-                              "anim": {
-                                "enable": false,
-                                "speed": 40,
-                                "size_min": 0.1,
-                                "sync": false
-                              }
-                            },
-                            "line_linked": {
-                              "enable": true,
-                              "distance": 120,
-                              "color": "<?php echo esc_attr( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>",
-                              "opacity": 0.4,
-                              "width": 1
-                            },
-                          },
-                          "interactivity": {
-                            "detect_on": "canvas",
-                            "events": {
-                              "onhover": {
-                                "enable": true,
-                                "mode": "grab"
-                              },
-                              "onclick": {
-                                "enable": false
-                              },
-                              "resize": true
-                            },
-                            "modes": {
-                              "grab": {
-                                "distance": 140,
-                                "line_linked": {
-                                  "opacity": 1
-                                }
-                              },
-                              "bubble": {
-                                "distance": 400,
-                                "size": 40,
-                                "duration": 2,
-                                "opacity": 8,
-                                "speed": 3
-                              },
-                              "repulse": {
-                                "distance": 200,
-                                "duration": 0.4
-                              },
-                              "push": {
-                                "particles_nb": 4
-                              },
-                              "remove": {
-                                "particles_nb": 2
-                              }
-                            }
-                          },
-                          "retina_detect": true
-                        });
                     </script>
                     <?php 
                     break;
@@ -1629,7 +1628,27 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 })( window, document );
             </script>
             <?php 
-        }      
+        }
+
+        $footer_scripts = json_decode( get_option('niteoCS_footer_scripts', '[]'), true );
+
+        if ( !empty( $footer_scripts ) ) {
+            foreach ( $footer_scripts as $f_script ) {
+                if ( $f_script != '' ) {
+                    $file = pathinfo( $f_script );
+                    switch ( $file['extension'] ) {
+                        case 'js':
+                            echo '<script src="' . esc_url( $f_script ). '"></script>' . PHP_EOL;
+                            break;
+                        case 'css':
+                            echo '<link href="' . esc_url( $f_script  ). '" rel="stylesheet">' . PHP_EOL;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }   
 
         return false;
     }

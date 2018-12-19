@@ -3,6 +3,11 @@ $( document ).ready(function() {
 	var timeout;
 	var slug;
 	var premium = $('#theme-preview').data('premium');
+	if ( typeof ga === 'undefined' ) {
+		ga = function() {
+			return false;
+		}
+	}
 
 	$('iframe').one('load', function() {
 	    $('body').addClass('loaded');

@@ -8,7 +8,6 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 	}
 }
 
-
 // get all wp pages to array(id->name);
 $pages = $this->cmp_get_pages();
 
@@ -122,6 +121,37 @@ if ( isset( $_POST['niteoCS_roles_topbar'] ) ) {
 	update_option('niteoCS_roles_topbar', '[]');
 }
 
+// update cmp roles topbar access
+if ( isset( $_POST['niteoCS_head_scripts'] ) ) {
+
+	$head_scripts = $_POST['niteoCS_head_scripts'];
+	$sane = false;
+
+	foreach ( $head_scripts as $id => $head_script ) {
+		$h_scripts[$id] = sanitize_text_field($head_script);
+	}
+
+	update_option('niteoCS_head_scripts', json_encode( $h_scripts ));
+
+} else if ($_SERVER['REQUEST_METHOD'] == 'POST' ){
+	update_option('niteoCS_head_scripts', '[]');
+}
+
+// update cmp roles topbar access
+if ( isset( $_POST['niteoCS_footer_scripts'] ) ) {
+
+	$footer_scripts = $_POST['niteoCS_footer_scripts'];
+	$sane = false;
+
+	foreach ( $footer_scripts as $id => $footer_script ) {
+		$f_scripts[$id] = sanitize_text_field( $footer_script );
+	}
+
+	update_option('niteoCS_footer_scripts', json_encode( $f_scripts ));
+	
+} else if ($_SERVER['REQUEST_METHOD'] == 'POST' ){
+	update_option('niteoCS_footer_scripts', '[]');
+}
 
 
 
@@ -134,6 +164,10 @@ $niteoCS_page_blacklist		= json_decode(get_option('niteoCS_page_blacklist', '[]'
 $niteoCS_roles				= json_decode(get_option('niteoCS_roles', '[]'), true);
 
 $niteoCS_roles_topbar		= json_decode(get_option('niteoCS_roles_topbar', '[]'), true);
+
+$head_scripts				= json_decode(get_option('niteoCS_head_scripts', '[]'), true);
+
+$footer_scripts				= json_decode(get_option('niteoCS_footer_scripts', '[]'), true);
 
 $bypass						= get_option('niteoCS_bypass', '0');
 
@@ -414,6 +448,104 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 				</div>
 
+				<div class="table-wrapper general">
+
+					<h3 class="no-icon"><?php _e('Custom External Scripts', 'cmp-coming-soon-maintenance');?></h3>
+					<table class="general">
+						<tbody>
+						<tr>
+							<th>
+								<fieldset>
+									<legend class="screen-reader-text">
+										<span><?php _e('Add External Head Scripts', 'cmp-coming-soon-maintenance');?></span>
+									</legend>
+
+									<p>
+										<h4><?php _e('Head Scripts', 'cmp-coming-soon-maintenance');?></h4>
+									</p>
+								</fieldset>
+							</th>
+
+							<td>
+								<fieldset style="margin-top: 1em;">
+									<h4><?php _e('Insert Javascript or CSS file URL', 'cmp-coming-soon-maintenance');?></h4>
+									<div id="wrapper-head_scripts">
+
+										<div class="source-repeater-fields">
+											<input type="text" name="niteoCS_head_scripts[]" value="<?php echo (empty( $head_scripts )) ? '' : esc_attr( $head_scripts[0] );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-head_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+										</div>
+
+										<div class="target-repeater-fields">
+											<?php 
+											if ( count( $head_scripts ) > 1 ) {
+												foreach ( $head_scripts as $id => $script ) {
+													if ( $id != 0 ) {?>
+													<input type="text" name="niteoCS_head_scripts[]" value="<?php echo esc_attr( $script );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-head_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+													<?php 
+													}
+												}
+											} ?>
+										</div>
+
+									</div>
+
+									<button id="add-head_scripts" class="button"><?php _e('Add More', 'cmp-coming-soon-maintenance');?></button>
+
+								</fieldset>
+
+							</td>
+						</tr>
+
+						<tr>
+							<th>
+								<fieldset>
+									<legend class="screen-reader-text">
+										<span><?php _e('Add External Footer Scripts', 'cmp-coming-soon-maintenance');?></span>
+									</legend>
+
+									<p>
+										<h4><?php _e('Footer Scripts', 'cmp-coming-soon-maintenance');?></h4>
+									</p>
+								</fieldset>
+							</th>
+
+							<td>
+								<fieldset style="margin-top: 1em;">
+									<h4><?php _e('Insert Javascript or CSS file URL', 'cmp-coming-soon-maintenance');?></h4>
+									<div id="wrapper-footer_scripts">
+
+										<div class="source-repeater-fields">
+											<input type="text" name="niteoCS_footer_scripts[]" value="<?php echo (empty( $footer_scripts )) ? '' : esc_attr( $footer_scripts[0] );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-footer_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+										</div>
+
+										<div class="target-repeater-fields">
+											<?php 
+											if ( count( $footer_scripts ) > 1 ) {
+												foreach ( $footer_scripts as $id => $footer_script ) {
+													if ( $id != 0 ) {?>
+													<input type="text" name="niteoCS_footer_scripts[]" value="<?php echo esc_attr( $footer_script );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-footer_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+													<?php 
+													}
+												}
+											} ?>
+										</div>
+
+									</div>
+
+									<button id="add-footer_scripts" class="button"><?php _e('Add More', 'cmp-coming-soon-maintenance');?></button>
+
+								</fieldset>
+
+							</td>
+						</tr>
+
+						<?php echo $this->render_settings->submit(); ?>
+
+						</tbody>
+					</table>
+
+				</div>
+
 			</div> <!-- <div class="cmp-inputs-wrapper"> -->
 
 		</div> <!-- <div class="cmp-settings-wrapper"> -->
@@ -430,7 +562,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 </div> <!-- <div id="wrap"> -->
 
 <script>
-jQuery(document).ready(function($){
+jQuery(document).ready(function($) {
 	toggle_settings('page-whitelist');
 	toggle_settings('cmp-bypass');
 	toggle_settings('cmp-topbar-icon');
@@ -453,5 +585,34 @@ jQuery(document).ready(function($){
 		placeholder: 'Click to select..',
 
 	});
+
+	cmp_repeat_fields('head_scripts');
+	cmp_repeat_fields('footer_scripts');
+
+	function cmp_repeat_fields( field_id ) {
+		jQuery('#add-' + field_id).click(function(e){
+			e.preventDefault();
+			var $wrapper = jQuery('#wrapper-' + field_id);
+			var $target = jQuery('#wrapper-' + field_id + ' .target-repeater-fields');
+			var $fields = $wrapper.find('.source-repeater-fields').children().clone();
+			$($fields[0]).val('');
+			$($target).append($fields);
+		});
+
+		cmp_delete_field( field_id );
+	}
+
+	function cmp_delete_field( field_id ) {
+		jQuery('#wrapper-' + field_id + ' .target-repeater-fields' ).on('click', 'a[href=#delete-' + field_id + ']', function(e){
+			e.preventDefault();
+			$(this).prev().remove();
+			$(this).remove();
+		});
+
+		jQuery('#wrapper-' + field_id + ' .source-repeater-fields' ).on('click', 'a[href=#delete-' + field_id + ']', function(e){
+			e.preventDefault();
+			$(this).prev().val('');
+		});
+	}
 });
 </script>

@@ -338,7 +338,7 @@ $niteoCS_redirect_time 		= get_option('niteoCS_redirect_time', '0');
 
 // get Content Settings
 $niteoCS_body_title 		= stripslashes(get_option('niteoCS_body_title', 'SOMETHING IS HAPPENING!'));
-$niteoCS_body 				= stripslashes(get_option('niteoCS_body'));
+$niteoCS_body 				= stripslashes(get_option('niteoCS_body', ''));
 $niteoCS_copyright			= stripslashes(get_option('niteoCS_copyright', 'Made by <a href="https://niteothemes.com">NiteoThemes</a> with love.'));
 $niteoCS_soc_title			= stripslashes(get_option('niteoCS_soc_title', 'GET SOCIAL WITH US'));
 
@@ -412,7 +412,7 @@ $overlay_button_url 			= get_option('niteoCS_overlay_text[button_url]', '');
 
 // create default social media if they do not exists
 if ( !get_option('niteoCS_socialmedia') ) {
-	$social_icons = array('facebook', 'google-plus', 'twitter', 'instagram', 'skype', '500px', 'deviantart', 'behance', 'dribbble', 'pinterest', 'linkedin', 'tumblr', 'youtube', 'vimeo', 'flickr', 'soundcloud', 'vk','envelope-o', 'whatsapp', 'phone', 'telegram', 'xing');
+	$social_icons = array('facebook', 'google-plus', 'twitter', 'instagram', 'skype', '500px', 'deviantart', 'behance', 'dribbble', 'pinterest', 'linkedin', 'tumblr', 'youtube', 'vimeo', 'flickr', 'soundcloud', 'vk','envelope-o', 'whatsapp', 'phone', 'telegram', 'xing', 'github');
 	$i = 0;
 	$socialmedia  = array();
 	foreach ( $social_icons as $social ) {
@@ -433,6 +433,8 @@ if ( !get_option('niteoCS_socialmedia') ) {
 	$niteoCS_socialmedia = stripslashes( get_option('niteoCS_socialmedia') );
 	$socialmedia = json_decode( $niteoCS_socialmedia, true );
 }
+
+
 
 //include theme defaults
 if (file_exists($this->cmp_themePath($this->cmp_selectedTheme()).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-defaults.php')) {

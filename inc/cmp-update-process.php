@@ -100,6 +100,19 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 			$update = true;
 		}
 
+		// add github social media in 3.1 update
+		if ( !$this->niteo_in_array_r( 'github', $socialmedia, true ) ) {
+			$telegram  = array(
+				'name' 		=> 'github',
+				'url' 		=> '',
+				'active' 	=> '1',
+				'hidden' 	=> '1',
+				'order' 	=> '22',
+			);
+			array_push( $socialmedia, $telegram );
+			$update = true;
+		}
+
 		if ( $update == true ) {
 			update_option('niteoCS_socialmedia', json_encode( $socialmedia) );
 		}
