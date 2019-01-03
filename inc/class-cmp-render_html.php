@@ -1135,8 +1135,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             $effect = get_option('niteoCS_special_effect', 'disabled');
 
+            // change effect for preview 
+            if ( isset($_GET['effect']) && is_numeric($_GET['effect'])) {
+                $effect = $_GET['effect'];
+            }
             switch ( $effect ) {
-                 case 'constellation': ?>
+                 case 'constellation':
+                 case '1': ?>
                     <!-- constellation effect -->
                     <style>
                         .particles-js-canvas-el {position: absolute; top:0; left:0;}
@@ -1160,7 +1165,8 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     <?php
                      break;
 
-                 case 'bubbles': ?>
+                 case 'bubbles':
+                 case '2': ?>
                     <!-- constellation effect -->
                     <style>
                         canvas {position: absolute; top:0; left:0;}
@@ -1194,7 +1200,8 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             $allowed_html = array(
                 'a' => array(
                     'href' => array(),
-                    'title' => array()
+                    'title' => array(),
+                    'target' => array(),
                 ),
                 'br' => array(),
                 'em' => array(),
@@ -1545,29 +1552,18 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         }
 
         // special effects scripts for premium themes
-        if ( in_array( $this->cmp_selectedTheme(), $this->cmp_premium_themes_installed() ) )  { 
+        if ( in_array( $themeslug, $this->cmp_premium_themes_installed() ) )  { 
 
             $effect = get_option('niteoCS_special_effect', 'disabled');
 
-            // overwrite contstellation for preview
-            if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
-                $theme  = esc_attr( $_GET['theme'] );
-                switch ( $theme ) {
-                    case 'stylo':
-                    case 'agency':
-                    case 'eclipse':
-                    case 'element':
-                    case 'hardwork_premium':
-                        $effect = 'constellation';
-                        break;
-                    default:
-                        $effect = 'disabled';
-                        break;
-                }
+            // change effect for preview 
+            if ( isset($_GET['effect']) && is_numeric($_GET['effect'])) {
+                $effect = $_GET['effect'];
             }
 
             switch ( $effect ) {
-                case 'constellation': ?>
+                case 'constellation':
+                case '1': ?>
                     <!-- load external Particles script -->
                     <script src="//cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
                     <!-- INI particles -->
@@ -1578,6 +1574,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     break;
 
                 case 'bubbles':
+                case '2':
                     if ( !$jquery ) {
                         echo '<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>';
                         $jquery = TRUE;

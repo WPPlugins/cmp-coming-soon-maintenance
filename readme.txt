@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 3.1
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,12 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Everyone loves supports and great feedback! If you find our plugin helpful, you can go to wordpress.org and rate it! alternatively you can click on Donate button :)</p>
 
 == Changelog ==
+<h4>CMP 3.1.1 - 03-Jan-19</h4>
+<ul>
+	<li>Copyright message now supports 'target' attribute as requested by @frankoswaldo.</li>
+	<li>Updated status when Coming Soon mode is disabled by Countdown expiration time.</li>
+</ul>
+
 <h4>CMP 3.1 - 19-Dec-18</h4>
 <ul>
 	<li>New Background Effect for Premium Themes: Floating Bubbles.</li>
