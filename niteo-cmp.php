@@ -3,7 +3,7 @@
  Plugin Name: 		CMP - Coming Soon & Maintenance Plugin
  Plugin URI: 		https://wordpress.org/plugins/cmp-coming-soon-maintenance/
  Description:       Display customizable landing page for Coming Soon, Maintenance & Under Construction page.
- Version:           3.1.1
+ Version:           3.1.2
  Author:            NiteoThemes
  Author URI:        https://www.niteothemes.com
  Text Domain:       cmp-coming-soon-maintenance
@@ -65,7 +65,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 		private function constants() {
 			// define constants
-			$this->define( 'CMP_VERSION', '3.1.1' );
+			$this->define( 'CMP_VERSION', '3.1.2' );
 			$this->define( 'CMP_DEBUG', FALSE );
 			$this->define( 'CMP_AUTHOR', 'NiteoThemes' );
 			$this->define( 'CMP_AUTHOR_HOMEPAGE', 'https://niteothemes.com' );
@@ -225,27 +225,27 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			
 			$premium_themes = array();
 
-			array_push( $premium_themes, array('name' => 'agency', 'url' => 'https://niteothemes.com/downloads/cmp-agency-theme/', 'price' => '15') );
+			array_push( $premium_themes, array('name' => 'agency', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=agency', 'price' => '15') );
 
-			array_push( $premium_themes, array('name' => 'stylo', 'url' => 'https://niteothemes.com/downloads/cmp-stylo-theme/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'stylo', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=stylo', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'fifty', 'url' => 'https://niteothemes.com/downloads/cmp-fifty-theme/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'fifty', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=fifty', 'price' => '10') );
 	
-			array_push( $premium_themes, array('name' => 'vega', 'url' => 'https://niteothemes.com/downloads/cmp-vega-theme/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'vega', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=vega', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'apollo', 'url' => 'https://niteothemes.com/downloads/cmp-apollo-theme/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'apollo', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=apollo', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'element', 'url' => 'https://niteothemes.com/downloads/cmp-element-theme/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'element', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=element', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'hardwork_premium', 'url' => 'https://niteothemes.com/downloads/cmp-hardwork-premium/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'hardwork_premium', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=hardwork_premium', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'postery', 'url' => 'https://niteothemes.com/downloads/cmp-postery/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'postery', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=postery', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'frame', 'url' => 'https://niteothemes.com/downloads/cmp-frame-theme/', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'frame', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=frame', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'eclipse', 'url' => 'https://niteothemes.com/downloads/cmp-eclipse-theme/', 'price' =>'0') );
+			array_push( $premium_themes, array('name' => 'eclipse', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=eclipse', 'price' =>'0') );
 
-			array_push( $premium_themes, array('name' => 'orbit', 'url' => 'https://niteothemes.com/downloads/cmp-orbit-theme/', 'price' => '0') );
+			array_push( $premium_themes, array('name' => 'orbit', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=orbit', 'price' => '0') );
 
 			return $premium_themes;
 		}
@@ -435,6 +435,27 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		}
 
 		/**
+		 * Return CMP active status 0 or 1
+		 *
+		 * @since 3.1.2
+		 * @return string
+		 */
+		public function cmp_active() {
+			return get_option('niteoCS_status') === '0' ? '0': '1';
+		}
+
+		/**
+		 * Return CMP Mode status
+		 *
+		 * @since 3.1.2
+		 * @return string
+		 */
+		public function cmp_mode() {
+			return get_option( 'niteoCS_activation', '2' );
+
+		}
+
+		/**
 		 * returns bundled plugin`s assets URL for Premium Themes
 		 *
 		 * @since 2.6
@@ -454,7 +475,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		public function cmp_admin_override(){
 
 			// if admin or CMP disabled, return
-			if ( current_user_can('administrator') || $this->cmp_status() == 0 ) {
+			if ( current_user_can('administrator') || $this->cmp_active() === '0' ) {
 				return;
 			}
 
@@ -521,8 +542,19 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				return;
 			}
 
+			// if CMP in redirect mode with 0 timeout, die early with redirect
+			if ( $this->cmp_active() == '1' && $this->cmp_mode() == 3 && get_option('niteoCS_redirect_time') == 0 && !is_user_logged_in() && $this->cmp_page_filter() ) {
+
+				$redirect_url = get_option('niteoCS_URL_redirect');
+				// redirect to URL
+				if ( $redirect_url != '') {
+					header('Location: '.esc_url( $redirect_url ));
+					die();
+				}
+			}
+
 			// Render CMP Theme mode if is activated and not in immediate redirect mode
-			if ( $this->cmp_status() == 1 || $this->cmp_status() == 2 || ( $this->cmp_status() == 3 && get_option('niteoCS_redirect_time') != 0 ) ) {
+			if ( $this->cmp_active() == '1' ) {
 
 				// check if user logged in, page filters and access role
 				if ( !is_user_logged_in() && $this->cmp_page_filter() ) {
@@ -589,7 +621,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 					}
 
 			        // if maintanance mode send correct 503 headers
-			        if ( $this->cmp_status() == '1' ){
+			        if ( $this->cmp_mode() == '1' ){
 			            header('HTTP/1.1 503 Service Temporarily Unavailable');
 			            header('Status: 503 Service Temporarily Unavailable');
 			            header('Retry-After: 86400'); // retry in a day
@@ -609,34 +641,10 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				}
 			}
 
-			// if CMP in redirect mode with 0 timeout
-			if ( $this->cmp_status() == 3 && get_option('niteoCS_redirect_time') == 0 && !is_user_logged_in() && $this->cmp_page_filter() ) {
-
-				$redirect_url = get_option('niteoCS_URL_redirect');
-				// redirect to URL
-				if ( $redirect_url != '') {
-					header('Location: '.esc_url( $redirect_url ));
-					die();
-				}
-			}
-		}
-
-
-		// return CMP activation status and it`s states
-		public function cmp_status() {
-
-			if ( !get_option('niteoCS_status') ||
-				get_option('niteoCS_status') == '' ||
-				get_option('niteoCS_status') == false ) {
-				return '0';
-
-			} else {
-				return get_option( 'niteoCS_activation', '2' );
-			}
 		}
 
 	    // function to toggle CMP activation for admin menu icon
-	    public function cmp_ajax_toggle_activation () {
+	    public function cmp_ajax_toggle_activation() {
 			// check for ajax payoload
 			if ( isset( $_POST['payload'] ) && $_POST['payload'] == 'toggle_cmp_status' ) {
 
@@ -649,10 +657,11 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			    	return;
 		    	}
 
-		    	if ( get_option('niteoCS_status', '') == '' ) {
+		    	if ( $this->cmp_active() === '0' ) {
 		    		update_option('niteoCS_status', '1');
+
 		    	} else {
-		    		update_option('niteoCS_status', '');
+		    		update_option('niteoCS_status', '0');
 		    	}
 
 		    	$this->cmp_purge_cache();
@@ -732,8 +741,9 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 				if ( isset($_POST['cmp_status']) ) {
 					update_option('niteoCS_status', $this->sanitize_checkbox($_POST['cmp_status']));
-				} else {
-					update_option('niteoCS_status', false);
+
+				} else if ( !isset($_POST['submit_theme']) ) {
+					update_option('niteoCS_status', '0');
 				}
 			}
 
@@ -745,7 +755,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 	        $class = '';
 	        $msg= '';
 
-	        switch ( get_option( 'niteoCS_activation', '2' ) ) {
+	        switch ( $this->cmp_mode() ) {
 	        	case '1':
 		        	$msg = __('Maintenance Mode:','cmp-coming-soon-maintenance');
 		        	$class = ' maintenance';
@@ -763,7 +773,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 	        }
 
 	        $msg = '<img src="'.plugins_url('/img/cmp.png', __FILE__).'" alt="CMP Logo" class="cmp-logo"><span class="cmp-status-msg ab-label">'.$msg.'</span>';
-	        $msg .='<div class="toggle-wrapper"><div id="cmp-status-menubar" class="toggle-checkbox"></div><div id="cmp-toggle-adminbar" class="status-' . esc_attr( get_option('niteoCS_status', false ) ) . '" data-security="'. esc_attr( $ajax_nonce ).'"><span class="toggle_handler"></span></div></div>';
+	        $msg .='<div class="toggle-wrapper"><div id="cmp-status-menubar" class="toggle-checkbox"></div><div id="cmp-toggle-adminbar" class="status-' . esc_attr( $this->cmp_active() ) . '" data-security="'. esc_attr( $ajax_nonce ).'"><span class="toggle_handler"></span></div></div>';
 
 	    	//Add the main siteadmin menu item
 	        $wp_admin_bar->add_menu( array(

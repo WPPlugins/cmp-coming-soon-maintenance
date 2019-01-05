@@ -8,6 +8,24 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
     // Render Background
     public function cmp_background( $niteoCS_banner, $themeslug ) {
+
+        // change to slider, if theme preview specific themes
+        if ( isset($_GET['theme']) && !empty($_GET['theme']) && isset($_GET['background']) && $_GET['background'] == 1 ) {
+
+            $theme  = esc_attr( $_GET['theme'] );
+            switch ( $theme ) {
+                case 'fifty':
+                case 'stylo':
+                case 'apollo':
+                case 'vega': 
+                $this->cmp_slider();
+                return;
+
+                default:
+                    break;
+            }
+        }
+
     	$size = $this->isMobile() ? 'large' : 'full';
         $html = '';
         // change background to default image, if image preview background is set
@@ -221,6 +239,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
     // render slider
     public function cmp_slider( $themeslug ) {
+
+        // change to background, if theme preview specific themes
+        if ( isset($_GET['background']) && $_GET['background'] != 1 ) {
+            echo $this->cmp_background();
+            return;
+        }
+
         $niteoCS_banner     = get_option('niteoCS_banner', '1');
         $slider_count       = get_option('niteoCS_slider_count', '3');
         $slider_effect      = get_option('niteoCS_slider_effect', 'true');
@@ -237,18 +262,22 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             $theme  = esc_attr( $_GET['theme'] );
             switch ( $theme ) {
                 case 'fifty':
+                    $niteoCS_banner = '0';
                     $banner_ids = array(21, 22, 23);
                     $slider_effect = 'slice';
                     break;
                 case 'stylo':
+                    $niteoCS_banner = '0';
                     $banner_ids = array(28, 29, 30, 31, 32);
                     $slider_effect = 'true';
                     break;
                 case 'apollo':
+                    $niteoCS_banner = '0';
                     $banner_ids = array(35, 36, 37);
                     $slider_effect = 'mask-transition';
                     break;
                 case 'vega': 
+                    $niteoCS_banner = '0';
                     $banner_ids = array(52, 53);
                     $slider_effect = 'true';
                     break;
@@ -880,7 +909,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'eclipse':
                 case 'apollo':
                 case 'vega':
-                    $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Tincidunt augue interdum velit euismod in pellentesque massa placerat.</p><p>Pellentesque id nibh tortor id aliquet. Netus et malesuada fames ac turpis egestas maecenas pharetra convallis. Tincidunt lobortis feugiat vivamus at augue eget arcu.</p>';
+                    $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Tincidunt augue interdum velit euismod in pellentesque massa placerat.</p>';
                     break;
 
                 case 'countdown':
@@ -968,7 +997,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     break;
 
                 case 'apollo':
-                    $title = 'WEBSITE IS UNDER CONSTRUCTION!';
+                    $title = 'UNDER CONSTRUCTION!';
                     break;
 
                 case 'vega':
@@ -1131,7 +1160,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         
         <?php 
         // check for premium themes special effects
-        if ( in_array( $this->cmp_selectedTheme(), $this->cmp_premium_themes_installed() ) )  { 
+        if ( in_array( $themeslug, $this->cmp_premium_themes_installed() ) )  { 
 
             $effect = get_option('niteoCS_special_effect', 'disabled');
 
@@ -1139,6 +1168,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             if ( isset($_GET['effect']) && is_numeric($_GET['effect'])) {
                 $effect = $_GET['effect'];
             }
+
             switch ( $effect ) {
                  case 'constellation':
                  case '1': ?>
@@ -1341,7 +1371,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         </script>
 
         <?php 
-        // include background scripts 
+        // include background scripts
+
+
         switch ( $background ) {
             // VIDIM script for background video 
             case '5': ?>
@@ -1515,7 +1547,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         } 
 
         // render redirect script if CMP is in redirect mode
-        if ( $this->cmp_status() == 3 ) {
+        if ( $this->cmp_mode() == 3 ) {
             $url = get_option('niteoCS_URL_redirect');
             $time = get_option('niteoCS_redirect_time'); ?>
 

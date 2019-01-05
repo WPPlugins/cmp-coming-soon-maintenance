@@ -186,6 +186,11 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 		}	
 	}
 
+	// update CMP activation status from false to 0 after update 3.1.2
+	if ( get_option('niteoCS_status') == false ) {
+		update_option('niteoCS_status', '0');
+	}
+
 	// bump version for next udpate check
 	update_option( 'niteoCS_version', CMP_VERSION );
 }

@@ -22,9 +22,9 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 
 	if ( isset($_POST['cmp_status']) ) {
 		update_option('niteoCS_status', $this->sanitize_checkbox($_POST['cmp_status']) );
-	} else {
 
-		update_option('niteoCS_status', false);
+	} else if ( !isset($_POST['submit_theme']) ) {
+		update_option('niteoCS_status', '0');
 	}
 
 	if ( isset($_POST['niteoCS_select_theme']) && in_array($_POST['niteoCS_select_theme'], $this->cmp_themes_available())) {
@@ -119,7 +119,7 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 	}
 
 	if (isset($_POST['niteoCS_banner_video'])) {
-		update_option('niteoCS_banner_video]', sanitize_text_field($_POST['niteoCS_banner_video']));
+		update_option('niteoCS_banner_video', sanitize_text_field($_POST['niteoCS_banner_video']));
 	}
 
 	if (isset($_POST['niteoCS_youtube_url'])) {
@@ -541,8 +541,8 @@ add_thickbox();
 						<fieldset class="cmp-status">
 
 							<div class="toggle-wrapper">
-								<input type="checkbox" id="cmp-status" class="toggle-checkbox" <?php checked( '1', get_option('niteoCS_status', false) ); ?> name="cmp_status">
-								<label for="cmp-status" class="toggle"><span class="toggle_handler"></span></label>
+								<input type="checkbox" id="cmp-status" class="toggle-checkbox" <?php checked( '1', $this->cmp_active() ); ?> name="cmp_status">
+								<label for="cmp-status" class="toggle"><span class="toggle_handler"></span></label> 
 							</div>
 
 						</fieldset>
@@ -552,22 +552,22 @@ add_thickbox();
 				<tr>
 					<th><?php _e('Mode', 'cmp-coming-soon-maintenance');?></th>
 					<td>
-						<fieldset class="cmp-status switch<?php echo ($this->cmp_status() == 2) ? ' active' : '';?>">
-							 <input type="radio" name="cmp-activate" value="2" <?php checked( '2', get_option('niteoCS_activation', '2') ); ?> <?php disabled( '', get_option('niteoCS_status', '') ); ?>>&nbsp;<?php _e('Coming Soon & Landing Page', 'cmp-coming-soon-maintenance');?><br>
+						<fieldset class="cmp-status switch<?php echo $this->cmp_mode() == 2 ? ' active' : '';?>">
+							 <input type="radio" name="cmp-activate" value="2" <?php checked( '2', $this->cmp_mode() ); ?> <?php disabled( '0', $this->cmp_active() ); ?>>&nbsp;<?php _e('Coming Soon & Landing Page', 'cmp-coming-soon-maintenance');?><br>
 							<span class="info"><?php _e('Returns standard 200 HTTP OK response code to indexing robots. Set this option if you want to use our plugin as "Coming Soon" page.','cmp-coming-soon-maintenance')?></span>
 
 						</fieldset>
 
-						<fieldset class="cmp-status switch<?php echo ($this->cmp_status() == 1) ? ' active' : '';?>">
-							 <input type="radio" name="cmp-activate" value="1" <?php checked( '1', get_option('niteoCS_activation', '2') ); ?> <?php disabled( '', get_option('niteoCS_status', '') ); ?>>&nbsp;<?php _e('Maintanance Mode', 'cmp-coming-soon-maintenance');?><br>
+						<fieldset class="cmp-status switch<?php echo $this->cmp_mode() == 1 ? ' active' : '';?>">
+							 <input type="radio" name="cmp-activate" value="1" <?php checked( '1', $this->cmp_mode() ); ?> <?php disabled( '0', $this->cmp_active() ); ?>>&nbsp;<?php _e('Maintanance Mode', 'cmp-coming-soon-maintenance');?><br>
 							<span class="info"><?php _e('Returns 503 HTTP Service unavailable code to indexing robots. Set this option if your site is down due to maintanance and you want to display Maintanance page.','cmp-coming-soon-maintenance')?></span>
 
 						</fieldset>
 
-						<fieldset class="cmp-status switch<?php echo ($this->cmp_status() == 3) ? ' active' : '';?>">
-							<input type="radio" name="cmp-activate" value="3" <?php checked( '3', get_option('niteoCS_activation', '2') ); ?> <?php disabled( '', get_option('niteoCS_status', '') ); ?>>&nbsp;<?php _e('Redirect Mode', 'cmp-coming-soon-maintenance');?><br>
+						<fieldset class="cmp-status switch<?php echo $this->cmp_mode() == 3 ? ' active' : '';?>">
+							<input type="radio" name="cmp-activate" value="3" <?php checked( '3', $this->cmp_mode() ); ?> <?php disabled( '0', $this->cmp_active() ); ?>>&nbsp;<?php _e('Redirect Mode', 'cmp-coming-soon-maintenance');?><br>
 							<span class="info redirect"><?php _e('Choose Redirect Mode if you want to redirect your website to another URL.','cmp-coming-soon-maintenance')?></span>
-							<div class="redirect-inputs" <?php echo ( $this->cmp_status() == 3 ) ? 'style="display: block"' : 'style="display: none"';?>>
+							<div class="redirect-inputs" <?php echo  $this->cmp_mode() == 3  ? 'style="display: block"' : 'style="display: none"';?>>
 								<input type="text" id="niteoCS_URL_redirect" name="niteoCS_URL_redirect" value="<?php echo esc_url( $niteoCS_URL_redirect ); ?>" class="regular-text code"><br> 
 								<label for="niteoCS_redirect_time"><?php _e('Delay Time in Seconds', 'cmp-coming-soon-maintenance');?></label>
 								<input type="text" id="niteoCS_redirect_time" name="niteoCS_redirect_time" value="<?php echo esc_attr( $niteoCS_redirect_time ); ?>" class="regular-text code"><br> 

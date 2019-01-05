@@ -92,7 +92,8 @@ h3 {
     z-index: 11000;
     width: 350px;
     max-width: 100%;
-    height: 100%;
+    height: 100vh;
+    overflow-y: auto;
     left: 100%;
     top: 0;
     background-color: #fff;
@@ -100,7 +101,7 @@ h3 {
     -webkit-transform: translate3d(0,0,0);
     transform: translate3d(0,0,0);
     transition: -webkit-transform 300ms;
-    -o-transition: transform 300mss;
+    -o-transition: transform 300ms;
     -o-transition: transform 300ms;
     transition: transform 300ms;
     transition: transform 300ms, -webkit-transform 300ms;
@@ -108,14 +109,102 @@ h3 {
 
 .open #preview-customize {
     -webkit-transform: translate3d(-100%,0,0);
-    transform: translate3d(-100%,0,0); 
+    transform: translate3d(-100%,0,0);
+    box-shadow: -10px 0px 25px -1px rgba(0, 0, 0, 0.05);
+}
+
+.hamburger {
+    padding: 15px 15px 10px 15px;
+    cursor: pointer;
+}
+
+.hamburger-box {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+}
+
+.hamburger-inner {
+    top: 50%;
+    display: block;
+    margin-top: -2px;
+}
+
+.hamburger-inner, .hamburger-inner:after, .hamburger-inner:before {
+    position: absolute;
+    width: 40px;
+    height: 4px;
+    -o-transition-timing-function: ease;
+       transition-timing-function: ease;
+    -o-transition-duration: .15s;
+       transition-duration: .15s;
+    transition-property: -webkit-transform;
+    -o-transition-property: transform;
+    transition-property: transform;
+    transition-property: transform, -webkit-transform;
+    border-radius: 4px;
+    background-color: #000000;
+}
+
+.open .hamburger .hamburger-inner, .open .hamburger .hamburger-inner:after, .open .hamburger .hamburger-inner:before {
+    background-color: #000000;
+}
+
+.open .hamburger--arrowturn .hamburger-inner {
+    -webkit-transform: rotate(-180deg);
+        -ms-transform: rotate(-180deg);
+            transform: rotate(-180deg);
 }
 
 .customize-content {
-    overflow-y: auto;
-    height: 100vh;    
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 3em);   
 }
 
+.hamburger-inner, .hamburger-inner:after, .hamburger-inner:before {
+    position: absolute;
+    width: 40px;
+    height: 4px;
+    -o-transition-timing-function: ease;
+       transition-timing-function: ease;
+    -o-transition-duration: 300ms;
+       transition-duration: 300ms;
+    transition-property: -webkit-transform;
+    -o-transition-property: transform;
+    transition-property: transform;
+    transition-property: transform, -webkit-transform;
+    border-radius: 4px;
+    background-color: #000000;
+}
+
+.hamburger-inner:after, .hamburger-inner:before {
+    display: block;
+    content: "";
+}
+
+.hamburger-inner:before {
+    top: -10px;
+}
+
+.hamburger-inner:after {
+    bottom: -10px;
+}
+
+.open .hamburger .hamburger-inner, .open .hamburger .hamburger-inner:after, .open .hamburger .hamburger-inner:before {
+    background-color: #000000;
+}
+
+.open .hamburger--arrowturn .hamburger-inner:before {
+    -webkit-transform: translate3d(-8px,0,0) rotate(-45deg) scaleX(.7);
+            transform: translate3d(-8px,0,0) rotate(-45deg) scaleX(.7);
+}
+
+.open .hamburger--arrowturn .hamburger-inner:after {
+    -webkit-transform: translate3d(-8px,0,0) rotate(45deg) scaleX(.7);
+            transform: translate3d(-8px,0,0) rotate(45deg) scaleX(.7);
+}
 
 #slider {
   position: relative;
@@ -229,11 +318,23 @@ h3 {
 .panel-wrapper {
     position: absolute;
     top: 135px;
-    right: 350px;
-    padding: 10px 10px 5px 10px;
+    right: 0;
     cursor: pointer;
     background: white;
-    /* box-shadow: -10px 0px 25px -1px rgba(0, 0, 0, 0.05); */
+    box-shadow: -10px 0px 25px -1px rgba(0, 0, 0, 0.05);
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    transition: -webkit-transform 300ms;
+    -o-transition: transform 300ms;
+    -o-transition: transform 300ms;
+    transition: transform 300ms;
+    transition: transform 300ms, -webkit-transform 300ms;
+}
+
+.open .panel-wrapper {
+    -webkit-transform: translate3d(-350px,0,0);
+    transform: translate3d(-350px,0,0);
+    box-shadow: -10px 0px 25px -1px rgba(0, 0, 0, 0.05);
 }
 
 
@@ -288,6 +389,12 @@ h3 {
     width: 64px;
     height: 59px;
     left: 0;
+}
+
+.backlink {
+  color: #777;
+  font-weight: 600;
+  padding-bottom: 1em;
 }
 
 .animate {

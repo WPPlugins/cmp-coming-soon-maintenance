@@ -2,12 +2,14 @@
 $( document ).ready(function() {
 	var timeout;
 	var slug;
-
+	var autoslide;
 	if ( typeof ga === 'undefined' ) {
 		ga = function() {
 			return false;
 		}
 	}
+
+	slider();
 
 	$('iframe').one('load', function() {
 	    $('body').addClass('loaded');
@@ -18,19 +20,13 @@ $( document ).ready(function() {
 	    $(this).addClass('loaded');
 	});
 
-	$('.panel.open').click(function(e){
+	$('.panel-wrapper').click(function(e){
 		e.preventDefault();
-		ga('send', 'event', 'Open Selector', 'Open Selector');
+		ga('send', 'event', 'Close or Open Selector', 'Close or Open Selector');
 		$('body').toggleClass('open');
 	});
 
-	// $('iframe').click(function(e){
-	// 	$('body').removeClass('open');
-	// });
-
-	slider();
-
-
+	
 	$('.theme-customizer a').click(function(e){
 		e.preventDefault();
 		var new_url = $(this).attr('href');
@@ -41,12 +37,11 @@ $( document ).ready(function() {
 		var new_value = $(this).data(param);
 
 		$('#theme-preview').removeClass('loaded');
-		// // $('body').removeClass('open');
 
 		$(this).siblings().removeClass('selected');
 		$(this).addClass('selected');
 
-		// ga('send', 'event', 'Change background', 'Change background to: ' + new_background);
+		ga('send', 'event', 'Change ' + param, 'Change '+ param +' to: ' + new_value);
 
 		// // reload iframe and change browser URL history
 		$('#theme-preview').attr('src', iframe_url);
@@ -130,8 +125,6 @@ function slider() {
     	$('#submit-change').attr('href', newSubmitUrl);
     }
 
-
-
     $('a.control_prev').click(function (e) {
     	e.preventDefault();
         moveLeft();
@@ -144,7 +137,7 @@ function slider() {
         clearTimeout(autoslide);
     });
 
-    var autoslide = setInterval(function () {
+    autoslide = setInterval(function () {
         moveRight();
     }, 7000);
 }
@@ -155,7 +148,7 @@ $('#submit-change').click(function (e) {
 	var newSlug = getUrlStringParameter('theme', newUrl);
 	var premiumThemes = $('.buy-theme').data('premium');
 	var customize = $(this).data('customize');
-
+	clearTimeout(autoslide);
 	// get buy url
 	for (var i = 0, len = premiumThemes.length; i < len; i++) {
 	    if ( premiumThemes[i].name === newSlug) {
@@ -175,16 +168,12 @@ $('#submit-change').click(function (e) {
 	$('.settings-section').removeClass('zoomIn').addClass('zoomOut');
 
 	$.each(section, function( index, value ) {
-		console.log(value);
 		$('.settings-section.' + value ).removeClass('zoomOut').removeClass('not-active').addClass('zoomIn');
 		
 	});
 
-	
-
 	// change browser url history
 	ChangeUrl(newUrl, newUrl);
-
 
 	// change customizers href src to new theme
 	$('.settings-section a').each(function(){
@@ -197,7 +186,9 @@ $('#submit-change').click(function (e) {
 	// change select preview button url
 	$('#theme-preview').attr('src', $(this).attr('href').replace('&selector=true', ''));
 
-	$('.buy-theme').attr('href', buyUrl)
+	$('.buy-theme').attr('href', buyUrl);
+
+	ga('send', 'event', 'Change Theme', 'Change Theme to: ' + new_value);
 });
 
 
