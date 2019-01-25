@@ -63,6 +63,7 @@ class cmp_subs_list_table extends WP_List_Table {
 	function get_bulk_actions() {
 	    $actions = array(
 	        'delete' 			=> __( 'Delete Selected' , 'cmp-coming-soon-maintenance'),
+            'delete-all'            => __( 'Delete All' , 'cmp-coming-soon-maintenance'),
 	        // 'export' 	=> __( 'Export Selected' , 'cmp-coming-soon-maintenance')
 	    );
 
@@ -111,6 +112,17 @@ class cmp_subs_list_table extends WP_List_Table {
         $action = $this->current_action();
 
         switch ( $action ) {
+
+            case 'delete-all':
+                // save new subscribers array
+                update_option('niteoCS_subscribers_list', false);
+                // force reload page
+                if ( headers_sent() ) {
+                    echo "<meta http-equiv='refresh' content='" . esc_attr( "0;url=admin.php?page=cmp-subscribers" ) . "' />";
+                } else {
+                    wp_redirect( self_admin_url( "admin.php?page=cmp-subscribers" ) );
+                }
+            break;
 
             case 'delete':
                 // if bulk action

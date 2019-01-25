@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 3.1.2
+Stable tag: 3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,7 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 16. CMP - Apollo Theme
 17. CMP - Vega Theme
 18. CMP - Agency Theme
+19. CMP - Mercury Theme
 
 
 == Installation ==
@@ -116,6 +117,14 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Everyone loves supports and great feedback! If you find our plugin helpful, you can go to wordpress.org and rate it! alternatively you can click on Donate button :)</p>
 
 == Changelog ==
+<h4>CMP 3.2 - 25-Jan-19</h4>
+<ul>
+	<li>Added new CMP Theme: Mercury - enjoy our latest CMP Theme guys!</li>
+	<li>Added Snapchat icon in Social Networks.</li>
+	<li>Added Delete All bulk action to Subscribers table - thanks to @pqinstitute.</li>
+	<li>Resolved bug in Subscribe Form - Firstname placeholder switched for Lastname - thanks to @pqinstitute.</li>
+</ul>
+
 <h4>CMP 3.1.2 - 05-Jan-19</h4>
 <ul>
 	<li>Resolved issue with not playing background local and YouTube videos - thanks to @potitoale for reporting it!</li>

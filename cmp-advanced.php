@@ -468,11 +468,11 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 							<td>
 								<fieldset style="margin-top: 1em;">
-									<h4><?php _e('Insert Javascript or CSS file URL', 'cmp-coming-soon-maintenance');?></h4>
+									<h4><?php _e('Insert Javascript or CSS external file URL', 'cmp-coming-soon-maintenance');?></h4>
 									<div id="wrapper-head_scripts">
 
 										<div class="source-repeater-fields">
-											<input type="text" name="niteoCS_head_scripts[]" value="<?php echo (empty( $head_scripts )) ? '' : esc_attr( $head_scripts[0] );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-head_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+											<input type="text" name="niteoCS_head_scripts[]" value="<?php echo (empty( $head_scripts )) ? '' : esc_attr( $head_scripts[0] );?>" placeholder="Insert script full URL" class="regular-text code"><a href="#delete-head_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
 										</div>
 
 										<div class="target-repeater-fields">
@@ -480,7 +480,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 											if ( count( $head_scripts ) > 1 ) {
 												foreach ( $head_scripts as $id => $script ) {
 													if ( $id != 0 ) {?>
-													<input type="text" name="niteoCS_head_scripts[]" value="<?php echo esc_attr( $script );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-head_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+													<input type="text" name="niteoCS_head_scripts[]" value="<?php echo esc_attr( $script );?>" placeholder="Insert full script full URL" class="regular-text code"><a href="#delete-head_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
 													<?php 
 													}
 												}
@@ -511,11 +511,11 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 							<td>
 								<fieldset style="margin-top: 1em;">
-									<h4><?php _e('Insert Javascript or CSS file URL', 'cmp-coming-soon-maintenance');?></h4>
+									<h4><?php _e('Insert Javascript or CSS external file URL', 'cmp-coming-soon-maintenance');?></h4>
 									<div id="wrapper-footer_scripts">
 
 										<div class="source-repeater-fields">
-											<input type="text" name="niteoCS_footer_scripts[]" value="<?php echo (empty( $footer_scripts )) ? '' : esc_attr( $footer_scripts[0] );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-footer_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+											<input type="text" name="niteoCS_footer_scripts[]" value="<?php echo (empty( $footer_scripts )) ? '' : esc_attr( $footer_scripts[0] );?>" placeholder="Insert script full URL" class="regular-text code"><a href="#delete-footer_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
 										</div>
 
 										<div class="target-repeater-fields">
@@ -523,7 +523,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 											if ( count( $footer_scripts ) > 1 ) {
 												foreach ( $footer_scripts as $id => $footer_script ) {
 													if ( $id != 0 ) {?>
-													<input type="text" name="niteoCS_footer_scripts[]" value="<?php echo esc_attr( $footer_script );?>" placeholder="Insert full script URL" class="regular-text code"><a href="#delete-footer_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
+													<input type="text" name="niteoCS_footer_scripts[]" value="<?php echo esc_attr( $footer_script );?>" placeholder="Insert script full URL" class="regular-text code"><a href="#delete-footer_scripts"><i class="fa fa-times" aria-hidden="true"></i></a>
 													<?php 
 													}
 												}

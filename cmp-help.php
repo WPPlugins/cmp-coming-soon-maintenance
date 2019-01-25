@@ -9,10 +9,10 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 	<div class="settings-wrap">
 		<div class="cmp-inputs-wrapper help-settings">
 
-			<h3><?php _e('Thank you for using our CMP - Coming Soon, Maintenance & Landing Page NiteoThemes`s plugin for Wordpress', 'cmp-coming-soon-maintenance');?></h3>
-			<p><?php _e('If you have any question or issue feel free to ask Wordpress Community or for our expert support on Wordpress Support Forum!', 'cmp-coming-soon-maintenance');?></p>
+			<h3><?php _e('Thank you for using our CMP – Coming Soon & Maintenance plugin', 'cmp-coming-soon-maintenance');?></h3>
+			<p><?php _e('If you have any questions or issue feel free to ask on Wordpress Support Forum! We are happy to help :)', 'cmp-coming-soon-maintenance');?></p>
 
-			<p><a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance" class="button" target="_blank"><?php _e('GET SUPPORT!', 'cmp-coming-soon-maintenance');?></a></p>
+			<p><a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance" class="button" target="_blank"><?php _e('WordPress Support Forum', 'cmp-coming-soon-maintenance');?></a></p>
 		</div>
 
 		<?php 

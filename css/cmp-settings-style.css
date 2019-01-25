@@ -299,7 +299,7 @@
 
 .cmp-coming-soon-maintenance .social-media li {
     display: inline-block;
-    padding-right: 1.5em;
+    padding-right: 1.2em;
     padding-bottom: 1em
 }
 
@@ -463,14 +463,14 @@
         grid-template-columns: 1fr 1fr 1fr;
     -ms-grid-rows: 1fr auto;
         grid-template-rows: 1fr auto;
-                                                                                                                                                        grid-template-areas: "Big Big Big" "small-3 small-2 small-1";
+                                                                                                                                                            grid-template-areas: "Big Big Big" "small-3 small-2 small-1";
     grid-gap: 10px;
 }
 
 .cmp-coming-soon-maintenance .custom-gallery.gallery-3 {
     -ms-grid-columns: 1fr 1fr!important;
         grid-template-columns: 1fr 1fr!important;
-                                                                                                                                                        grid-template-areas: "Big Big" "small-2 small-1"!important;
+                                                                                                                                                            grid-template-areas: "Big Big" "small-2 small-1"!important;
 
 }
 

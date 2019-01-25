@@ -15,13 +15,19 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 					<p>
 						<label title="Constellation">
-						 	<input disabled type="radio" class="special-effect" name="niteoCS_special_effect_<?php echo esc_attr( $themeslug );?>" value="constellation">&nbsp;<?php _e('Constellation', 'cmp-coming-soon-maintenance');?>
+						 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="constellation">&nbsp;<?php _e('Constellation', 'cmp-coming-soon-maintenance');?>
+						</label>
+					</p>
+
+					<p>
+						<label title="Floating Bubbles">
+						 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="bubbles">&nbsp;<?php _e('Floating Bubbles', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
 
 					<p>
 						<label title="Disabled">
-						 	<input disabled type="radio" class="special-effect" name="niteoCS_special_effect_<?php echo esc_attr( $themeslug );?>" checked="checked" value="disabled">&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
+						 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="disabled" checked>&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
 

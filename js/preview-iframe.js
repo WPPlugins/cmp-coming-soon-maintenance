@@ -188,7 +188,7 @@ $('#submit-change').click(function (e) {
 
 	$('.buy-theme').attr('href', buyUrl);
 
-	ga('send', 'event', 'Change Theme', 'Change Theme to: ' + new_value);
+	ga('send', 'event', 'Change Theme', 'Change Theme to: ' + newSlug);
 });
 
 

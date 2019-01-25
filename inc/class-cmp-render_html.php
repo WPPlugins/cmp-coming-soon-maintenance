@@ -542,10 +542,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
 
     // render Social Icons
-    public function cmp_social_icons( $mode = 'icon', $title = false, $themeslug = false, $class = '' ) {
+    public function cmp_social_icons( $mode = 'icon', $title = false, $themeslug = false, $ulclass = '', $liclass = '' ) {
 
         $html = '';
-        $class = ( $class != '' ) ? ' ' . $class : $class;
+        $ulclass = ( $ulclass != '' ) ? ' ' . $ulclass : $ulclass;
+        $liclass = ( $liclass != '' ) ? ' ' . $liclass : $liclass;
 
         if ( $title == true ) {
             $soc_title = stripslashes( get_option('niteoCS_soc_title', 'GET SOCIAL WITH US') );
@@ -560,7 +561,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             //sort social icons array by hidden, then order key
             uasort( $socialmedia  , array($this,'sort_social') );
 
-            $html = $html.'<ul class="social-list' . $class . '">';
+            $html = $html.'<ul class="social-list' . $ulclass . '">';
 
             $theme_html = ( $themeslug == 'stylo' ) ? '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="3em" height="3em" viewBox="0 0 80 80" xml:space="preserve"><circle transform="rotate(-90 40 40)" class="another-circle" cx="40" cy="40" r="36" /></svg>' : '';
 
@@ -572,19 +573,19 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                
                     switch ($social['name']) {
                         case 'envelope-o':
-                            echo ( $mode == 'text' ) ? '<li><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank">Email</a></li>' : '<li><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank">Email</a></li>' : '<li class="social-child' . $liclass . '"><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
 
                         case 'phone':
-                            echo ( $mode == 'text' ) ? '<li><a href="tel:'.esc_attr($social['url']).'" target="_blank">'.__('Phone', 'cmp-coming-soon-maintenance').'</a></li>' : '<li><a href="tel:'.esc_html($social['url']).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="tel:'.esc_attr($social['url']).'" target="_blank">'.__('Phone', 'cmp-coming-soon-maintenance').'</a></li>' : '<li class="social-child' . $liclass . '"><a href="tel:'.esc_html($social['url']).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
 
                         case 'whatsapp':
-                            echo ( $mode == 'text' ) ? '<li><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank">'.ucfirst($social['name']).'</a></li>' : '<li><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank">'.ucfirst($social['name']).'</a></li>' : '<li class="social-child' . $liclass . '"><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
 
                         default:
-                            echo ( $mode == 'text' ) ? '<li><a href="'.esc_url($social['url']).'" target="top">'.ucfirst($social['name']).'</a></li>' : '<li><a href="'.esc_url($social['url']).'" target="top">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="'.esc_url($social['url']).'" target="top">'.ucfirst($social['name']).'</a></li>' : '<li class="social-child' . $liclass . '"><a href="'.esc_url($social['url']).'" target="top">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
                     } 
                 } 
@@ -615,6 +616,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'frame':
                 case 'postery':
                 case 'agency':
+                case 'mercury':
                 case 'stylo':
                     $logo_type = 'text';
                     break;
@@ -665,6 +667,17 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             case 'text':
                 $text_logo = stripslashes(get_option('niteoCS_text_logo', get_bloginfo( 'name', 'display' )));
+                if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+                    $theme  = esc_attr( $_GET['theme'] );
+                    switch ( $theme ) {
+                        case 'mercury':
+                            $text_logo = 'NITEOTHEMES';
+                            break;
+
+                        default:
+                            break;
+                    }
+                }
                 $html = '<div class="logo-wrapper text text-logo-wrapper' . esc_attr( $class ) . '"><a href="'. esc_url( get_site_url() ) .'" style="text-decoration:none;color:inherit"><h1 class="text-logo">'.esc_html( $text_logo ).'</h1></a></div>';
                 break;
 
@@ -720,6 +733,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     case 'agency' :
                         $niteoCS_subscribe_label = 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.';
                         break;
+                    case 'mercury' :
+                        $niteoCS_subscribe_label = 'Yes, take me there. We HATES spam!';
+                        break;
                     default:
                         break;
                 }
@@ -769,7 +785,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                         case FALSE: 
                             if ( $firstname === TRUE ) { ?>
-                                <input type="text" id="firstname-subscribe" name="cmp_firstname" placeholder="<?php echo esc_attr( $placeholder_lastname );?>">
+                                <input type="text" id="firstname-subscribe" name="cmp_firstname" placeholder="<?php echo esc_attr( $placeholder_firstname );?>">
                                 <?php 
                             }
 
@@ -784,9 +800,15 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                         default:
                             break;
-                    } ?>
+                    } 
 
-                    <input type="submit" id="submit-subscribe" value="<?php echo esc_attr( $submit );?>">
+                    if ( ( $this->cmp_selectedTheme() == 'mercury' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'mercury' ) ) { ?>
+                        <button type="submit" id="submit-subscribe" value="<?php echo esc_attr( $submit );?>"><?php echo esc_attr( $submit );?></button>
+                        <?php 
+                    } else { ?>
+                        <input type="submit" id="submit-subscribe" value="<?php echo esc_attr( $submit );?>">
+                        <?php 
+                    } ?>
 
                     <div style="display: none;">
                         <input type="text" name="form_honeypot" value="" tabindex="-1" autocomplete="off">
@@ -909,6 +931,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'eclipse':
                 case 'apollo':
                 case 'vega':
+                case 'mercury':
                     $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Tincidunt augue interdum velit euismod in pellentesque massa placerat.</p>';
                     break;
 
@@ -1006,6 +1029,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                 case 'agency':
                     $title = 'NEW WEBSITE ON THE WAY!';
+                    break;
+
+                case 'mercury':
+                    $title = 'NEW COLLECTION ON THE WAY!';
                     break;
                 
                 default:
@@ -1246,7 +1273,31 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
     }
 
     /**
-     * echo HTML head stuff
+     * @since 3.2
+     * echo CSS styles to head
+     *
+     * @return void
+     **/
+    public function cmp_enqueue_styles( $themeslug = 'hardwork', $font_ani = 'none', $slider = '0', $banner_type = '2' ) {
+
+        $ver = $this->cmp_theme_version( $themeslug );
+
+        // theme stylesheet
+        echo '<link rel="stylesheet" href="' . $this->cmp_themeURL( $themeslug ) . $themeslug.'/style.css?v='.$ver . '" type="text/css" media="all">';
+
+        if ( $font_ani !== 'none' ) {
+            echo '<link rel="stylesheet" href="'. esc_url( $this->cmp_asset_url('/css/animate.min.css') ) . '">';
+        }
+
+        if ( $slider == '1' && ($banner_type == '0' || $banner_type == '1') ) {
+            echo '<link href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.css" rel="stylesheet">';
+        }
+
+    }
+
+
+    /**
+     * echo custom external CSS or Scripts
      *
      * @return echo HTML 
      **/

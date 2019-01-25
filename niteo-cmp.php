@@ -3,7 +3,7 @@
  Plugin Name: 		CMP - Coming Soon & Maintenance Plugin
  Plugin URI: 		https://wordpress.org/plugins/cmp-coming-soon-maintenance/
  Description:       Display customizable landing page for Coming Soon, Maintenance & Under Construction page.
- Version:           3.1.2
+ Version:           3.2
  Author:            NiteoThemes
  Author URI:        https://www.niteothemes.com
  Text Domain:       cmp-coming-soon-maintenance
@@ -65,16 +65,14 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 		private function constants() {
 			// define constants
-			$this->define( 'CMP_VERSION', '3.1.2' );
+			$this->define( 'CMP_VERSION', '3.2' );
 			$this->define( 'CMP_DEBUG', FALSE );
 			$this->define( 'CMP_AUTHOR', 'NiteoThemes' );
 			$this->define( 'CMP_AUTHOR_HOMEPAGE', 'https://niteothemes.com' );
 			$this->define( 'CMP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 			$this->define( 'CMP_PREMIUM_THEMES_DIR', plugin_dir_path( __DIR__ ) . 'cmp-premium-themes/' );
 			$this->define( 'CMP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-			$this->define( 'CMP_PLUGIN_FILE', __FILE__ );
 			( CMP_DEBUG === TRUE ) ? $this->define( 'CMP_UPDATE_URL', 'https://niteothemes.com/updates-test/' ) : $this->define( 'CMP_UPDATE_URL', 'https://niteothemes.com/updates/' );
-
 		}
 
 		/**
@@ -101,6 +99,9 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			add_action( 'wp_enqueue_scripts', array( $this,'cmp_add_admin_style' ) );
 			add_action( 'wp_ajax_cmp_get_post_detail', array( $this, 'cmp_get_post_detail' ) );
 			add_action( 'wp_ajax_nopriv_cmp_get_post_detail', array( $this, 'cmp_get_post_detail' ) );
+			add_action( 'wp_ajax_cmp_check_update', array( $this, 'cmp_check_update' ) );
+
+
 
 			add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), array( $this,'add_action_links' ) );
 
@@ -224,6 +225,8 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		public function cmp_premium_themes() {
 			
 			$premium_themes = array();
+
+			array_push( $premium_themes, array('name' => 'mercury', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=mercury', 'price' => '10') );
 
 			array_push( $premium_themes, array('name' => 'agency', 'url' => 'https://niteothemes.com/?filter=cmp-plugin-themes&utm_source=cmp&utm_medium=referral&utm_campaign=agency', 'price' => '15') );
 
@@ -435,6 +438,13 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		}
 
 		/**
+		 * Load text domain
+		 */
+		public function load_textdomain() {
+			load_plugin_textdomain( 'cmp-coming-soon-maintenance', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+		}
+
+		/**
 		 * Return CMP active status 0 or 1
 		 *
 		 * @since 3.1.2
@@ -510,8 +520,8 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			    if ( (isset( $_GET['theme'] ) && !empty( $_GET['theme'] )) || (isset( $_GET['cmp_theme'] ) && !empty( $_GET['cmp_theme'] )) ) {
 			    	$theme_preview = ( isset( $_GET['theme'] ) ) ? esc_attr($_GET['theme']) : esc_attr($_GET['cmp_theme']);
 
-					if ( file_exists( $this->cmp_themePath( $theme_preview ).$theme_preview.'/'.$theme_preview.'-theme.php') ) {
-						require_once ( $this->cmp_themePath( $theme_preview) .$theme_preview.'/'.$theme_preview.'-theme.php' );
+					if ( file_exists( $this->cmp_theme_dir( $theme_preview ).$theme_preview.'/'.$theme_preview.'-theme.php') ) {
+						require_once ( $this->cmp_theme_dir( $theme_preview) .$theme_preview.'/'.$theme_preview.'-theme.php' );
 						die();
 					}
 
@@ -519,8 +529,8 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 
 			    //  finally render theme preview cmp_preview=true
-			    if ( file_exists( $this->cmp_themePath( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php') ) {
-					require_once ( $this->cmp_themePath( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php' );
+			    if ( file_exists( $this->cmp_theme_dir( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php') ) {
+					require_once ( $this->cmp_theme_dir( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php' );
 					die();
 				}
 			}
@@ -634,8 +644,8 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			        }
 
 				    // render selected CMP theme
-				    if ( file_exists( $this->cmp_themePath( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php') ) {
-						require_once ( $this->cmp_themePath( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php' );
+				    if ( file_exists( $this->cmp_theme_dir( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php') ) {
+						require_once ( $this->cmp_theme_dir( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-theme.php' );
 						die();
 					}
 				}
@@ -672,14 +682,14 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		    }
 	    }
 
-		// check selected theme
+		// return selected theme, defaults to hardwork
 		public function cmp_selectedTheme() {
 			return get_option('niteoCS_theme', 'hardwork');
 		}
 
 
-		// return installed theme path
-		public function cmp_themePath( $slug ) {
+		// return installed theme dir path
+		public function cmp_theme_dir( $slug ) {
 			if ( in_array( $slug, $this->cmp_themes_bundled() ) ) {
 				return CMP_PLUGIN_DIR . 'themes/';
 
@@ -688,7 +698,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			}
 		}
 
-		// return installed theme dir
+		// return installed theme URL
 		public function cmp_themeURL( $slug ) {
 			if ( in_array( $slug, $this->cmp_themes_bundled() ) ) {
 				return plugins_url( '/themes/', __FILE__ );
@@ -867,6 +877,25 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		// theme updates function
 		public function cmp_check_update( $theme_slug ) {
 
+			$ajax = false;
+			// check for ajax 
+			if ( isset( $_POST['theme_slug'] ) ) {
+				// verify nonce
+				check_ajax_referer( 'cmp-coming-soon-ajax-secret', 'security' );
+				// verify user rights
+				if( !current_user_can('publish_pages') ) {
+					die('Sorry, but this request is invalid');
+				}
+
+				// sanitize array
+				$_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
+
+				if ( !empty( $_POST['theme_slug'] ) ) {
+					$theme_slug = $_POST['theme_slug'];
+					$ajax   = true;
+				}
+		    }
+
 			if ( !in_array( $theme_slug, $this->cmp_premium_themes_installed() ) ) {
 				return;
 			}
@@ -879,9 +908,9 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				delete_transient( $theme_slug.'_updatecheck' );
 			}
 
-			// check if update check transient is set
-			if ( false === ( $updatecheck_transient = get_transient( $theme_slug.'_updatecheck' ) ) ) {
-				
+			// always check if update check transient is set or ajax request
+			if ( false === ( $updatecheck_transient = get_transient( $theme_slug.'_updatecheck' ) ) || $ajax === TRUE ) {
+
 				$current_version = $this->cmp_theme_version($theme_slug);
 				// get remote version from  remote server
 				$request = wp_remote_post( CMP_UPDATE_URL .'?action=get_metadata&slug='.$theme_slug, array('body' => array('action' => 'version')) );
@@ -913,10 +942,22 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			        			// set transient with 12 hour expire
 			        			set_transient( $theme_slug.'_updatecheck', $transient, 60*60*12 );
 
+			        			// die early if this is ajax request with status = true
+			        			if ( $ajax ) {
+									wp_die($remote_version);
+									return;
+								}
+
+
 			        			echo $transient;
 			        		}
 
 			        	} else {
+			        		// die early if this is ajax request with status = false
+			        		if ( $ajax ) {
+								wp_die('false');
+								return;
+							}
 			        		// set transient no update available with 12 hours expire
 			        		set_transient( $theme_slug.'_updatecheck', '', 60*60*12 );
 			        	}
@@ -924,8 +965,14 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			        }
 			    }
 
+			// empty transient means theme was updated in last 24 hours
 			} else if ( $updatecheck_transient != '' ) {
+
 				echo $updatecheck_transient;
+			}
+
+    		if ( $ajax ) {
+				wp_die('false');
 			}
 
 			return;
@@ -1019,6 +1066,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			if ( ! empty( $file ) ) {
 				// Download file to temp location.
 				$file['tmp_name'] = download_url( $file['url'] );
+				//WARNING: The file is not automatically deleted, The script must unlink() the file.
 
 				// If error storing temporarily, return the error.
 				if ( !is_wp_error( $file['tmp_name'] ) ) {
@@ -1029,33 +1077,31 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 						// Unzip FILE into that DIR
 						$unzipfile = unzip_file( $file['tmp_name'], CMP_PREMIUM_THEMES_DIR );
 
-						   if ( !is_wp_error( $unzipfile ) ) {
-						   		
-						   		// delete FILE
-						   		wp_delete_file( $file['tmp_name'] );
+						if ( !is_wp_error( $unzipfile ) ) {
+							// delete tmp FILE
+							wp_delete_file( $file['tmp_name'] );
 
-						   		// reply response 
-				        		// set transient no update available with 24 hours expire
-				        		set_transient( $file['name'] . '_updatecheck', '', 60*60*24 );
-								// die
-								if ( $ajax ) {
-									wp_die('success');
-									return;
+							// set transient no update available with 24 hours expire
+							set_transient( $file['name'] . '_updatecheck', '', 60*60*24 );
 
-								} else {
-									echo '<div class="notice notice-success is-dismissible"><p>CMP '. ucwords( str_replace( '_', ' ', $file['name'] ) ) .' '. __( 'Theme has been updated to latest version!', 'cmp-coming-soon-maintenance' ).'</p></div>';
-									return;
-								}
-						   
-						   } else {
+							// die
+							if ( $ajax ) {
+								wp_die('success');
+								return;
 
-						   		echo '<div class="notice notice-error is-dismissible"><p>'.__('There was an error unzipping the file!', 'cmp-coming-soon-maintenance').'</p></div>';
+							} else {
+								echo '<div class="notice notice-success is-dismissible"><p>CMP '. ucwords( str_replace( '_', ' ', $file['name'] ) ) .' '. __( 'Theme has been updated to latest version!', 'cmp-coming-soon-maintenance' ).'</p></div>';
+								return;
+							}
 
-								if ( $ajax ) {
-									wp_die('error');
-									return;
-								} 
-						   }
+						} else {
+								echo '<div class="notice notice-error is-dismissible"><p>'.__('There was an error unzipping the file due to error: ', 'cmp-coming-soon-maintenance') . $unzipfile->get_error_message().'</p></div>';
+
+							if ( $ajax ) {
+								wp_die('error');
+								return;
+							} 
+						}
 
 					} else {
 						echo '<div class="notice notice-error is-dismissible"><p>'.__('Error creating Theme subdirectory!', 'cmp-coming-soon-maintenance').'</p></div>';   
@@ -1084,9 +1130,6 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			return;
 		}
 
-		public function load_textdomain() {
-			load_plugin_textdomain( 'cmp-coming-soon-maintenance', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-		}
 
 		// build unsplash api
 		public function cmp_unsplash_api ( $query ) {
@@ -1778,7 +1821,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		}
 
 
-		public function add_action_links ( $links ) {
+		public function add_action_links( $links ) {
 			 $settings = array(
 			 	'<a href="' . admin_url( 'admin.php?page=cmp-settings' ) . '">CMP Settings</a>',
 			 );
@@ -2114,7 +2157,7 @@ endif;
 
 /*
  * @since 2.8.1
- * @return object|Login_Designer The one true Login_Designer Instance.
+ * @return object|CMP_Coming_Soon_and_Maintenance instance.
  */
 function cmp_coming_soon_and_maintenance() {
 	return CMP_Coming_Soon_and_Maintenance::instance();
