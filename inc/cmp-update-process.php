@@ -89,40 +89,40 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 
 		// add telegram social media in 2.8.7 update
 		if ( !$this->niteo_in_array_r( 'xing', $socialmedia, true ) ) {
-			$telegram  = array(
+			$xing  = array(
 				'name' 		=> 'xing',
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
 				'order' 	=> '21',
 			);
-			array_push( $socialmedia, $telegram );
+			array_push( $socialmedia, $xing );
 			$update = true;
 		}
 
 		// add github social media in 3.1 update
 		if ( !$this->niteo_in_array_r( 'github', $socialmedia, true ) ) {
-			$telegram  = array(
+			$github  = array(
 				'name' 		=> 'github',
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
 				'order' 	=> '22',
 			);
-			array_push( $socialmedia, $telegram );
+			array_push( $socialmedia, $github );
 			$update = true;
 		}
 
 		// add github social media in 3.1 update
 		if ( !$this->niteo_in_array_r( 'snapchat', $socialmedia, true ) ) {
-			$telegram  = array(
+			$snapchat  = array(
 				'name' 		=> 'snapchat',
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
 				'order' 	=> '23',
 			);
-			array_push( $socialmedia, $telegram );
+			array_push( $socialmedia, $snapchat );
 			$update = true;
 		}
 

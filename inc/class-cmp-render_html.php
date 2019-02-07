@@ -17,7 +17,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'fifty':
                 case 'stylo':
                 case 'apollo':
-                case 'vega': 
                 $this->cmp_slider();
                 return;
 
@@ -196,6 +195,23 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             case '4':
                 // Color
                 $color = get_option('niteoCS_banner_color', '#e5e5e5');
+
+                // override color settings for theme preview
+                if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
+
+                    $theme  = esc_attr( $_GET['theme'] );
+                    switch ( $theme ) {
+                        case 'mercury': 
+                        case 'hardwork':
+                        case 'hardwork_premium': 
+                            $color = '#2e4057';
+                            break;
+
+                        default:
+                            break;
+                    }
+                }
+
                 $html ='<div id="background-image" class="color loaded" style="background-color:'.esc_url( $color ).'"></div>';
                 break;
 
@@ -618,6 +634,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'agency':
                 case 'mercury':
                 case 'stylo':
+                case 'apollo':
                     $logo_type = 'text';
                     break;
 
@@ -625,7 +642,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'hardwork_premium':
                 case 'fifty':
                 case 'element':
-                case 'apollo':
                 case 'countdown':
                     $logo_type = 'graphic';
                     break;
@@ -884,6 +900,8 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                  
                         httpRequest.open('POST', ajaxurl, true);
                         httpRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+                        httpRequest.setRequestHeader("Access-Control-Allow-Origin", "*");
+
                         httpRequest.send('action=niteo_subscribe&ajax=true&form_honeypot=&email=' + emailInput.value + '&firstname=' + firstname + '&lastname=' + lastname);
                     }
 

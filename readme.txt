@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 3.2
+Stable tag: 3.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,26 +97,38 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 
 == Frequently Asked Questions == 
 <h4>I can't see the landing page I've just activated!</h4>
-<p>As long as you're logged in as admin, you cannot see it. That`s the purpose of our plugin -  it displays Maintenance or Landing page only to non-logged or non-admin logged visitors of your page. By this way you can work on your real website and display different page to your visitors. You can preview the page by clicking on "preview" tab, loggout from Wordpress or access your website from different browser.</p>
+<p>As long as you're logged in as admin, you cannot see it. That`s the purpose of our plugin - it displays Maintenance or Coming Soon page only to guest visitors of your page. Meanwhile you can work on your real website and display CMP Landing Page to your visitors. You can preview the page by clicking on "preview" tab, logout from Wordpress or access your website from a different browser.</p>
 
-<h4>I can't activate or deactivate my landing page I've just activated!</h4>
-<p>We did our best to cooperate with all most used caching plugins, but sometimes it just does not work as expected. Please make sure you delete cache from your favourite caching plugin and check your website again.</p>
+<h4>I can still see the landing page I've just deactivated!</h4>
+<p>Please make sure to delete cache from your caching plugin, hosting provider and browser as well. Then check your website again. We did our best to cooperate with all most used caching plugins, but sometimes it just does not work as expected and you still need to delete it manually in caching plugin option.</p>
+
+<h4>I love the landing page so much, can I use it forever?</h4>
+<p>Yes of course! You can use CMP landing pages as your main splash page! Just make sure to set CMP plugin to "Coming Soon & Landing Page" mode which returns correct response codes to web search engines.</p>
+
+<h4>How can I translate text on buttons, countdown text and others?</h4>
+<p>Simply check out CMP Settings > CMP Translation sub-menu where you can translate or modify all these texts!</p>
 
 <h4>What are 503 or 200 HTTP codes, huh?</h4>
 <p>OK, it`s easy - if you want to display Coming Soon page you usually wants to search engines (like Google) to be able to index your website. In that case you want the response code set to 200 HTTP "OK" - set Coming Soon mode or Landing Page.</p>
 <p>On the other hand if you have your website already up and running but you are doing only a short maintenance it is better to send response 503 HTTP Service Unavailable code. By that way you make sure the search engines do not index your temporarily website while it's down for a short maintenance and do not lower your website SEO score.</p>
 
-<h4>Is it a bug? Noone likes BUGS!</h4>
-<p>This is awkward and shame on us:(. Fortunately we are nice guys and if you let us know about it trough <a href="https://niteothemes.com">NiteoThemes website</a> contact form or WordPress Support Forum we promise to fix it as soon as possible!</p>
+<h4>Is it a bug? No one likes BUGS! How can I report it?</h4>
+<p>This is awkward and shame on us:(. Fortunately we are friendly guys and if you let us know about it on WordPress Support Forum we promise to fix it as soon as possible!</p>
 
-<h4>Features requests or you have new idea?</h4>
-<p>That`s perfect because we want to make our plugin great and to fit exactly your needs! Just let us know <a href="https://niteothemes.com">NiteoThemes website</a> contact form and we might include it in next plugin update!</p>
+<h4>I have a perfect idea for new features!</h4>
+<p>That's great! We are happy to hear about any feature or idea you might have to make our plugin perfect! Just let us know <a href="https://niteothemes.com">NiteoThemes website</a> and we will discuss it!</p>
 
 
-<h4>I really like your plugin and I want to support it!</h4>
-<p>Everyone loves supports and great feedback! If you find our plugin helpful, you can go to wordpress.org and rate it! alternatively you can click on Donate button :)</p>
+<h4>I really love your plugin and I want to support it!</h4>
+<p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.2.1 - 07-Feb-19</h4>
+<ul>
+	<li>Minor style changes when using Blur and Bubbles background effects together.</li>
+	<li>Resolved issue with subscriber form error on some hostings.</li>
+</ul>
+
 <h4>CMP 3.2 - 25-Jan-19</h4>
 <ul>
 	<li>Added new CMP Theme: Mercury - enjoy our latest CMP Theme guys!</li>
