@@ -1190,6 +1190,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             <!-- blur effect -->
             <style>
                 #background-image,.slide-background,.video-banner {filter:blur(<?php echo esc_attr($blur);?>px);transform:scale(1.1);}
+                .background-overlay {transform:scale(1.1);}
                 #background-wrapper, .slick-slider {overflow:hidden;}
                 #background-image:not(.slide) {background-attachment: initial;}
             </style>
@@ -1201,6 +1202,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         <style>
             .wp-video {margin: 0 auto;}
             .wp-video-shortcode {max-width: 100%;}
+        </style>
+
+        <style>
+            .grecaptcha-badge {display: none;}
         </style>
         
         <?php 
@@ -1638,9 +1643,16 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             if ( !$jquery ) {
                 echo '<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>';
                 $jquery = TRUE;
+            }
+            $sitekeys = WPCF7::get_option( 'recaptcha');
+            if ($sitekeys) {
+                $sitekeys = array_keys( $sitekeys ); ?>
+                <!-- CF7 Recaptcha script -->
+                <script type='text/javascript' src='https://www.google.com/recaptcha/api.js?render=<?php echo esc_attr($sitekeys[0]);?>&#038;ver=3.0'></script>
+                <script>!function(e,t){var a=function(){e.execute("<?php echo esc_attr($sitekeys[0]);?>",{action:"homepage"}).then(function(e){for(var t=document.getElementsByTagName("form"),a=0;a<t.length;a++)for(var n=t[a].getElementsByTagName("input"),r=0;r<n.length;r++){var c=n[r];if("g-recaptcha-response"===c.getAttribute("name")){c.setAttribute("value",e);break}}})};e.ready(a),document.addEventListener("wpcf7submit",a,!1)}(grecaptcha);</script>
+                <?php 
             } ?>
             
-            <!-- CF7 script -->
             <script>
                 /* <![CDATA[ */
                 var wpcf7 = {"apiSettings":{"root":"<?php echo $site_url;?>\/wp-json\/contact-form-7\/v1","namespace":"contact-form-7\/v1"},"recaptcha":{"messages":{"empty":"Please verify that you are not a robot."}}};

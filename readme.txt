@@ -3,8 +3,8 @@ Contributors: niteo
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JFJ8NCBYLW&lc=US&item_name=NiteoThemes&item_number=comingsoon&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
-Tested up to: 5.0
-Stable tag: 3.2.1
+Tested up to: 5.1
+Stable tag: 3.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,11 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.2.2 - 18-Feb-19</h4>
+<ul>
+	<li>Added Support for CF7 with Google Recaptcha v3.</li>
+</ul>
+
 <h4>CMP 3.2.1 - 07-Feb-19</h4>
 <ul>
 	<li>Minor style changes when using Blur and Bubbles background effects together.</li>
