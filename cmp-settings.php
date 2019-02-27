@@ -16,6 +16,12 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 
 	$this->cmp_purge_cache();
 
+	// Handle ZIP UPLOAD
+	if( isset($_POST['submit_theme']) ) {
+		$this->cmp_theme_upload($_FILES['fileToUpload']);
+		
+	}
+
 	if ( isset($_POST['cmp-activate']) && is_numeric($_POST['cmp-activate']) ) {
 		update_option('niteoCS_activation',  sanitize_text_field($_POST['cmp-activate']));
 	}
@@ -38,6 +44,17 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 	if (isset($_POST['niteoCS_logo_id']) && ( is_numeric($_POST['niteoCS_logo_id']) || empty($_POST['niteoCS_logo_id']))) {
 		update_option('niteoCS_logo_id', sanitize_text_field($_POST['niteoCS_logo_id']));
 	}
+
+	if ( isset($_POST['niteoCS_logo_custom_size']) ) {
+		update_option('niteoCS_logo_custom_size', $this->sanitize_checkbox( $_POST['niteoCS_logo_custom_size'] ));
+	} else {
+		update_option('niteoCS_logo_custom_size', '0');
+	}
+
+	if (isset($_POST['niteoCS_logo_size']) && ( is_numeric($_POST['niteoCS_logo_size']) || empty($_POST['niteoCS_logo_size']))) {
+		update_option('niteoCS_logo_size', sanitize_text_field($_POST['niteoCS_logo_size']));
+	}
+
 
 	if (isset($_POST['niteoCS_text_logo'])) {
 		update_option('niteoCS_text_logo', sanitize_text_field($_POST['niteoCS_text_logo']));
@@ -361,7 +378,8 @@ $niteoCS_custom_css 		= stripslashes(get_option('niteoCS_custom_css', ''));
 $niteoCS_logo_type 				= get_option('niteoCS_logo_type', 'text');
 $niteoCS_logo_id				= get_option('niteoCS_logo_id');
 $niteoCS_text_logo 				= stripslashes(get_option('niteoCS_text_logo', get_bloginfo( 'name', 'display' )));
-
+$niteoCS_logo_custom_size		= get_option('niteoCS_logo_custom_size', '0');
+$niteoCS_logo_size				= get_option('niteoCS_logo_size', '100');
 $niteoCS_heading_animation 		= get_option('niteoCS_heading_animation['.$themeslug.']', 'fadeInDown');
 $niteoCS_content_animation 		= get_option('niteoCS_content_animation['.$themeslug.']', 'fadeInUp');
 
@@ -481,10 +499,7 @@ if ( $niteoCS_banner_pattern == 'custom' && $niteoCS_banner_pattern_custom != ''
 // define patterns array
 $patterns = array('fabric', 'gray_sand', 'green_dust_scratch', 'mirrored_squares', 'noisy', 'photography', 'playstation', 'sakura', 'white_sand', 'white_texture');
 
-// Handle ZIP UPLOAD
-if( isset($_POST['submit_theme']) ) {
-	$this->cmp_theme_upload($_FILES['fileToUpload']);
-}
+
 
 
 add_thickbox();
@@ -681,6 +696,16 @@ add_thickbox();
 						// build previews for downloadable themes
 						foreach ( $downloadable_themes as $premium_theme ) {
 							$theme_slug = $premium_theme['name'];
+
+							switch ( $theme_slug ) {
+								case 'pluto':
+									$background = '4';
+									break;							
+								default:
+									$background = '1';
+									break;
+							}
+	
 							$thumbnail = plugins_url('/img/thumbnails/'. $theme_slug . '_thumbnail.jpg', __FILE__); ?>
 
 							<div class="theme-wrapper premium" data-security="<?php echo esc_attr($ajax_nonce);?>" data-slug="<?php echo esc_attr($theme_slug);?>" data-type="premium">
@@ -691,7 +716,7 @@ add_thickbox();
 
 									<a href="<?php echo esc_url ( $premium_theme['url'] );?>" target="_blank" class="theme-purchase button hide"><i class="fa fa-download" aria-hidden="true"></i><?php echo sprintf(__('Get %s', 'cmp-coming-soon-maintenance'), ucwords( esc_html( str_replace('_', ' ', $theme_slug) ) ));?></a>
 
-									<a href="<?php echo 'http://cmp.niteothemes.com/?cmp_preview=true&selector=true&theme='.$theme_slug.'&utm_source=cmp&utm_medium=referral&utm_campaign='.$theme_slug.'';?>" target="_blank" class="theme-preview button hide"><i class="fa fa-external-link" aria-hidden="true"></i><?php _e('PREVIEW', 'cmp-coming-soon-maintenance');?></a>
+									<a href="<?php echo 'http://cmp.niteothemes.com/?cmp_preview=true&selector=true&theme='.$theme_slug.'&background='.$background.'&utm_source=cmp&utm_medium=referral&utm_campaign='.$theme_slug.'';?>" target="_blank" class="theme-preview button hide"><i class="fa fa-external-link" aria-hidden="true"></i><?php _e('PREVIEW', 'cmp-coming-soon-maintenance');?></a>
 
 									<button type="button" class="theme-details button hide"><i class="fa fa-eye" aria-hidden="true"></i><?php _e('DETAILS', 'cmp-coming-soon-maintenance');?></button>
 

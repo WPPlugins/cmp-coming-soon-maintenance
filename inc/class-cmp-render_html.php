@@ -13,11 +13,12 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         if ( isset($_GET['theme']) && !empty($_GET['theme']) && isset($_GET['background']) && $_GET['background'] == 1 ) {
 
             $theme  = esc_attr( $_GET['theme'] );
+
             switch ( $theme ) {
                 case 'fifty':
                 case 'stylo':
                 case 'apollo':
-                $this->cmp_slider();
+                $this->cmp_slider( $theme );
                 return;
 
                 default:
@@ -27,6 +28,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
     	$size = $this->isMobile() ? 'large' : 'full';
         $html = '';
+
         // change background to default image, if image preview background is set
         if ( isset( $_GET['background'] ) && !empty($_GET['background']) ) {
             $niteoCS_banner = esc_attr( $_GET['background'] );
@@ -40,6 +42,16 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         // change image background to default media
         if ( !isset( $_GET['background'] ) && isset($_GET['theme']) )  {
             $niteoCS_banner = '2';
+        }
+
+        // pluto specific - change default image to chameleon
+        if ( $themeslug === 'pluto' && $niteoCS_banner === '2' && !isset($_GET['theme']) ) {
+            $niteoCS_banner = '7';
+        }
+
+        // pluto specific theme preview
+        if (  (isset($_GET['theme']) && $_GET['theme'] === 'pluto') && isset( $_GET['background'] ) && $_GET['background'] == '4' ) {
+            $niteoCS_banner = '7';
         }
 
         switch ( $niteoCS_banner ) {
@@ -169,7 +181,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
                 break;
 
-             case '2':
+            case '2':
                 // default image
                 $banner_url = $this->cmp_themeURL( $themeslug ).$themeslug.'/img/'.$themeslug.'_banner_'.$size.'.jpg';
                 $html = '<div id="background-image" class="image" style="background-image:url(\''.esc_url( $banner_url ).'\')"></div>';
@@ -235,18 +247,22 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 
                 $html = '<div id="background-image" class="gradient loaded" style="background:-moz-linear-gradient(-45deg, '.esc_attr( $niteoCS_gradient_one ).' 0%, '.esc_attr( $niteoCS_gradient_two ).' 100%);background:-webkit-linear-gradient(-45deg, '.esc_attr( $niteoCS_gradient_one ).' 0%, '.esc_attr( $niteoCS_gradient_two ).' 100%);background:linear-gradient(135deg,'.esc_attr( $niteoCS_gradient_one ).' 0%, '.esc_attr( $niteoCS_gradient_two ).' 100%)"></div>';
                 break;
+
+            // CHAMELEON BACKGROUND
+            case '7': 
+                $html ='<div id="background-image" class="color chameleon loaded"></div>';
+                break;
             default:
                 break;
         }
 
         // add overlay to images/videos
-        if ( $niteoCS_banner != '4' && $niteoCS_banner != '6' ) {
+        if ( $niteoCS_banner != '4' && $niteoCS_banner != '6' && $niteoCS_banner != '7') {
             $overlay = $this->background_overlay( $themeslug );
             $html .= $overlay;
         }
 
         // add text overlay
-
         $html .= $this->background_text_overlay( $themeslug );
 
         return $html;
@@ -257,8 +273,8 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
     public function cmp_slider( $themeslug ) {
 
         // change to background, if theme preview specific themes
-        if ( isset($_GET['background']) && $_GET['background'] != 1 ) {
-            echo $this->cmp_background();
+        if ( isset($_GET['background']) && $_GET['background'] !== '1' ) {
+            echo $this->cmp_background( $_GET['background'], $themeslug );
             return;
         }
 
@@ -269,6 +285,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         $size               = $this->isMobile() ? 'large' : 'full';
 
         $banner_id = get_option('niteoCS_banner_id');
+
         if ( $banner_id != '' ) {
             $banner_ids = explode(',', $banner_id);
         }
@@ -292,11 +309,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     $banner_ids = array(35, 36, 37);
                     $slider_effect = 'mask-transition';
                     break;
-                case 'vega': 
-                    $niteoCS_banner = '0';
-                    $banner_ids = array(52, 53);
-                    $slider_effect = 'true';
-                    break;
+                // case 'vega': 
+                //     $niteoCS_banner = '0';
+                //     $banner_ids = array(52, 53);
+                //     $slider_effect = 'true';
+                //     break;
                 default:
                     $slider_effect = 'true';
                     break;
@@ -307,7 +324,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         if ( $niteoCS_banner == '0' && isset( $banner_ids ) && count( $banner_ids ) < 2 ) {
             echo $this->cmp_background( '0', $themeslug ) ;
             return false;
-
         }
         ?>
 
@@ -589,19 +605,19 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                
                     switch ($social['name']) {
                         case 'envelope-o':
-                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank">Email</a></li>' : '<li class="social-child' . $liclass . '"><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank" class="social-'.$social['name'].'">Email</a></li>' : '<li class="social-child' . $liclass . '"><a href="mailto:'.antispambot(esc_html($social['url'])).'" target="_blank" class="social-'.$social['name'].'">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
 
                         case 'phone':
-                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="tel:'.esc_attr($social['url']).'" target="_blank">'.__('Phone', 'cmp-coming-soon-maintenance').'</a></li>' : '<li class="social-child' . $liclass . '"><a href="tel:'.esc_html($social['url']).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="tel:'.esc_attr($social['url']).'" target="_blank" class="social-'.$social['name'].'">'.__('Phone', 'cmp-coming-soon-maintenance').'</a></li>' : '<li class="social-child' . $liclass . '"><a href="tel:'.esc_html($social['url']).'" target="_blank" class="social-'.$social['name'].'">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
 
                         case 'whatsapp':
-                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank">'.ucfirst($social['name']).'</a></li>' : '<li class="social-child' . $liclass . '"><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank" class="social-'.$social['name'].'">'.ucfirst($social['name']).'</a></li>' : '<li class="social-child' . $liclass . '"><a href="https://api.whatsapp.com/send?phone='.esc_html(str_replace('+', '', $social['url'])).'" target="_blank" class="social-'.$social['name'].'">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
 
                         default:
-                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="'.esc_url($social['url']).'" target="top">'.ucfirst($social['name']).'</a></li>' : '<li class="social-child' . $liclass . '"><a href="'.esc_url($social['url']).'" target="top">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
+                            echo ( $mode == 'text' ) ? '<li class="social-child' . $liclass . '"><a href="'.esc_url($social['url']).'" target="top" class="social-'.$social['name'].'">'.ucfirst($social['name']).'</a></li>' : '<li class="social-child' . $liclass . '"><a href="'.esc_url($social['url']).'" target="top" class="social-'.$social['name'].'">'.$theme_html.'<i class="fa fa-'.$social['name'].'" aria-hidden="true"></i></a></li>';
                             break;
                     } 
                 } 
@@ -643,6 +659,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'fifty':
                 case 'element':
                 case 'countdown':
+                case 'pluto':
                     $logo_type = 'graphic';
                     break;
 
@@ -738,7 +755,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             $submit                 = isset($translation[8]['translation']) ? stripslashes( $translation[8]['translation'] ) : 'Submit';
 
             // override label if in Theme preview
-            if ( isset( $_GET['theme'] ) ) {
+            if ( isset( $_GET['theme'] ) ) {    
                 switch ( $_GET['theme'] ) {
                     case 'element':
                         $placeholder = 'SUBSCRIBE US';
@@ -762,6 +779,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 $placeholder            =  '&#xf003;  ' . $placeholder;
                 $placeholder_firstname  =  '&#xf2c0;  ' . $placeholder_firstname;
                 $placeholder_lastname   =  '&#xf2c0;  ' . $placeholder_lastname;
+            }
+
+            // overwrite it with theme specific requirements
+            if ( ( $this->cmp_selectedTheme() == 'pluto' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'pluto' ) ) {
+                $placeholder            =  '&#xf003;  ' . $placeholder;
             }
 
             $submit = ( ( $this->cmp_selectedTheme() == 'postery' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'postery' ) ) ? '&#xf1d9;' : $submit;
@@ -978,6 +1000,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ipsum a arcu cursus vitae congue mauris. Eros in cursus turpis massa tincidunt.</p>';
                     break;
 
+                case 'pluto':
+                    $body = '';
+                    break;
+
                 default:
                     $body = wpautop( stripslashes( get_option('niteoCS_body', '') ) );
                     break;
@@ -1052,8 +1078,12 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'mercury':
                     $title = 'NEW COLLECTION ON THE WAY!';
                     break;
+
+                case 'mercury':
+                    $title = 'WE WILL BE ONINE AS SOON AS POSSIBLE!';
+                    break;
                 
-                default:
+                    default:
                     break;
             }
 
@@ -1180,11 +1210,23 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             $themeslug  = esc_attr($_GET['theme']);
         }
 
+
+        $banner = get_option('niteoCS_banner', '2');
+
+        if ( isset( $_GET['background'] ) && !empty($_GET['background']) ) {
+            $banner = esc_attr( $_GET['background'] );
+
+            if ( $themeslug === 'pluto' && $banner === '4' ) {
+                $banner = '2';
+            }
+        }
+
         // add CMP CSS to all themes
         ob_start();
 
         // add blur effect if enabled
         $blur = get_option('niteoCS_effect_blur', '0.0');
+
         if (  $blur != '0.0' ) {
              ?>
             <!-- blur effect -->
@@ -1202,12 +1244,45 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         <style>
             .wp-video {margin: 0 auto;}
             .wp-video-shortcode {max-width: 100%;}
-        </style>
-
-        <style>
             .grecaptcha-badge {display: none;}
         </style>
-        
+
+        <?php 
+        if ( get_option('niteoCS_logo_custom_size', '0') !== '0' ) { ?>
+        <!-- custom logo height -->
+        <style>
+            @media screen and (min-width:1024px) {
+            .logo-wrapper img {max-height: <?php echo esc_attr(get_option('niteoCS_logo_size', '0'));?>px}
+            }
+        </style>
+        <?php 
+        }
+
+
+        // CHAMELEON BACKGROUND STYLES
+        if ( $themeslug === 'pluto' && $banner === '2' ): ?>
+            <style>
+                #background-image {
+                    -webkit-animation: chameleon 19s infinite;
+                        animation: chameleon 19s infinite;
+                }
+                @-webkit-keyframes chameleon {
+                0% {background: #2ecc71;}
+                25% { background: #f1c40f;}
+                50% { background: #e74c3c;}
+                75% {background: #3498db;}
+                100% {background: #2ecc71;}
+                }
+                @keyframes chameleon {
+                0% {background: #2ecc71; }
+                25% {background: #f1c40f;}
+                50% {background: #e74c3c;}
+                75% {background: #3498db;}
+                100% {background: #2ecc71;}
+                }
+            </style>
+        <?php endif;?>
+
         <?php 
         // check for premium themes special effects
         if ( in_array( $themeslug, $this->cmp_premium_themes_installed() ) )  { 
@@ -1301,7 +1376,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
      *
      * @return void
      **/
-    public function cmp_enqueue_styles( $themeslug = 'hardwork', $font_ani = 'none', $slider = '0', $banner_type = '2' ) {
+    public function cmp_enqueue_styles( $themeslug = 'hardwork', $font_ani = 'none', $slider = '0', $banner_type = '2', $fa = false ) {
 
         $ver = $this->cmp_theme_version( $themeslug );
 
@@ -1314,6 +1389,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         if ( $slider == '1' && ($banner_type == '0' || $banner_type == '1') ) {
             echo '<link href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.css" rel="stylesheet">';
+        }
+
+        if ( $fa === true ) {
+            echo '<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">';
         }
 
     }

@@ -63,6 +63,7 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 17. CMP - Vega Theme
 18. CMP - Agency Theme
 19. CMP - Mercury Theme
+20. CMP - Pluto Theme
 
 
 == Installation ==
@@ -106,7 +107,7 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Yes of course! You can use CMP landing pages as your main splash page! Just make sure to set CMP plugin to "Coming Soon & Landing Page" mode which returns correct response codes to web search engines.</p>
 
 <h4>How can I translate text on buttons, countdown text and others?</h4>
-<p>Simply check out CMP Settings > CMP Translation sub-menu where you can translate or modify all these texts!</p>
+<p>Simply check out CMP Settings  > CMP Translation sub-menu where you can translate or modify all these texts!</p>
 
 <h4>What are 503 or 200 HTTP codes, huh?</h4>
 <p>OK, it`s easy - if you want to display Coming Soon page you usually wants to search engines (like Google) to be able to index your website. In that case you want the response code set to 200 HTTP "OK" - set Coming Soon mode or Landing Page.</p>
@@ -123,6 +124,12 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.3 - 267-Feb-19</h4>
+<ul>
+	<li>New CMP Theme: Pluto! Minimalist Theme with beautiful typography, supports Countdown, Subscribe form and Image slider!</li>
+	<li>New option: Set custom logo size!</li>
+</ul>
+
 <h4>CMP 3.2.2 - 18-Feb-19</h4>
 <ul>
 	<li>Added Support for CF7 with Google Recaptcha v3.</li>

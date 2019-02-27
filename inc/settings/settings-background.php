@@ -77,7 +77,6 @@ $gradient_array  	= array(
 						 	<input type="radio" class="background-type" name="niteoCS_banner" value="6" <?php checked( '6', $banner_type ); ?>>&nbsp;<?php _e('Gradient Color', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
-
 				</fieldset>
 			</th>
 
@@ -85,11 +84,20 @@ $gradient_array  	= array(
 
 				<!-- DEFAULT BACKGROUND -->
 				<fieldset class="background-type-switch default_banner x2">
+
+					<?php if ( $this->cmp_selectedTheme() === 'pluto' ) { ?>
+						<div class="chameleon color-preview"></div>
+						<?php 
+					} else { ?>
+
 					<div class="background-thumb-wrapper">
 						<img src="<?php echo esc_url( $this->cmp_themeURL( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/img/'.$this->cmp_selectedTheme().'_banner_large.jpg' );?>" alt="Default Media">
 						<div class="thumbnail-overlay"></div>
 					</div>
-					<p class="info"><?php _e('Each CMP Theme is bundled with different Default Background Image.','cmp-coming-soon-maintenance')?></p>
+					<?php 
+					} ?>
+
+					<p class="info"><?php _e('Every CMP Theme is using unique default background.','cmp-coming-soon-maintenance')?></p>
 				</fieldset>
 				
 				<!-- CUSTOM BACKGROUND -->
@@ -339,9 +347,8 @@ $gradient_array  	= array(
 						<div class="gradient-preview" style="background:-moz-linear-gradient(-45deg, <?php echo ( $niteoCS_gradient == 'custom' ) ? esc_attr( $niteoCS_gradient_one_custom ) : esc_attr( $niteoCS_gradient_one ); ?> 0%, <?php echo ( $niteoCS_gradient == 'custom' ) ? esc_attr( $niteoCS_gradient_two_custom ) : esc_attr( $niteoCS_gradient_two ); ?> 100%);background:-webkit-linear-gradient(-45deg, <?php echo ( $niteoCS_gradient == 'custom' ) ? esc_attr( $niteoCS_gradient_one_custom ) : esc_attr( $niteoCS_gradient_one ); ?> 0%, <?php echo ( $niteoCS_gradient == 'custom' ) ? esc_attr( $niteoCS_gradient_two_custom ) : esc_attr( $niteoCS_gradient_two ); ?> 100%);background:linear-gradient(135deg, <?php echo ( $niteoCS_gradient == 'custom' ) ? esc_attr( $niteoCS_gradient_one_custom ) : esc_attr( $niteoCS_gradient_one ); ?> 0%, <?php echo ( $niteoCS_gradient == 'custom' ) ? esc_attr( $niteoCS_gradient_two_custom ) : esc_attr( $niteoCS_gradient_two ); ?> 100%)"></div>		
 				</fieldset>
 
-
 				<!-- BACKGROUND OVERLAY SETTINGS -->
-				<div class="background-type-switch x0 x1 x2 x3 x5">
+				<div class="background-type-switch x0 x1 x3 x5 <?php echo ( $this->cmp_selectedTheme() === 'pluto' ) ? '' : 'x2';?>">
 
 					<fieldset>
 						<legend class="screen-reader-text">

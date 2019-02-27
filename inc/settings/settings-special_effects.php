@@ -48,7 +48,7 @@ $constellation_color 	= get_option('niteoCS_special_effect[constellation][color]
 
 					<td>
 						<fieldset class="special-effect-switch disabled">
-							<p><?php _e('All Effects Disabled', 'cmp-coming-soon-maintenance')?></p>
+							<p><?php _e('Background effects are disabled', 'cmp-coming-soon-maintenance')?></p>
 
 						</fieldset>
 

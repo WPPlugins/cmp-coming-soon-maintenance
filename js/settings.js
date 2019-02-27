@@ -45,8 +45,10 @@ jQuery(document).ready(function($){
 	});
 
 	// update range inputs on change
-	update_range('.cmp-coming-soon-maintenance .blur-range');
-	update_range('.cmp-coming-soon-maintenance .background-overlay-opacity');
+	update_range('.cmp-coming-soon-maintenance .blur-range', 'span', 'html');
+	update_range('.cmp-coming-soon-maintenance .background-overlay-opacity', 'span', 'html');
+	update_range('#logo_size_slider', '#niteoCS_logo_size', 'val');
+	update_range('#niteoCS_logo_size', '#logo_size_slider', 'val');
 
 	// create media upload buttons
 	// selector, multipe, type, element to render
@@ -68,6 +70,7 @@ jQuery(document).ready(function($){
 	toggle_settings( 'background-type' );
 	toggle_settings( 'counter' );
 	toggle_settings( 'overlay-text' );
+	toggle_settings( 'cmp-logo-size' );
 
 	toggle_select( 'counter-action' );
 	toggle_select( 'subscribe-method' );
@@ -1013,12 +1016,17 @@ jQuery(document).ready(function($){
 		jQuery('.'+classname).first().trigger('change');
 	}
 
-	function update_range ( selector ) {
+	function update_range ( selector, target, method ) {
 		jQuery( selector ).on('input', function () {
 			var value = jQuery(this).val();
 			// change label value
-			jQuery(this).parent().find('span').html(value);
+			if ( method === 'html' ) {
+				jQuery(this).parent().find(target).html(value);
+			}
 
+			if ( method === 'val' ) {
+				jQuery(this).parent().find(target).val(value);
+			}
 		});
 	}
 
