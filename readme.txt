@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.1
-Stable tag: 3.2.2
+Stable tag: 3.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,7 +124,13 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
-<h4>CMP 3.3 - 267-Feb-19</h4>
+<h4>CMP 3.3.1 - 27-Feb-19</h4>
+<ul>
+	<li>Updated downloadable CMP Themes URL Links.</li>
+</ul>
+
+
+<h4>CMP 3.3 - 27-Feb-19</h4>
 <ul>
 	<li>New CMP Theme: Pluto! Minimalist Theme with beautiful typography, supports Countdown, Subscribe form and Image slider!</li>
 	<li>New option: Set custom logo size!</li>

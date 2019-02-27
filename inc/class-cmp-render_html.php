@@ -18,6 +18,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 case 'fifty':
                 case 'stylo':
                 case 'apollo':
+                case 'hardwork_premium':
                 $this->cmp_slider( $theme );
                 return;
 
@@ -308,6 +309,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     $niteoCS_banner = '0';
                     $banner_ids = array(35, 36, 37);
                     $slider_effect = 'mask-transition';
+                    break;
+                case 'hardwork_premium':
+                    $niteoCS_banner = '0';
+                    $banner_ids = array(63, 64, 65);
+                    $slider_effect = 'true';
                     break;
                 // case 'vega': 
                 //     $niteoCS_banner = '0';
@@ -1392,11 +1398,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         }
 
         if ( $fa === true ) {
-            echo '<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">';
+            echo '<link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >';
         }
 
     }
-
 
     /**
      * echo custom external CSS or Scripts
