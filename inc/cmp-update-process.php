@@ -46,7 +46,7 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
-				'order' 	=> '17',
+				'order' 	=> 17,
 			);
 			array_push( $socialmedia, $soundcloud );
 			$update = true;
@@ -59,7 +59,7 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
-				'order' 	=> '18',
+				'order' 	=> 18,
 			);
 			array_push( $socialmedia, $whatsapp );
 
@@ -68,7 +68,7 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
-				'order' 	=> '19',
+				'order' 	=> 19,
 			);
 			array_push( $socialmedia, $phone );
 			$update = true;
@@ -81,7 +81,7 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
-				'order' 	=> '20',
+				'order' 	=> 20,
 			);
 			array_push( $socialmedia, $telegram );
 			$update = true;
@@ -94,7 +94,7 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
-				'order' 	=> '21',
+				'order' 	=> 21,
 			);
 			array_push( $socialmedia, $xing );
 			$update = true;
@@ -107,22 +107,35 @@ if ( version_compare( get_option('niteoCS_version'), CMP_VERSION ) < 0 ) {
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
-				'order' 	=> '22',
+				'order' 	=> 22,
 			);
 			array_push( $socialmedia, $github );
 			$update = true;
 		}
 
-		// add github social media in 3.1 update
+		// add snapchat social media in 3.1 update
 		if ( !$this->niteo_in_array_r( 'snapchat', $socialmedia, true ) ) {
 			$snapchat  = array(
 				'name' 		=> 'snapchat',
 				'url' 		=> '',
 				'active' 	=> '1',
 				'hidden' 	=> '1',
-				'order' 	=> '23',
+				'order' 	=> 23,
 			);
 			array_push( $socialmedia, $snapchat );
+			$update = true;
+		}
+
+		// add spotify social media in 3.3.2 update
+		if ( !$this->niteo_in_array_r( 'spotify', $socialmedia, true ) ) {
+			$spotify  = array(
+				'name' 		=> 'spotify',
+				'url' 		=> '',
+				'active' 	=> '1',
+				'hidden' 	=> '1',
+				'order' 	=> 24,
+			);
+			array_push( $socialmedia, $spotify );
 			$update = true;
 		}
 

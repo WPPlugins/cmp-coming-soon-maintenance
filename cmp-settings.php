@@ -430,7 +430,33 @@ $overlay_button_url 			= get_option('niteoCS_overlay_text[button_url]', '');
 
 // create default social media if they do not exists
 if ( !get_option('niteoCS_socialmedia') ) {
-	$social_icons = array('facebook', 'google-plus', 'twitter', 'instagram', 'skype', '500px', 'deviantart', 'behance', 'dribbble', 'pinterest', 'linkedin', 'tumblr', 'youtube', 'vimeo', 'flickr', 'soundcloud', 'vk','envelope-o', 'whatsapp', 'phone', 'telegram', 'xing', 'github', 'snapchat');
+	$social_icons = array(
+		'facebook',
+		'google-plus',
+		'twitter',
+		'instagram',
+		'skype',
+		'500px',
+		'deviantart',
+		'behance',
+		'dribbble',
+		'pinterest',
+		'linkedin',
+		'tumblr',
+		'youtube',
+		'vimeo',
+		'flickr',
+		'soundcloud',
+		'vk',
+		'envelope-o',
+		'whatsapp',
+		'phone',
+		'telegram',
+		'xing',
+		'github',
+		'snapchat',
+		'spotify'
+	);
 	$i = 0;
 	$socialmedia  = array();
 	foreach ( $social_icons as $social ) {
@@ -451,8 +477,6 @@ if ( !get_option('niteoCS_socialmedia') ) {
 	$niteoCS_socialmedia = stripslashes( get_option('niteoCS_socialmedia') );
 	$socialmedia = json_decode( $niteoCS_socialmedia, true );
 }
-
-
 
 //include theme defaults
 if (file_exists($this->cmp_theme_dir($this->cmp_selectedTheme()).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-defaults.php')) {
@@ -498,9 +522,6 @@ if ( $niteoCS_banner_pattern == 'custom' && $niteoCS_banner_pattern_custom != ''
 
 // define patterns array
 $patterns = array('fabric', 'gray_sand', 'green_dust_scratch', 'mirrored_squares', 'noisy', 'photography', 'playstation', 'sakura', 'white_sand', 'white_texture');
-
-
-
 
 add_thickbox();
 
@@ -598,151 +619,11 @@ add_thickbox();
 
 		</div>
 
-		<div class="table-wrapper general">
-			<h3><?php _e('Available Themes', 'cmp-coming-soon-maintenance');?></h3>
-			<table class="general theme-selector">
-				<tr>
-				<td class="theme-selector">
-					<fieldset>
-						<legend class="screen-reader-text">
-							<span><?php _e('Free Themes', 'cmp-coming-soon-maintenance');?> </span>
-						</legend>
-						<?php
-						// move active theme to beginning
-						$key = array_search ( $this->cmp_selectedTheme(), $this->cmp_themes_available() );
-
-						$themes = $this->cmp_themes_available();
-						
-						if ( $key ) {
-							$active = $themes[$key];
-							unset( $themes[$key] );
-							array_unshift( $themes, $active );
-						}
-
-						// define what attribute we want from style.css header
-						$headers  = array('Version');
-
-						foreach ( $themes as $theme_slug ) {
-
-							$version = $this->cmp_theme_version( $theme_slug );
-							$type = 'standard';
-
-							// if premium get theme version 
-							if ( in_array( $theme_slug, $this->cmp_premium_themes_installed() ) ) {
-								$type = 'premium';
-							}
-
-							// get thumbnail
-							$thumbnail = plugins_url('/img/thumbnails/'. $theme_slug . '_thumbnail.jpg', __FILE__);
-
-							if ( !file_exists( CMP_PLUGIN_DIR . '/img/thumbnails/'. $theme_slug . '_thumbnail.jpg' ) ) {
-								$thumbnail = $this->cmp_themeURL( $themeslug ) . $theme_slug . '/img/thumbnail.jpg';
-							} ?>
-
-							<div class="theme-wrapper<?php if ( $this->cmp_selectedTheme() == $theme_slug ) { echo ' active'; } ?>" data-security="<?php echo esc_attr($ajax_nonce);?>" data-type="<?php echo esc_attr($type);?>" data-purchased="1" data-slug="<?php echo esc_attr($theme_slug);?>" data-version="<?php echo esc_html($version);?>" data-remote_url="<?php echo esc_url(CMP_UPDATE_URL);?>">
-								<div class="thumbnail-holder theme-details" style="background-image:url('<?php echo esc_url( $thumbnail ); ?>')"></div>
-								
-								<div class="buttons-wrapper">
-
-									<div class="button theme-select hide<?php echo ( $this->cmp_selectedTheme() == $theme_slug ) ? ' activated' : '';?>">
-										<input type="radio" name="niteoCS_select_theme" value="<?php echo esc_attr($theme_slug);?>" id="displayOption-<?php echo esc_attr($theme_slug);?>"<?php if ( $this->cmp_selectedTheme() == $theme_slug ) { echo ' checked="checked"'; } ?>>
-										<span class="input-label"><?php if ( $this->cmp_selectedTheme() == $theme_slug ) { _e('Active', 'cmp-coming-soon-maintenance'); } else { _e('Select', 'cmp-coming-soon-maintenance'); }?></span>
-									</div>
-
-									<a href="<?php echo esc_url( get_site_url().'?cmp_preview=true&cmp_theme='.$theme_slug );?>" target="_blank" class="theme-preview button hide"><i class="fa fa-external-link" aria-hidden="true"></i><?php _e('PREVIEW', 'cmp-coming-soon-maintenance');?></a>
-									
-									<button type="button" class="theme-details button hide"><i class="fa fa-eye" aria-hidden="true"></i><?php _e('DETAILS', 'cmp-coming-soon-maintenance');?></button>
-								</div>
-
-								<div class="theme-inputs">
-
-									<span class="theme-title"><?php echo ucwords(esc_html(str_replace('_', ' ', $theme_slug)));?></span>
-
-									<?php echo ( $this->cmp_selectedTheme() == $theme_slug ) ? ' <span class="italic">'.__('Active', 'cmp-coming-soon-maintenance').'</span>' : '';?>
-
-									<span class="theme-version">ver. <?php echo esc_html( $version );?></span>
-
-								</div> <!-- theme-inputs -->
-							</div> <!-- theme-wrapper -->
-
-						  	<?php
-						} ?>
-					</fieldset>
-				</td>
-			</tr>
-			
-			<?php echo $this->render_settings->submit(); ?>
-
-			</tbody>
-			</table>
-			<div class="theme-overlay cmp"></div>
-		</div>
-
-		<?php
-		if ( !empty( $downloadable_themes ) ) { ?>
-
-		<div class="table-wrapper general">
-			<h3><?php _e('Download more CMP Themes', 'cmp-coming-soon-maintenance');?></h3>
-			<table class="general theme-selector">
-			<tbody>
-				<tr>
-				<td class="theme-selector">
-					<fieldset>
-						<legend class="screen-reader-text">
-							<span><?php _e('Premium Themes', 'cmp-coming-soon-maintenance');?> </span>
-						</legend>
-						<?php 
-
-						// build previews for downloadable themes
-						foreach ( $downloadable_themes as $premium_theme ) {
-							$theme_slug = $premium_theme['name'];
-
-							switch ( $theme_slug ) {
-								case 'pluto':
-									$background = '4';
-									break;							
-								default:
-									$background = '1';
-									break;
-							}
-	
-							$thumbnail = plugins_url('/img/thumbnails/'. $theme_slug . '_thumbnail.jpg', __FILE__); ?>
-
-							<div class="theme-wrapper premium" data-security="<?php echo esc_attr($ajax_nonce);?>" data-slug="<?php echo esc_attr($theme_slug);?>" data-type="premium">
-
-								<div class="thumbnail-holder theme-details" style="background-image:url('<?php echo esc_url( $thumbnail ); ?>')"></div>
-								
-								<div class="buttons-wrapper">
-
-									<a href="<?php echo esc_url ( $premium_theme['url'] );?>" target="_blank" class="theme-purchase button hide"><i class="fa fa-download" aria-hidden="true"></i><?php echo sprintf(__('Get %s', 'cmp-coming-soon-maintenance'), ucwords( esc_html( str_replace('_', ' ', $theme_slug) ) ));?></a>
-
-									<a href="<?php echo 'http://cmp.niteothemes.com/?cmp_preview=true&selector=true&theme='.$theme_slug.'&background='.$background.'&utm_source=cmp&utm_medium=referral&utm_campaign='.$theme_slug.'';?>" target="_blank" class="theme-preview button hide"><i class="fa fa-external-link" aria-hidden="true"></i><?php _e('PREVIEW', 'cmp-coming-soon-maintenance');?></a>
-
-									<button type="button" class="theme-details button hide"><i class="fa fa-eye" aria-hidden="true"></i><?php _e('DETAILS', 'cmp-coming-soon-maintenance');?></button>
-
-								</div>
-
-								<div class="theme-inputs">
-									<span class="theme-title"><?php echo ucwords( esc_html( str_replace('_', ' ', $theme_slug) ) );?></span>
-									<?php echo ( $premium_theme['price'] == '0' ) ? '<span class="theme-version"> ('. __('freebie') .')</span>' : ''; ?>
-								</div>
-							</div>
-
-							<?php
-						}  ?>
-					</fieldset>
-				</td>
-			</tr>
-
-			<?php echo $this->render_settings->submit(); ?>
-
-			</tbody>
-			</table>
-		</div>
-
 		<?php 
-		} // if !empty($premium_themes 
-
+		// add theme selector settings
+		if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-theme-selector.php' ) ) {
+			require ( dirname(__FILE__) . '/inc/settings/settings-theme-selector.php' );
+		}
 
 		// get logo settings
 		if ( isset( $theme_supports['logo'] ) && $theme_supports['logo'] ) {
@@ -775,12 +656,8 @@ add_thickbox();
 					<th><?php _e('Message', 'cmp-coming-soon-maintenance');?></th>
 					<td>
 						<?php wp_editor( $this->niteo_sanitize_html( $niteoCS_body ), 'niteoCS_body', $settings = array('textarea_name'=>'niteoCS_body', 'editor_height'=>'300') ); ?>
-
 						<span class="cmp-hint">* <?php _e('WordPress embeds are fully supported. You can also add any custom HTML. No 3rd party shortcodes are currently supported.', 'cmp-coming-soon-maintenance');?></span>
 					</td>
-					
-
-
 				</tr>
 
 				<?php echo $this->render_settings->submit(); ?>
@@ -806,7 +683,6 @@ add_thickbox();
 			if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-slider-disabled.php' ) ) {
 				require ( dirname(__FILE__) . '/inc/settings/settings-slider-disabled.php' );
 			}
-
 		} 
 		
 		// include custom theme content settings
@@ -846,141 +722,13 @@ add_thickbox();
 				require (dirname(__FILE__) . '/inc/settings/settings-contact_form.php');
 			}
 
-		} ?>
+		}
+		
+		// get social media settings
+		if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-social-media.php' ) ) {
+			require_once ( dirname(__FILE__) . '/inc/settings/settings-social-media.php' );
+		}
 
-		<div class="table-wrapper content" id="social-section">
-			<h3><?php _e('Social Media', 'cmp-coming-soon-maintenance');?></h3>
-			<table class="content">
-			<tbody>
-			<tr>
-				<th><?php _e('Social Section Title', 'cmp-coming-soon-maintenance');?></th>
-				<td>
-					<fieldset>
-						<input type="text" name="niteoCS_soc_title" id="niteoCS_soc_title" value="<?php echo esc_attr( $niteoCS_soc_title); ?>" class="regular-text code">
-					</fieldset>
-				</td>
-			</tr>
-
-			<tr>
-				<th><?php _e('Social Media Icons', 'cmp-coming-soon-maintenance');?></th>
-				<td>
-					<p class="social-description"><?php _e('Click on Social Icons below to enable Social Media settings.', 'cmp-coming-soon-maintenance');?></p>
-					<ul class="social-media">
-						<?php 
-						uasort( $socialmedia, array($this,'sort_social') );
-
-						// render icons
-						foreach ( $socialmedia as $social ) {
-
-							// push soundcloud if missing - pre version 1.13
-
-							$social_active = '';
-							
-							if ($social['hidden'] == '0') {
-								$social_active = 'active';
-							}
-
-							switch ($social['name']) {
-								case 'envelope-o':
-									$title = __('Email Address', 'cmp-coming-soon-maintenance');
-									break;
-								case 'phone':
-									$title = __('Phone Number', 'cmp-coming-soon-maintenance');
-									break;
-								case 'whatsapp':
-									$title = __('Phone Number', 'cmp-coming-soon-maintenance');
-									break;
-								default:
-									$title = ucfirst( esc_attr($social['name'] ) );
-									break;
-							} ?>
-
-							<li>
-								<i class="fa fa-<?php echo esc_attr($social['name']) . ' '. $social_active;?>" title="<?php echo esc_attr($title);?>" data-name="<?php echo esc_attr($social['name']);?>" aria-hidden="true"></i>
-							</li>
-							<?php
-						} ?>
-					</ul>
-				
-					<ul class="social-inputs">
-						<li class="social-labels"><span class="label"><?php _e('Position', 'cmp-coming-soon-maintenance');?></span><span class="label"><?php _e('Active', 'cmp-coming-soon-maintenance');?></span><span class="label"><?php _e('Website URL', 'cmp-coming-soon-maintenance');?></span></li>
-						<?php
-						foreach ( $socialmedia as $social ) {
-
-							( $social['hidden'] == '0' ) ? $active = 'active ' : $active = '';
-							
-							( $social['active'] == '0' ) ? $disabled = ' disabled' : $disabled = '';
-							
-							$url = '';
-
-							switch ( $social['name'] ) {
-								case 'envelope-o':
-									$title 	= __('Email Address', 'cmp-coming-soon-maintenance');
-									$url 	= 'email@example.com';
-									break;
-								case 'google-plus':
-									$title 	= ucfirst( $social['name'] );
-									$url 	= 'https://plus.google.com/profile';
-									break;
-								case 'behance':
-									$title 	= ucfirst( $social['name'] );
-									$url 	= 'https://behance.net/profile';
-									break;
-								case 'phone':
-									$title 	= __('Phone Number', 'cmp-coming-soon-maintenance');
-									$url 	= '+123456789';
-									break;
-								case 'whatsapp':
-									$title 	= __('Whatsapp Phone Number', 'cmp-coming-soon-maintenance');
-									$url 	= '+123456789';
-									break;
-								case 'telegram':
-									$title 	= ucfirst( $social['name'] );
-									$url 	= 'https://telegram.me/username';
-									break;
-								default:
-									$title 	= ucfirst( $social['name'] );
-									$url 	= 'https://'.$social['name'].'.com/profile';
-									break;
-							}
-
-
-							// if no URL set, change it to default profile
-							if ( $social['url'] && $social['url'] !== ''  ) {
-								$url = $social['url'];
-							} ?>
-
-							<li class="<?php echo esc_attr( $active . $social['name'] );?>">
-								<p><i class="fa fa-sort" aria-hidden="true"></i>
-									<label for="niteoCS_<?php echo esc_attr( $social['name'] );?>" class="<?php echo esc_attr( $social['name'] );?>"><?php echo esc_html( $title );?></label>
-									<input type="text" id="niteoCS_<?php echo esc_attr( $social['name'] );?>" value="<?php echo esc_attr( $url );?>" class="regular-text code <?php echo esc_attr( $social['name'] );?>" data-name="<?php echo esc_attr( $social['name'] );?>"<?php echo $disabled;?>/>
-									<input type="checkbox" name="niteoCS_<?php echo esc_attr( $social['name'] );?>_checkbox" id="niteoCS_<?php echo esc_attr( $social['name'] );?>_checkbox" class="<?php echo esc_attr( $social['name'] );?>" data-name="<?php echo esc_attr( $social['name'] );?>"<?php checked( '1', $social['active'] ); ?>/>
-								</p>
-							</li>
-							<?php
-						} ?>
-
-					</ul>
-					
-					<fieldset>
-					<input type="hidden" name="niteoCS_socialmedia" id="niteoCS_socialmedia" value="<?php echo esc_attr( $niteoCS_socialmedia ); ?>" class="regular-text code active">
-					</fieldset>
-				</td>
-			</tr>
-
-			<?php 
-
-			// include social special settings
-			if (file_exists($this->cmp_theme_dir($this->cmp_selectedTheme()).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-social_settings.php')) {
-				include ( $this->cmp_theme_dir($this->cmp_selectedTheme()).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-social_settings.php' );
-			}
-			?>
-			<?php echo $this->render_settings->submit(); ?>
-
-			</tbody>
-			</table>
-		</div>
-		<?php 
 		// get footer
 		if ( isset( $theme_supports['footer'] ) && $theme_supports['footer'] ) {
 			if ( file_exists( dirname(__FILE__) . '/inc/settings/settings-footer.php') ) {
@@ -993,7 +741,6 @@ add_thickbox();
 			}
 
 		} 
-
 
 		// special effects for premium themes
 		if ( in_array( $this->cmp_selectedTheme(), $this->cmp_premium_themes_installed() ) || ( isset( $theme_supports['special_effects'] )  && $theme_supports['special_effects'] ) )  { 
@@ -1010,133 +757,17 @@ add_thickbox();
 			}	
 		}
 
-
-
 		// include theme related settings
 		if ( file_exists( $this->cmp_theme_dir( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-settings.php' ) ) {
 			require ( $this->cmp_theme_dir( $this->cmp_selectedTheme() ).$this->cmp_selectedTheme().'/'.$this->cmp_selectedTheme().'-settings.php' );
-		} ?>
-
-		<div class="table-wrapper theme-setup font-selector">
-			<h3><?php _e('Customize Fonts', 'cmp-coming-soon-maintenance');?></h3>
-			<table class="theme-setup">
-			<tbody>
-			<tr>
-				<th><?php _e('Headings Font', 'cmp-coming-soon-maintenance');?></th>
-				<td>
-					<fieldset>
-						<label for="niteoCS_font_headings_<?php echo esc_attr( $themeslug );?>"><?php _e('Font Family from ', 'cmp-coming-soon-maintenance');?><a href="https://fonts.google.com" target="_blank"><?php _e('Google Fonts', 'cmp-coming-soon-maintenance');?></a></label><br>
-						<select id="niteoCS_font_headings_<?php echo esc_attr( $themeslug );?>" class="headings-google-font" name="niteoCS_font_headings_<?php echo esc_attr( $themeslug );?>">
-							<option value="<?php echo esc_attr( $heading_font['family'] ); ?>" selected="selected"><?php echo esc_html( $heading_font['family'] ); ?></option>
-						</select>
-					</fieldset>
-
-					<fieldset>
-						<label for="niteoCS_font_headings_variant_<?php echo esc_attr( $themeslug );?>"><?php _e('Variant', 'cmp-coming-soon-maintenance');?></label><br>
-						<select id="niteoCS_font_headings_variant_<?php echo esc_attr( $themeslug );?>" class="headings-google-font-variant" name="niteoCS_font_headings_variant_<?php echo esc_attr( $themeslug );?>">
-							<option value="<?php echo esc_attr( $heading_font['variant'] ); ?>" selected="selected"><?php echo esc_html( $this->cmp_google_variant_title( $heading_font['variant'] ) ); ?></option>
-						</select>
-					</fieldset>
-
-					<?php 
-					if ( $this->cmp_selectedTheme() !== 'mercury' ) { ?>
-
-					<fieldset>
-						<label for="niteoCS_font_headings_size_<?php echo esc_attr( $themeslug );?>"><?php _e('Font Size', 'cmp-coming-soon-maintenance');?>: <span><?php echo esc_attr( $heading_font['size'] ); ?></span>px</label><br>
-						<input type="range" id="niteoCS_font_headings_size_<?php echo esc_attr( $themeslug );?>" name="niteoCS_font_headings_size_<?php echo esc_attr( $themeslug );?>" min="10" max="75" step="1" value="<?php echo esc_attr( $heading_font['size'] ); ?>" data-css="font-size" data-type="heading" />
-					</fieldset>
-					<?php } ?>
-
-					<fieldset>
-						<label for="niteoCS_font_headings_spacing_<?php echo esc_attr( $themeslug );?>"><?php _e('Letter Spacing', 'cmp-coming-soon-maintenance');?>: <span><?php echo esc_attr( $heading_font['spacing'] ); ?></span>px</label><br>
-						<input type="range" id="niteoCS_font_headings_spacing_<?php echo esc_attr( $themeslug );?>" name="niteoCS_font_headings_spacing_<?php echo esc_attr( $themeslug );?>" min="0" max="10" step="0.5" value="<?php echo esc_attr( $heading_font['spacing'] ); ?>" data-css="letter-spacing" data-type="heading" />
-					</fieldset>
-
-					<?php 
-					// include theme animation settings
-					if ( in_array( $this->cmp_selectedTheme(), $this->cmp_font_animation_themes() ) ) { ?>
-
-						<fieldset>
-							<label for="niteoCS_heading_animation_<?php echo esc_attr( $themeslug );?>"><?php _e('Animation', 'cmp-coming-soon-maintenance');?></label><br>
-							<select id="niteoCS_heading_animation_<?php echo esc_attr( $themeslug );?>" name="niteoCS_heading_animation_<?php echo esc_attr( $themeslug );?>" class="heading-animation">
-								<option value="none" <?php if ( $niteoCS_heading_animation == 'none' ) { echo ' selected="selected"'; } ?>><?php _e('No animation', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInDown" <?php if ( $niteoCS_heading_animation == 'fadeInDown' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Down', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInUp" <?php if ( $niteoCS_heading_animation == 'fadeInUp' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Up', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInLeft" <?php if ( $niteoCS_heading_animation == 'fadeInLeft' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Left', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInRight" <?php if ( $niteoCS_heading_animation == 'fadeInRight' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Right', 'cmp-coming-soon-maintenance');?></option>
-							</select><br>
-						</fieldset>
-					<?php 
-					} ?>
-
-				</td>
-			</tr>
-
-			<tr>
-				<th><?php _e('Content Font', 'cmp-coming-soon-maintenance');?></th>
-				<td>
-
-					<fieldset>
-						<label for="niteoCS_font_content_<?php echo esc_attr( $themeslug );?>"><?php _e('Select Font Family from ', 'cmp-coming-soon-maintenance');?><a href="https://fonts.google.com" target="_blank">Google Fonts</a></label><br>
-						<select id="niteoCS_font_content_<?php echo esc_attr( $themeslug );?>" class="content-google-font" name="niteoCS_font_content_<?php echo esc_attr( $themeslug );?>">
-							<option value="<?php echo esc_attr( $content_font['family'] ); ?>" selected="selected"><?php echo esc_html( $content_font['family'] ); ?></option>
-						</select>
-					</fieldset>
-
-					<fieldset>
-						<label for="niteoCS_font_content_variant_<?php echo esc_attr( $themeslug );?>"><?php _e('Variant', 'cmp-coming-soon-maintenance');?></label><br>
-						<select id="niteoCS_font_content_variant_<?php echo esc_attr( $themeslug );?>" class="content-google-font-variant" name ="niteoCS_font_content_variant_<?php echo esc_attr( $themeslug );?>">
-							<option value="<?php echo esc_attr( $content_font['variant'] ); ?>" selected="selected"><?php echo esc_html( $this->cmp_google_variant_title( $content_font['variant'] ) ); ?></option>
-						</select>
-					</fieldset>
-
-					<fieldset>
-						<label for="niteoCS_font_content_size_<?php echo esc_attr( $themeslug );?>"><?php _e('Font Size', 'cmp-coming-soon-maintenance');?>: <span><?php echo esc_attr( $content_font['size'] ); ?></span>px</label><br>
-						<input id="niteoCS_font_content_size_<?php echo esc_attr( $themeslug );?>" type="range" name="niteoCS_font_content_size_<?php echo esc_attr( $themeslug );?>" min="10" max="50" step="1" value="<?php echo esc_attr( $content_font['size'] ); ?>" data-css="font-size" data-type="content" />
-					</fieldset>
-
-					<fieldset>
-						<label for="niteoCS_font_content_spacing_<?php echo esc_attr( $themeslug );?>"><?php _e('Letter Spacing', 'cmp-coming-soon-maintenance');?>: <span><?php echo esc_attr( $content_font['spacing'] ); ?></span>px</label><br>
-						<input id="niteoCS_font_content_spacing_<?php echo esc_attr( $themeslug );?>" type="range" name="niteoCS_font_content_spacing_<?php echo esc_attr( $themeslug );?>" min="0" max="10" step="0.5" value="<?php echo esc_attr( $content_font['spacing'] ); ?>" data-css="letter-spacing" data-type="content" />
-					</fieldset>
-
-					<fieldset>
-						<label for="niteoCS_font_content_lineheight_<?php echo esc_attr( $themeslug );?>"><?php _e('Line Height', 'cmp-coming-soon-maintenance');?>: <span><?php echo esc_attr( $content_font['line-height'] ); ?></span></label><br>
-						<input id="niteoCS_font_content_lineheight_<?php echo esc_attr( $themeslug );?>" type="range" name="niteoCS_font_content_lineheight_<?php echo esc_attr( $themeslug );?>" min="1.3" max="3.0" step="0.1" value="<?php echo esc_attr( $content_font['line-height'] ); ?>" data-css="line-height" data-type="content" />
-					</fieldset>
-					<?php 
-					// include theme animation settings
-					if ( in_array( $this->cmp_selectedTheme(), $this->cmp_font_animation_themes() ) ) { ?>
-
-						<fieldset>
-							<label for="niteoCS_content_animation_<?php echo esc_attr( $themeslug );?>"><?php _e('Select Animation', 'cmp-coming-soon-maintenance');?></label><br>
-							<select id="niteoCS_content_animation_<?php echo esc_attr( $themeslug );?>" name="niteoCS_content_animation_<?php echo esc_attr( $themeslug );?>" class="content-animation">
-								<option value="none" <?php if ( $niteoCS_content_animation == 'none' ) { echo ' selected="selected"'; } ?>><?php _e('No animation', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInDown" <?php if ( $niteoCS_content_animation == 'fadeInDown' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Down', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInUp" <?php if ( $niteoCS_content_animation == 'fadeInUp' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Up', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInLeft" <?php if ( $niteoCS_content_animation == 'fadeInLeft' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Left', 'cmp-coming-soon-maintenance');?></option>
-								<option value="fadeInRight" <?php if ( $niteoCS_content_animation == 'fadeInRight' ) { echo ' selected="selected"'; } ?>><?php _e('Fade In Right', 'cmp-coming-soon-maintenance');?></option>
-							</select><br>
-						</fieldset>
-					<?php 
-					} ?>
-
-					<p style="margin-bottom:0"><?php _e('Fonts preview', 'cmp-coming-soon-maintenance');?></p>
-					<div id="font-example-wrapper">
-						<h3 id="heading-example" class="animated <?php echo esc_attr($niteoCS_heading_animation);?>" style="font-size:<?php echo esc_attr( $heading_font['size'] );?>px;letter-spacing:<?php echo esc_attr( $heading_font['spacing'] );?>px">Hello, I am your Headings font!</h3>
-						<p id="content-example" class="animated <?php echo esc_attr($niteoCS_content_animation);?>" style="font-size:<?php echo esc_attr( $content_font['size'] );?>px;letter-spacing:<?php echo esc_attr( $content_font['spacing']  );?>px;line-height:<?php echo esc_attr( $content_font['line-height'] );?>">And this is a long paragraph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-					</div>
-
-				</td>
-				
-			</tr>
-
-			<?php echo $this->render_settings->submit(); ?>
-
-			</tbody>
-			</table>
-
-		</div>
+		}
+		
+		// font selector settings
+		if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-font-selector.php' ) ) {
+			require ( dirname(__FILE__) . '/inc/settings/settings-font-selector.php' );
+		}	
+		
+		?>
 
 		<div class="table-wrapper seo">
 			<h3><?php _e('SEO Settings', 'cmp-coming-soon-maintenance');?></h3>

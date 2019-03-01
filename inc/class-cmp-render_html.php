@@ -886,56 +886,56 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             <script>
 
                 var ajaxurl = "<?php echo admin_url('admin-ajax.php');?>";
+                var msg = '';
 
-                function AJAXform( formID, buttonID, resultID, emailID, firstnameID, lastnameID ){
 
-                    var selectForm = document.getElementById(formID); // Select the form by ID.
-                    var selectButton = document.getElementById(buttonID); // Select the button by ID.
-                    var selectResult = document.getElementById(resultID); // Select result element by ID.
-                    var emailInput =  document.getElementById(emailID); // Select email input by ID.
-                    var firstnameInput =  document.getElementById(firstnameID); // Select firstname input by ID.
-                    var lastnameInput =  document.getElementById(lastnameID); // Select lastname input by ID.
+                /* Usage */
+                window.addEventListener("load",function(event) {
+                    subForm( 'subscribe-form', 'submit-subscribe', 'subscribe-response', 'email-subscribe', 'firstname-subscribe', 'lastname-subscribe' );
+                });
 
-                    var firstname;
-                    var lastname;
+                subForm = function(formID, buttonID, resultID, emailID, firstnameID, lastnameID) {
 
-                    function XMLhttp(){
-                        
-                        var httpRequest = new XMLHttpRequest();
 
-                        httpRequest.onreadystatechange = function(){
-                            if ( this.readyState == 4 && this.status == 200 ) {
-                                result = JSON.parse( this.responseText );
-                                selectResult.innerHTML = result.message; // Display the result inside result element.
+                    let selectForm = document.getElementById(formID); // Select the form by ID.
+                    let selectButton = document.getElementById(buttonID); // Select the button by ID.
+                    let selectResult = document.getElementById(resultID); // Select result element by ID.
+                    let emailInput =  document.getElementById(emailID); // Select email input by ID.
+                    let firstnameInput =  document.getElementById(firstnameID); // Select firstname input by ID.
+                    let lastnameInput =  document.getElementById(lastnameID); // Select lastname input by ID.
+
+                    let firstname;
+                    let lastname;
+
+                    selectButton.onclick = function(){ // If clicked on the button.
+                        if ( emailInput.value != '' ) {
+                            // I'm using the whatwg-fetch polyfill and a polyfill for Promises.
+                            fetch(ajaxurl, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8',
+                                    'Access-Control-Allow-Origin': '*',
+                                },
+                                body: `action=niteo_subscribe&ajax=true&form_honeypot=&email=${emailInput.value}&firstname=${firstname}&lastname=${lastname}`,
+                                credentials: 'same-origin'
+                            })
+                            .then((res) => {
+                                return res.json();
+                            })
+                            .then((data) => {
+                                selectResult.innerHTML = data.message; // Display the result inside result element.
                                 emailInput.value = '';
                                 selectForm.classList.add('-subscribed');
-
-                                if ( result.status == 1 ) {
+                                if (data.status == 1) {
                                     selectForm.classList.remove('-subscribe-failed');
                                     selectForm.classList.add('-subscribe-successful');
 
                                     <?php do_action('cmp-successfull-subscribe-action'); ?>
-
                                 } else {
                                     selectForm.classList.add('-subscribe-failed');
                                 }
-                            }
-
-                        };
-
-                        firstname = ( firstnameInput == null ) ? '' : firstnameInput.value;
-                        lastname = ( lastnameInput == null ) ? '' : lastnameInput.value;
-                 
-                        httpRequest.open('POST', ajaxurl, true);
-                        httpRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-                        httpRequest.setRequestHeader("Access-Control-Allow-Origin", "*");
-
-                        httpRequest.send('action=niteo_subscribe&ajax=true&form_honeypot=&email=' + emailInput.value + '&firstname=' + firstname + '&lastname=' + lastname);
-                    }
-
-                    selectButton.onclick = function(){ // If clicked on the button.
-                        if ( emailInput.value != '' ) {
-                            XMLhttp();
+                            })
+                            .catch(function(error) { console.log(error); });
                         }
                         
                     }
@@ -945,10 +945,55 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     }
                 }
 
-                /* Usage */
-                window.addEventListener("load",function(event) {
-                        AJAXform( 'subscribe-form', 'submit-subscribe', 'subscribe-response', 'email-subscribe', 'firstname-subscribe', 'lastname-subscribe' );
-                });
+
+                // function AJAXform( formID, buttonID, resultID, emailID, firstnameID, lastnameID ){
+
+
+                //     function XMLhttp(){
+                        
+                //         var httpRequest = new XMLHttpRequest();
+
+                        // httpRequest.onreadystatechange = function(){
+                        //     if ( this.readyState == 4 && this.status == 200 ) {
+                        //         result = JSON.parse( this.responseText );
+                        //         selectResult.innerHTML = result.message; // Display the result inside result element.
+                        //         emailInput.value = '';
+                        //         selectForm.classList.add('-subscribed');
+
+                        //         if ( result.status == 1 ) {
+                        //             selectForm.classList.remove('-subscribe-failed');
+                        //             selectForm.classList.add('-subscribe-successful');
+
+                        //             <?php do_action('cmp-successfull-subscribe-action'); ?>
+
+                        //         } else {
+                        //             selectForm.classList.add('-subscribe-failed');
+                        //         }
+                        //     }
+
+                        // };
+
+                //         firstname = ( firstnameInput == null ) ? '' : firstnameInput.value;
+                //         lastname = ( lastnameInput == null ) ? '' : lastnameInput.value;
+                 
+                //         httpRequest.open('POST', ajaxurl, true);
+                //         httpRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+                //         httpRequest.setRequestHeader("Access-Control-Allow-Origin", "*");
+
+                //         httpRequest.send('action=niteo_subscribe&ajax=true&form_honeypot=&email=' + emailInput.value + '&firstname=' + firstname + '&lastname=' + lastname);
+                //     }
+
+                //     selectButton.onclick = function(){ // If clicked on the button.
+                //         if ( emailInput.value != '' ) {
+                //             XMLhttp();
+                //         }
+                        
+                //     }
+
+       
+                // }
+
+
 
             </script>
             <?php 
@@ -1003,11 +1048,8 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     break;
 
                 case 'agency':
-                    $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ipsum a arcu cursus vitae congue mauris. Eros in cursus turpis massa tincidunt.</p>';
-                    break;
-
                 case 'pluto':
-                    $body = '';
+                    $body = '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ipsum a arcu cursus vitae congue mauris. Eros in cursus turpis massa tincidunt.</p>';
                     break;
 
                 default:
