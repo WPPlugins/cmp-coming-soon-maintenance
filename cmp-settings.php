@@ -620,7 +620,7 @@ add_thickbox();
 								<?php _e('Homepage only', 'cmp-coming-soon-maintenance');?>
 							</label>
 
-							<a href="https://niteothemes.com/dev/wp-admin/admin.php?page=cmp-advanced"><div class="label<?php echo ($cmp_status_pages == '2') ? ' active' : '';?>">
+							<a href="<?php echo admin_url(); ?>admin.php?page=cmp-advanced"><div class="label<?php echo ($cmp_status_pages == '2') ? ' active' : '';?>">
 								<input type="radio" name="cmp-status-pages" id="cmp-status-pages-2" value="2" <?php checked( '2', $cmp_status_pages ); ?>>
 								<?php _e('Whitelist/Blacklist', 'cmp-coming-soon-maintenance');?>
 							</div></a>

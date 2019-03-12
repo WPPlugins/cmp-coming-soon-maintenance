@@ -11,7 +11,6 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Display beautiful Coming soon(under construction), Maintenance or Landing page on your website, packed with premium features for free.
 
 == Description ==
-[](http://coderisk.com/wp/plugin/cmp-coming-soon-maintenance/RIPS-iUar3EBSC9)
 CMP – Coming Soon & Maintenance plugin has all premium features you ever wished for, and it is free! It is also super fast and user friendly. You can activate your Maintenance, Coming soon(under construction) or Landing page with a single click. But it is also customizable in many ways - you can select a layout from predefined Themes, set custom logo, background graphics (including YouTube videos or Unsplash images), custom content, subscribe forms, popular social networks icons, typography, colors, SEO, and many more.
 
 Packed with functions like Whitelist/Blacklist to enable CMP only on specific pages, User Roles Management, custom URL Bypass, Translation strings, custom Subscribers option and many more you would not believe it is free. No ADS too, guaranteed!
@@ -124,13 +123,17 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.4.1 - 12-Mar-19</h4>
+<ul>
+	<li>Removed hardcored URL for WhiteList/Blacklist settings. Sorry guys, it is late in night!</li>
+</ul>
+
 <h4>CMP 3.4 - 12-Mar-19</h4>
 <ul>
 	<li>CMP Subscribe form works again with firstname and lastname inputs, which was broken by last update. Thanks Jim!</li>
 	<li>CORS policy update for Subscribe action, causing AJAX requests failed on some server configurations.</li>
 	<li>New quick option to enable CMP for whole website or Homepage only.</li>
 </ul>
-
 
 <h4>CMP 3.3.2 - 27-Feb-19</h4>
 <ul>

@@ -107,8 +107,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     default:
                         break;
                 }
-
-
                 // get raw url from response
                 if ( isset( $unsplash['response'] ) && $unsplash['response'] == '200' ) {
                     $body = json_decode ($unsplash['body'], true );
@@ -260,6 +258,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             case '7': 
                 $html ='<div id="background-image" class="color chameleon loaded"></div>';
                 break;
+
             default:
                 break;
         }
@@ -1316,6 +1315,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                             case 'eclipse': ?>
                                 .particles-js-canvas-el {z-index: 1;}
                                 <?php
+                                break;
                             default:
                                 break;
                         } ?>
