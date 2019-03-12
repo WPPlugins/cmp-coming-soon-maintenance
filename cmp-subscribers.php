@@ -22,7 +22,8 @@ $cmp_subs_list_table->prepare_items();
 	<div class="settings-wrap">
 		<div class="cmp-inputs-wrapper subscribers-settings">
 			<?php wp_nonce_field('cmp_process_bulk_action', '_nonce'); ?>
-			 <h2><?php _e('View / Edit Subscribers', 'cmp-coming-soon-maintenance');?></h2>
+			 <h2><?php _e('View / Edit CMP Subscribers', 'cmp-coming-soon-maintenance');?></h2>
+			 <p><?php _e('If you use MailChimp integration, you must check your Subscribers directly in MailChimp!', 'cmp-coming-soon-maintenance');?></p>
 			 <form name="cmp_subscribe_form" method="post" action="admin.php?page=cmp-subscribers">
 				<?php $cmp_subs_list_table->display(); ?>
 			</form>

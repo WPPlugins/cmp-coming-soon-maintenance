@@ -8,7 +8,7 @@
 
 .cmp-coming-soon-maintenance .cmp-settings-wrapper {
     position: relative;
-    margin-top: 1em
+    margin-top: 6px;
 }
 
 .cmp-coming-soon-maintenance .wrapper-disabled {
@@ -69,7 +69,7 @@
 
 .cmp-coming-soon-maintenance input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    background-color: #0085ba;
+    background-color: #1d3557;
     width: 17px;
     height: 17px;
     border-radius: 50%;
@@ -80,8 +80,8 @@
 }
 
 ​.cmp-coming-soon-maintenance input[type=range]::-webkit-slider-thumb:hover {
-    background-color: #006799;
-    border: 2px solid #0085ba
+    background-color: #1d3557;
+    border: 2px solid #1d3557
 }
 
 .cmp-coming-soon-maintenance input[type=range]::-webkit-slider-thumb:active {
@@ -109,12 +109,20 @@
 .cmp-coming-soon-maintenance .cmp-status {
     width: 95%;
     padding: 10px;
-    cursor: pointer
+    font-weight: 600;
+    font-size: 1.2em;
+    cursor: pointer;
+    opacity: 0.8;
 }
 
+
 .cmp-coming-soon-maintenance .cmp-status.active {
-    background-color: #ddd
-} 
+    opacity: 1;
+}
+
+.cmp-coming-soon-maintenance .cmp-status span {
+    font-weight: normal;
+}
 
 .cmp-coming-soon-maintenance .redirect {
     margin-bottom: 0
@@ -139,10 +147,6 @@
 
 .cmp-coming-soon-maintenance .CodeMirror-wrap {
     border-right: 1px solid #dedede;
-}
-
-.cmp-coming-soon-maintenance .CodeMirror-wrap pre {
-    /* margin-left: 50px; */
 }
 
 .cmp-coming-soon-maintenance .custom_css .cmp-submit {
@@ -433,6 +437,33 @@
     padding-right: 3px
 }
 
+.cmp-coming-soon-maintenance .nav-tab-wrapper {
+    border: none!important;
+}
+
+.cmp-coming-soon-maintenance .nav-tab {
+    font-weight: normal;
+    background: white;
+    padding: 10px 20px;
+    border: 1px solid #e2e2e2;
+}
+
+.cmp-coming-soon-maintenance .nav-tab:first-of-type {
+    margin-left: 0;
+}
+
+.cmp-coming-soon-maintenance .nav-tab-active,
+.cmp-coming-soon-maintenance .nav-tab-active:focus,
+.cmp-coming-soon-maintenance .nav-tab-active:focus:active,
+.cmp-coming-soon-maintenance .nav-tab-active:hover {
+    background: #1d3557;
+    border: 1px solid #1d3557;
+    outline: none;
+    box-shadow: none;
+    color: white;
+    font-weight: 600;
+}
+
 .cmp-coming-soon-maintenance .banner-wrapper,
 .cmp-coming-soon-maintenance .favicon-wrapper,
 .cmp-coming-soon-maintenance .logo-wrapper,
@@ -611,7 +642,7 @@
 }
 
 .cmp-coming-soon-maintenance .active .theme-inputs {
-    background: #27ae60;
+    background: #2d936c;
 }
 
 .cmp-coming-soon-maintenance .theme-inputs .italic {
@@ -650,7 +681,7 @@
 
 .cmp-coming-soon-maintenance .cmp-button.submit,
 .cmp-coming-soon-maintenance .theme-actions .activate {
-    background-color: #c0392b;
+    background-color: #e63946;
     color: #fff;
     border: none;
     -o-transition: background-color .5s;
@@ -667,12 +698,52 @@
     background-color: #ff3284;
 }
 
+.cmp-coming-soon-maintenance .cmp-status-pages label,
+.cmp-coming-soon-maintenance .cmp-status-pages .label {
+    height: 33px;
+    width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: inherit;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    float: left;
+    margin-top: 2em;
+    margin-left: 3em;
+    margin-bottom: 2em;
+}
+
+.cmp-coming-soon-maintenance .cmp-status-pages label.active,
+.cmp-coming-soon-maintenance .cmp-status-pages .label.active {
+    border-color: rgba(29, 53, 87, 0.6);
+}
+
+
+.cmp-coming-soon-maintenance .cmp-status-pages label:first-of-type {
+    margin-left: 0;
+}
+
+.cmp-coming-soon-maintenance .cmp-status-pages a {
+    color: inherit;
+}
+
+.cmp-coming-soon-maintenance .cmp-status-pages input {
+    margin: 0;
+    margin-right: 0.5em;
+}
+
+.redirect-inputs {
+    font-size: 0.8em;
+    font-weight: normal;
+}
 
 .cmp-coming-soon-maintenance .cmp-button.submit:focus,
 .cmp-coming-soon-maintenance .cmp-button.submit:hover,
 .cmp-coming-soon-maintenance .theme-actions .activate:focus,
 .cmp-coming-soon-maintenance .theme-actions .activate:hover {
-    background-color: #e74c3c;
+    background-color: #e63946;
     color: #fff;
     border: none
 }
@@ -737,7 +808,7 @@
 }
 
 .cmp-coming-soon-maintenance .theme-wrapper .theme-select.selected {
-    background-color: #32b2ff;
+    background-color: #fff;
 }
 
 .cmp-coming-soon-maintenance .theme-wrapper .theme-details.button {
@@ -856,11 +927,11 @@
 
 .cmp-coming-soon-maintenance .toggle {
     position: relative;
-    width: 200px;
-    height: 30px;
+    width: 340px;
+    height: 50px;
     font-weight: 600;
     background: 0 0;
-    border: 2px solid #f1f1f1;
+    border: 2px solid rgba(29, 53, 87, 0.6);
     -o-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out;
     border-radius: 15px
@@ -869,8 +940,8 @@
 .cmp-coming-soon-maintenance .toggle:after,
 .cmp-coming-soon-maintenance .toggle:before {
     position: absolute;
-    line-height: 30px;
-    font-size: 14px;
+    line-height: 50px;
+    font-size: 1em;
     z-index: 2;
     -o-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out
@@ -884,9 +955,9 @@
     display: inline-block;
     position: relative;
     z-index: 1;
-    background: #c0392b;
-    width: 90px;
-    height: 24px;
+    background: #e63946;
+    width: 170px;
+    height: 44px;
     top: 3px;
     left: 5px;
     -o-transition: all .2s ease-in-out;
@@ -894,40 +965,30 @@
     -webkit-transform: translateX(0);
     -ms-transform: translateX(0);
         transform: translateX(0);
-    border-radius: 10px 0 0 10px
+    border-radius: 10px
 }
 
 .cmp-coming-soon-maintenance .toggle-checkbox:checked+.toggle .toggle_handler {
-    width: 90px;
-    -webkit-transform: translateX(100px);
-    -ms-transform: translateX(100px);
-        transform: translateX(100px);
-    background: #27ae60;
-    border-radius: 0 10px 10px 0
-}
-
-.cmp-coming-soon-maintenance .toggle-wrapper:hover .toggle_handler {
-    background: #e74c3c
-}
-
-.cmp-coming-soon-maintenance .toggle-wrapper:hover .toggle-checkbox:checked+.toggle .toggle_handler {
-    background: #2ecc71
+    -webkit-transform: translateX(160px);
+    -ms-transform: translateX(160px);
+        transform: translateX(160px);
+    background: #2d936c;
 }
 
 .cmp-coming-soon-maintenance .toggle:before {
     content: "Disabled";
-    left: 22px;
+    left: 63px;
     color: #fff
 }
 
 .cmp-coming-soon-maintenance .toggle-checkbox:checked+.toggle:before,
 .cmp-coming-soon-maintenance .toggle:after {
-    color: #23282d
+    color: #444
 }
 
 .cmp-coming-soon-maintenance .toggle:after {
     content: "Enabled";
-    right: 26px
+    right: 68px
 }
 
 .cmp-coming-soon-maintenance .toggle-checkbox:checked+.toggle:after {
@@ -1050,6 +1111,10 @@
 .cmp-coming-soon-maintenance .select2-container .select2-selection--multiple .select2-selection__rendered {display:block;}
 .cmp-coming-soon-maintenance .select2-container--default.select2-container--focus .select2-selection--multiple {border-color: #5b9dd9; box-shadow: 0 0 2px rgba(30,140,190,.8);}
 .cmp-coming-soon-maintenance .select2-container--default .select2-results__option--highlighted[aria-selected] {background-color: #2980b9;}
+
+#niteoCS_body_ifr {
+    min-height: 280px;
+}
 
 @media screen and (max-width:1450px) {
     .cmp-coming-soon-maintenance .cmp-inputs-wrapper,

@@ -11,11 +11,6 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 // get all wp pages to array(id->name);
 $pages = $this->cmp_get_pages();
 
-
-if ( isset( $_POST['niteoCS_page_filter'] ) ) {
-	update_option('niteoCS_page_filter', sanitize_text_field( $_POST['niteoCS_page_filter'] ));
-}
-
 if ( isset( $_POST['niteoCS_bypass_id'] ) ) {
 	if ( $_POST['niteoCS_bypass_id'] == '' ) {
 		update_option('niteoCS_bypass_id', md5( get_home_url() ));
@@ -29,8 +24,6 @@ if ( isset( $_POST['niteoCS_bypass'] ) && is_numeric($_POST['niteoCS_bypass']) )
 	update_option('niteoCS_bypass', sanitize_text_field( $_POST['niteoCS_bypass'] ));
 }
 
-
-
 if ( isset( $_POST['niteoCS_bypass_expire'] ) ) {
 	if ( $_POST['niteoCS_bypass_expire'] == '' ) {
 		update_option('niteoCS_bypass_expire', 172800);
@@ -38,6 +31,10 @@ if ( isset( $_POST['niteoCS_bypass_expire'] ) ) {
 		update_option('niteoCS_bypass_expire', filter_var( $_POST['niteoCS_bypass_expire'], FILTER_SANITIZE_NUMBER_INT ));
 	}
 	
+}
+
+if ( isset( $_POST['niteoCS_page_filter'] ) ) {
+	update_option('niteoCS_page_filter', sanitize_text_field( $_POST['niteoCS_page_filter'] ));
 }
 
 // update page whitelist if set
@@ -62,6 +59,23 @@ if ( isset( $_POST['niteoCS_page-whitelist'] ) ) {
 
 } else if ( $_SERVER['REQUEST_METHOD'] == 'POST' ){
 	update_option('niteoCS_page_whitelist', '[]');
+}
+
+if ( isset( $_POST['niteoCS-whitelist-custom'] ) ) {
+	$url_list = explode("\r\n", $_POST['niteoCS-whitelist-custom']);
+
+	if ( !empty($url_list) && $url_list[0] !== '' ) {
+		foreach ($url_list as $url ) {
+			if ( !empty($url) ) {
+				$sanitized_list[] = esc_url_raw( trailingslashit($url) );
+			}
+		}
+
+		update_option('niteoCS_page_whitelist_custom', json_encode(array_filter($sanitized_list)));
+
+	} else {
+		update_option('niteoCS_page_whitelist_custom', '[]');
+	}
 }
 
 // update page blacklist if set
@@ -153,28 +167,17 @@ if ( isset( $_POST['niteoCS_footer_scripts'] ) ) {
 	update_option('niteoCS_footer_scripts', '[]');
 }
 
-
-
 $niteoCS_page_filter 		= get_option('niteoCS_page_filter', '0');
-
 $niteoCS_page_whitelist		= json_decode(get_option('niteoCS_page_whitelist', '[]'), true);
-
+$niteoCS_page_whitelist_custom	= json_decode(get_option('niteoCS_page_whitelist_custom', '[]'), true);
 $niteoCS_page_blacklist		= json_decode(get_option('niteoCS_page_blacklist', '[]'), true);
-
 $niteoCS_roles				= json_decode(get_option('niteoCS_roles', '[]'), true);
-
 $niteoCS_roles_topbar		= json_decode(get_option('niteoCS_roles_topbar', '[]'), true);
-
 $head_scripts				= json_decode(get_option('niteoCS_head_scripts', '[]'), true);
-
 $footer_scripts				= json_decode(get_option('niteoCS_footer_scripts', '[]'), true);
-
 $bypass						= get_option('niteoCS_bypass', '0');
-
 $bypass_id 					= get_option('niteoCS_bypass_id', md5( get_home_url() ));
-
 $bypass_expire 				= get_option('niteoCS_bypass_expire', '172800');
-
 $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 ?>
@@ -227,7 +230,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 							<td>
 								<fieldset class="page-whitelist-switch x1" style="margin-top: 1em;">
-									<h4><?php _e('CMP Whitelist - Select the specific page(s) to display CMP Landing Page.', 'cmp-coming-soon-maintenance');?></h4>
+									<h4><?php _e('You can limit to display CMP Page only to specific pages.', 'cmp-coming-soon-maintenance');?></h4>
 									<select name="niteoCS_page-whitelist[]" class="cmp-whitelist" multiple="multiple">
 										<option value="-1" <?php echo in_array('-1', $niteoCS_page_whitelist) ? 'selected' : '';?>><?php _e('Homepage', 'cmp-coming-soon-maintenance');?></option>
 										<?php
@@ -237,7 +240,16 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 										} ?>
 									</select>
 
-									<p style="margin-top:0"><?php _e('By default CMP is enabled on all pages. Leave this field empty to use default settings.', 'cmp-coming-soon-maintenance');?></p>
+									<p class="cmp-hint" style="margin-top:0"><?php _e('By default CMP is enabled on all pages. Leave this field empty to use default settings.', 'cmp-coming-soon-maintenance');?></p>
+									
+									<h4><?php _e('Or you can also insert manually the Page URLs.', 'cmp-coming-soon-maintenance');?></h4>
+									<textarea name="niteoCS-whitelist-custom" cols="40" rows="5"><?php 
+										if ( !empty($niteoCS_page_whitelist_custom) ) {
+											foreach ($niteoCS_page_whitelist_custom as $url) {
+												echo esc_url($url) . PHP_EOL;
+											}
+										} ?></textarea>
+									<p class="cmp-hint" style="margin-top:0"><?php _e('Insert separate URL at each line. Please make sure your Permalinks work correctly!', 'cmp-coming-soon-maintenance');?></p>
 
 								</fieldset>
 
@@ -252,7 +264,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 										} ?>
 									</select>
 
-									<p style="margin-top:0"><?php _e('If you want to exclude some pages from CMP you can select them here.', 'cmp-coming-soon-maintenance');?></p>
+									<p class="cmp-hint" style="margin-top:0"><?php _e('If you want to exclude some pages from CMP you can select them here.', 'cmp-coming-soon-maintenance');?></p>
 
 								</fieldset>
 
@@ -306,7 +318,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 									</select>
 
-									<p style="margin-top:0"><?php _e('Administrator role always bypass CMP by default.', 'cmp-coming-soon-maintenance');?></p>
+									<p class="cmp-hint" style="margin-top:0"><?php _e('Administrator role always bypass CMP by default.', 'cmp-coming-soon-maintenance');?></p>
 
 								</fieldset>
 
@@ -359,12 +371,12 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 									<h4><?php _e('Set Bypass Passphrase', 'cmp-coming-soon-maintenance');?></h4>
 									<input type="text" name="niteoCS_bypass_id" value="<?php echo esc_attr( $bypass_id ); ?>" class="regular-text code"><br>
 
-									<p style="margin-top:0"><?php _e('You can use passphrase which contains letters, numbers, underscores or dashes only.', 'cmp-coming-soon-maintenance');?></p>
+									<p class="cmp-hint" style="margin-top:0"><?php _e('You can use passphrase which contains letters, numbers, underscores or dashes only.', 'cmp-coming-soon-maintenance');?></p>
 
 									<h4><?php _e('Set bypass cookie Expiration Time in seconds', 'cmp-coming-soon-maintenance');?></h4>
 									<input type="text" name="niteoCS_bypass_expire" value="<?php echo esc_attr( $bypass_expire ); ?>" class="regular-text code"><br>
 
-									<p style="margin-top:0"><?php _e('You can set custom Bypass CMP Cookie expiration time in seconds (1hour = 3600). Default expiration time is 2 days (172800).', 'cmp-coming-soon-maintenance');?></p>
+									<p class="cmp-hint" style="margin-top:0"><?php _e('You can set custom Bypass CMP Cookie expiration time in seconds (1hour = 3600). Default expiration time is 2 days (172800).', 'cmp-coming-soon-maintenance');?></p>
 
 									<p><?php _e('Please note this solution is using browser cookies which might not work correctly if you are using caching plugins.', 'cmp-coming-soon-maintenance');?></p>
 
@@ -406,7 +418,6 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 										 	<input type="radio" class="cmp-topbar-icon" name="niteoCS_topbar_icon" value="0" <?php checked('0', $topbar_icon);?>><?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
 										</label>
 									</p>
-
 								</fieldset>
 							</th>
 
@@ -429,8 +440,7 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 									</select>
 
-									<p style="margin-top:0"><?php _e('Administrator role can always access Top Bar Icon', 'cmp-coming-soon-maintenance');?></p>
-
+									<p class="cmp-hint" style="margin-top:0"><?php _e('Administrator role can always access Top Bar Icon', 'cmp-coming-soon-maintenance');?></p>
 								</fieldset>
 								
 								<div class="cmp-topbar-icon-switch x0">
@@ -490,7 +500,6 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 									</div>
 
 									<button id="add-head_scripts" class="button"><?php _e('Add More', 'cmp-coming-soon-maintenance');?></button>
-
 								</fieldset>
 
 							</td>
@@ -533,7 +542,6 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 									</div>
 
 									<button id="add-footer_scripts" class="button"><?php _e('Add More', 'cmp-coming-soon-maintenance');?></button>
-
 								</fieldset>
 
 							</td>

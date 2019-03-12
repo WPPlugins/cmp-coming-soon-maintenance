@@ -127,6 +127,13 @@ jQuery(document).ready(function($) {
       }
     );
     jQuery("#cmp-toggle-adminbar").toggleClass("status-1");
+    jQuery('.cmp-status-pages').fadeToggle();
+  });
+
+  jQuery('.cmp-status-pages input[type=radio]').change(function() {
+    jQuery('.cmp-status-pages input[type=radio]').parent().removeClass('active');
+    jQuery(this).parent().addClass('active');
+  
   });
 
   cmp_status_inputs();

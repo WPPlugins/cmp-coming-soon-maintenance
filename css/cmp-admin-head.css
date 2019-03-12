@@ -52,11 +52,12 @@
     display: inline-block;
     position: relative;
     z-index: 1;
-    background: #c0392b;
+    background: #e63946;
     width: 40px;
     height: 20px;
     top: 5px;
     left: 5px;
+    border-radius: 3px;
     -webkit-transition: all 200ms ease-in-out;
     transition: all 200ms ease-in-out;
     -webkit-transform: translateX(0px);
@@ -66,15 +67,7 @@
 #wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar.status-1 .toggle_handler {
     -webkit-transform: translateX(40px);
     transform: translateX(40px);
-    background: #27ae60;
-}
-
-#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-wrapper:hover .toggle_handler {
-  background: #e74c3c;
-}
-
-#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-wrapper:hover #cmp-toggle-adminbar.status-1 .toggle_handler {
-  background: #2ecc71;
+    background: #2d936c;
 }
 
 

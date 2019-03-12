@@ -145,35 +145,42 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                             dimension = 'h=' + height;
                         }
 
-                        // trigger Unsplash download to meet API requirements
-                        var unsplash_img = JSON.parse( Get( unsplash_download + '?client_id=41f043163758cf2e898e8a868bc142c20bc3f5966e7abac4779ee684088092ab' ) );
+                        var unsplash_url = '<?php echo esc_url( $unsplash_download );?>?client_id=41f043163758cf2e898e8a868bc142c20bc3f5966e7abac4779ee684088092ab';
 
-                        unsplash_img = unsplash_img.url + '&fit=crop&' + dimension;
+                        fetch(unsplash_url, {
+                            method: 'GET',
+                        })
+                        .then((res) => {
+                            return res.json();
+                        })
+                        .then((data) => {
+
+                            var imgContainer  = '<div id="background-image" class="image" style="background-image:url()"></div>'; 
+
+                            var image = document.createElement('div');
+
+                            image.id = 'background-image';
 
 
-                        var image  = '<div id="background-image" class="image" style="background-image:url()"></div>'; 
+                            var container = document.getElementById("background-wrapper");
 
-                        var image = document.createElement('div');
-                        image.id = 'background-image';
-                        image.className = 'image';
-                        image.style.backgroundImage = 'url('+unsplash_img+')';
+                            if ( container == null ) {
+                                container = document.getElementById("banner-wrapper");
+                            }
 
-                        var container = document.getElementById("background-wrapper");
+                            container.appendChild(image);
 
-                        if ( container == null ) {
-                            container = document.getElementById("banner-wrapper");
-                        }
+                            var unsplashImg = new Image();
 
-                        container.appendChild(image);
+                            unsplashImg.onload = function() {
+                                image.className = 'image loaded';
+                                image.style.backgroundImage = `url("${unsplashImg.src}")`;
+                            }
 
-                        // define get function for external URL
-                        function Get(url){
-                            var Httpreq = new XMLHttpRequest(); // a new request
-                            Httpreq.open("GET", url, false);
-                            Httpreq.send(null);
-                            return Httpreq.responseText;          
-                        }                
-
+                            unsplashImg.src = `${data.url}&fit=crop&${dimension}`;
+ 
+                        })
+                        .catch(function(error) { console.log(error.message); });
                     </script>
                     <?php 
 
@@ -763,11 +770,16 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             // override label if in Theme preview
             if ( isset( $_GET['theme'] ) ) {    
                 switch ( $_GET['theme'] ) {
+                    case 'apollo':
+                        $niteoCS_subscribe_label = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+                        break;
                     case 'element':
                         $placeholder = 'SUBSCRIBE US';
+                        $niteoCS_subscribe_label = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
                         break;
                     case 'hardwork_premium' :
                         $submit = 'Subscribe';
+                        $niteoCS_subscribe_label = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
                         break;
                     case 'agency' :
                         $niteoCS_subscribe_label = 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.';
@@ -884,18 +896,16 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             </form>
 
             <script>
-
-                var ajaxurl = "<?php echo admin_url('admin-ajax.php');?>";
+                /* Subscribe form script */
+                var ajaxurl = '/wp-admin/admin-ajax.php';
+                var security = '<?php echo wp_create_nonce( 'cmp-subscribe-action' );?>';
                 var msg = '';
 
-
-                /* Usage */
-                window.addEventListener("load",function(event) {
+                window.addEventListener('load',function(event) {
                     subForm( 'subscribe-form', 'submit-subscribe', 'subscribe-response', 'email-subscribe', 'firstname-subscribe', 'lastname-subscribe' );
                 });
 
                 subForm = function(formID, buttonID, resultID, emailID, firstnameID, lastnameID) {
-
 
                     let selectForm = document.getElementById(formID); // Select the form by ID.
                     let selectButton = document.getElementById(buttonID); // Select the button by ID.
@@ -903,12 +913,13 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     let emailInput =  document.getElementById(emailID); // Select email input by ID.
                     let firstnameInput =  document.getElementById(firstnameID); // Select firstname input by ID.
                     let lastnameInput =  document.getElementById(lastnameID); // Select lastname input by ID.
-
-                    let firstname;
-                    let lastname;
-
+                    let firstname = '';
+                    let lastname = '';
                     selectButton.onclick = function(){ // If clicked on the button.
                         if ( emailInput.value != '' ) {
+                            firstname = firstnameInput === null ? '' : firstnameInput.value;
+                            lastname = lastnameInput === null ? '' : lastnameInput.value;
+                            
                             // I'm using the whatwg-fetch polyfill and a polyfill for Promises.
                             fetch(ajaxurl, {
                                 method: 'POST',
@@ -916,7 +927,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                                     'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8',
                                     'Access-Control-Allow-Origin': '*',
                                 },
-                                body: `action=niteo_subscribe&ajax=true&form_honeypot=&email=${emailInput.value}&firstname=${firstname}&lastname=${lastname}`,
+                                body: `action=niteo_subscribe&ajax=true&form_honeypot=&email=${emailInput.value}&firstname=${firstname}&lastname=${lastname}&security=${security}`,
                                 credentials: 'same-origin'
                             })
                             .then((res) => {
@@ -935,66 +946,14 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                                     selectForm.classList.add('-subscribe-failed');
                                 }
                             })
-                            .catch(function(error) { console.log(error); });
+                            .catch(function(error) { console.log(error.message); });
                         }
-                        
                     }
 
                     selectForm.onsubmit = function(){ // Prevent page refresh
                         return false;
                     }
                 }
-
-
-                // function AJAXform( formID, buttonID, resultID, emailID, firstnameID, lastnameID ){
-
-
-                //     function XMLhttp(){
-                        
-                //         var httpRequest = new XMLHttpRequest();
-
-                        // httpRequest.onreadystatechange = function(){
-                        //     if ( this.readyState == 4 && this.status == 200 ) {
-                        //         result = JSON.parse( this.responseText );
-                        //         selectResult.innerHTML = result.message; // Display the result inside result element.
-                        //         emailInput.value = '';
-                        //         selectForm.classList.add('-subscribed');
-
-                        //         if ( result.status == 1 ) {
-                        //             selectForm.classList.remove('-subscribe-failed');
-                        //             selectForm.classList.add('-subscribe-successful');
-
-                        //             <?php do_action('cmp-successfull-subscribe-action'); ?>
-
-                        //         } else {
-                        //             selectForm.classList.add('-subscribe-failed');
-                        //         }
-                        //     }
-
-                        // };
-
-                //         firstname = ( firstnameInput == null ) ? '' : firstnameInput.value;
-                //         lastname = ( lastnameInput == null ) ? '' : lastnameInput.value;
-                 
-                //         httpRequest.open('POST', ajaxurl, true);
-                //         httpRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-                //         httpRequest.setRequestHeader("Access-Control-Allow-Origin", "*");
-
-                //         httpRequest.send('action=niteo_subscribe&ajax=true&form_honeypot=&email=' + emailInput.value + '&firstname=' + firstname + '&lastname=' + lastname);
-                //     }
-
-                //     selectButton.onclick = function(){ // If clicked on the button.
-                //         if ( emailInput.value != '' ) {
-                //             XMLhttp();
-                //         }
-                        
-                //     }
-
-       
-                // }
-
-
-
             </script>
             <?php 
         }
@@ -1198,8 +1157,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         $title = stripslashes( get_option('niteoCS_title', get_bloginfo('name').' Coming soon!') );
         $descr = stripslashes( get_option('niteoCS_descr', 'Just another Coming Soon Page') );
-        $image = $this->cmp_get_background_img();
-        ?>
+        $image = $this->cmp_get_background_img(); ?>
         <!-- SEO -->
         <title><?php echo esc_html( $title ); ?></title>
         <meta name="description" content="<?php echo esc_html( $descr ); ?>"/>
@@ -1224,17 +1182,15 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         if ( $favicon_id && $favicon_id != '' ) {
             $favicon_url = wp_get_attachment_image_src( $favicon_id, 'thumbnail' );
-            if ( isset($favicon_url[0]) ){ ?>
-                <link id="favicon" rel="shortcut icon" href="<?php echo $favicon_url[0];?>" type="image/x-icon"/>
-                <?php 
+            if ( isset($favicon_url[0]) ) { 
+                echo '<link id="favicon" rel="shortcut icon" href="' . $favicon_url[0] . '" type="image/x-icon"/>';
             } 
         } else {
            wp_site_icon();
         }
 
-        if ( get_option( 'blog_public', '1' ) == '0' ) { ?>
-            <meta name='robots' content='noindex,nofollow' />
-            <?php 
+        if ( get_option( 'blog_public', '1' ) == '0' ) {
+            echo '<meta name="robots" content="noindex,nofollow" />' . PHP_EOL; 
         } 
 
         $html = ob_get_clean();
@@ -1257,7 +1213,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         if ( isset($_GET['theme']) && !empty($_GET['theme']) ) {
             $themeslug  = esc_attr($_GET['theme']);
         }
-
 
         $banner = get_option('niteoCS_banner', '2');
 
@@ -1287,11 +1242,12 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             <?php 
         } ?>
-        
-        <!-- wp video shortcode  -->
+
         <style>
+            /* wp video shortcode  */
             .wp-video {margin: 0 auto;}
             .wp-video-shortcode {max-width: 100%;}
+            /* google recaptcha badge */
             .grecaptcha-badge {display: none;}
         </style>
 
@@ -1305,7 +1261,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
         </style>
         <?php 
         }
-
 
         // CHAMELEON BACKGROUND STYLES
         if ( $themeslug === 'pluto' && $banner === '2' ): ?>
@@ -1386,7 +1341,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         $custom_css = ( get_option('niteoCS_custom_css', '') != '' ) ? '<style>'.stripslashes( wp_filter_nohtml_kses( get_option('niteoCS_custom_css') ) ).'</style>' : '';
 
-        $css .= $custom_css ;
+        $css .= $custom_css;
 
         return $css;
     }
@@ -1536,6 +1491,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             });
 
             function init(){
+
                 var image = document.getElementById('background-image');
                 var body = document.getElementById('body');
                 if ( image === null ) {
@@ -1732,7 +1688,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                                   $('[data-slide="' + nextSlide + '"]').addClass('active');
                                 });
 
-                                
                             </script>
                             <?php
                             break;
@@ -1818,11 +1773,9 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                         echo '<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" Crossorigin="anonymous"></script>';
                         $jquery = TRUE;
                     } ?>
-                    <!-- INI particles -->
+                    <!-- INI bubbles -->
                     <script>
-
                         var $wrapper=$("#background-wrapper").length?$("#background-wrapper"):$("#slider-wrapper");$wrapper.append("<canvas></canvas><canvas></canvas><canvas></canvas>"),function(a){var e=$wrapper.children("canvas"),n=e[0],r=e[1],i=e[2],o={circle:{amount:18,layer:3,color:[<?php echo $this->hex2rgba( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>],alpha:.3},line:{amount:12,layer:3,color:[<?php echo $this->hex2rgba( get_option('niteoCS_special_effect[constellation][color]', '#ffffff') );?>],alpha:.3},speed:.5,angle:20};if(n.getContext){n.getContext("2d");var t,l,c,d=r.getContext("2d"),m=i.getContext("2d"),w=window.Math,s=o.angle/360*w.PI*2,p=[],u=[];requestAnimationFrame=window.requestAnimationFrame||window.mozRequestAnimationFrame||window.webkitRequestAnimationFrame||window.msRequestAnimationFrame||window.oRequestAnimationFrame||function(a,e){setTimeout(a,1e3/60)},cancelAnimationFrame=window.cancelAnimationFrame||window.mozCancelAnimationFrame||window.webkitCancelAnimationFrame||window.msCancelAnimationFrame||window.oCancelAnimationFrame||clearTimeout;var h=function(){t=a(window).width(),l=a(window).height(),e.each(function(){this.width=t,this.height=l})},v=function(){var a,e,n,r,i,h,f,y,g,A,F,C,b,x,q=w.sin(s),R=w.cos(s);if(o.circle.amount>0&&o.circle.layer>0){d.clearRect(0,0,t,l);for(var k=0,S=p.length;k<S;k++){var $=(I=p[k]).x,P=I.y,T=I.radius,z=I.speed;$>t+T?$=-T:$<-T?$=t+T:$+=q*z,P>l+T?P=-T:P<-T?P=l+T:P-=R*z,I.x=$,I.y=P,a=$,e=P,n=T,r=I.color,i=I.alpha,h=void 0,(h=d.createRadialGradient(a,e,n,a,e,0)).addColorStop(0,"rgba("+r[0]+","+r[1]+","+r[2]+","+i+")"),h.addColorStop(1,"rgba("+r[0]+","+r[1]+","+r[2]+","+(i-.1)+")"),d.beginPath(),d.arc(a,e,n,0,2*w.PI,!0),d.fillStyle=h,d.fill()}}if(o.line.amount>0&&o.line.layer>0){m.clearRect(0,0,t,l);var G=0;for(S=u.length;G<S;G++){$=(I=u[G]).x,P=I.y;var I,j=I.width;z=I.speed;$>t+j*q?$=-j*q:$<-j*q?$=t+j*q:$+=q*z,P>l+j*R?P=-j*R:P<-j*R?P=l+j*R:P-=R*z,I.x=$,I.y=P,f=$,y=P,g=j,A=I.color,F=I.alpha,void 0,void 0,x=void 0,C=f+w.sin(s)*g,b=y-w.cos(s)*g,(x=m.createLinearGradient(f,y,C,b)).addColorStop(0,"rgba("+A[0]+","+A[1]+","+A[2]+","+F+")"),x.addColorStop(1,"rgba("+A[0]+","+A[1]+","+A[2]+","+(F-.1)+")"),m.beginPath(),m.moveTo(f,y),m.lineTo(C,b),m.lineWidth=3,m.lineCap="round",m.strokeStyle=x,m.stroke()}}c=requestAnimationFrame(v)},f=function(){if(p=[],u=[],o.circle.amount>0&&o.circle.layer>0)for(var a=0;a<o.circle.amount/o.circle.layer;a++)for(var e=0;e<o.circle.layer;e++)p.push({x:w.random()*t,y:w.random()*l,radius:w.random()*(20+5*e)+(20+5*e),color:o.circle.color,alpha:.2*w.random()+(o.circle.alpha-.1*e),speed:o.speed*(1+.5*e)});if(o.line.amount>0&&o.line.layer>0)for(var n=0;n<o.line.amount/o.line.layer;n++)for(var r=0;r<o.line.layer;r++)u.push({x:w.random()*t,y:w.random()*l,width:w.random()*(20+5*r)+(20+5*r),color:o.line.color,alpha:.2*w.random()+(o.line.alpha-.1*r),speed:o.speed*(1+.5*r)});cancelAnimationFrame(c),c=requestAnimationFrame(v)};a(document).ready(function(){h(),f()}),a(window).resize(function(){h(),f()})}}(jQuery);
-                            
                     </script>
                     <?php 
                     break;
@@ -1886,9 +1839,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             }
         }   
 
+        // render nt&cmp notes
+        echo $this->cmp_render_nt_info();
+
         return false;
     }
-
 
     /**
      * render Contact Form.
@@ -1907,7 +1862,6 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         switch ( $form_type ) {
             case 'cf7':
-
                 $replace  = array('<p>', '</p>' );
                 $html =  str_replace( $replace, '', do_shortcode('[contact-form-7 id='.$form_id.']') ) ; 
                 break;
@@ -1916,6 +1870,22 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                 $html = '';
                 break;
         }
+
+        return $html;
+    }
+
+    /**
+     * render niteothemes info
+     *
+     * @since 3.2.3
+     * @return HTML 
+     **/
+    public function cmp_render_nt_info() {
+
+        $html = '
+        <!-- Build by CMP – Coming Soon & Maintenance Plugin by NiteoThemes -->
+        <!-- Visit plugin page https://wordpress.org/plugins/cmp-coming-soon-maintenance/ -->
+        <!-- More CMP Themes on https://niteothemes.com -->';
 
         return $html;
     }

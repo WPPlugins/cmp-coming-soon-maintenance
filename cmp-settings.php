@@ -33,6 +33,19 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' ) {
 		update_option('niteoCS_status', '0');
 	}
 
+
+	if ( isset($_POST['cmp-status-pages']) && is_numeric($_POST['cmp-status-pages']) ) {
+		if ( $_POST['cmp-status-pages'] === '0' ) {
+			update_option('niteoCS_page_filter', '0');
+		}
+
+		if ( $_POST['cmp-status-pages'] === '1' ) {
+			update_option('niteoCS_page_filter', '1');
+			update_option('niteoCS_page_whitelist', '["-1"]');
+			update_option('niteoCS_page_whitelist_custom', '[]');
+		}
+	}
+
 	if ( isset($_POST['niteoCS_select_theme']) && in_array($_POST['niteoCS_select_theme'], $this->cmp_themes_available())) {
 		update_option('niteoCS_theme', sanitize_text_field($_POST['niteoCS_select_theme']));
 	}
@@ -428,6 +441,21 @@ $overlay_text_paragraph 		= stripslashes(get_option('niteoCS_overlay_text[paragr
 $overlay_button_text 			= stripslashes(get_option('niteoCS_overlay_text[button_text]', 'Call to Action!'));
 $overlay_button_url 			= get_option('niteoCS_overlay_text[button_url]', '');
 
+// retrieve whitelist or blacklist settings
+$page_filter 	= get_option('niteoCS_page_filter', '0');
+$cmp_status_pages = '0';
+
+// set status pages based on whitelist/blacklist settings
+if ( $page_filter !== '0' ) {
+	$page_whitelist = get_option('niteoCS_page_whitelist', '[]');
+	$page_whitelist_custom	= get_option('niteoCS_page_whitelist_custom', '[]');
+	if ($page_whitelist == '["-1"]' && $page_whitelist_custom == '[]') {
+		$cmp_status_pages = '1';
+	} else {
+		$cmp_status_pages = '2';
+	}
+}
+
 // create default social media if they do not exists
 if ( !get_option('niteoCS_socialmedia') ) {
 	$social_icons = array(
@@ -572,32 +600,45 @@ add_thickbox();
 			<table class="general">
 				<tbody>
 				<tr>
-					<th><?php _e('Status', 'cmp-coming-soon-maintenance');?></th>
+					<th><?php _e('CMP Status', 'cmp-coming-soon-maintenance');?></th>
 					<td>
-						<fieldset class="cmp-status">
-
+						<fieldset>
 							<div class="toggle-wrapper">
-								<input type="checkbox" id="cmp-status" class="toggle-checkbox" <?php checked( '1', $this->cmp_active() ); ?> name="cmp_status">
+								<input type="checkbox"  name="cmp_status" id="cmp-status" class="toggle-checkbox" <?php checked( '1', $this->cmp_active() ); ?>>
 								<label for="cmp-status" class="toggle"><span class="toggle_handler"></span></label> 
 							</div>
+						</fieldset>
 
+						<fieldset class="cmp-status-pages"  style="display: <?php echo ( $this->cmp_active() == '1' ) ? 'block' : 'none';?>">
+							<label for="cmp-status-pages-0"<?php echo ($cmp_status_pages == '0') ? ' class="active"' : '';?>>
+								<input type="radio" name="cmp-status-pages" id="cmp-status-pages-0" value="0" <?php checked( '0', $cmp_status_pages ); ?>>
+								<?php _e('Whole Website', 'cmp-coming-soon-maintenance');?>
+							</label>
+
+							<label for="cmp-status-pages-1"<?php echo ($cmp_status_pages == '1') ? ' class="active"' : '';?>>
+								<input type="radio" name="cmp-status-pages" id="cmp-status-pages-1" value="1" <?php checked( '1', $cmp_status_pages ); ?>>
+								<?php _e('Homepage only', 'cmp-coming-soon-maintenance');?>
+							</label>
+
+							<a href="https://niteothemes.com/dev/wp-admin/admin.php?page=cmp-advanced"><div class="label<?php echo ($cmp_status_pages == '2') ? ' active' : '';?>">
+								<input type="radio" name="cmp-status-pages" id="cmp-status-pages-2" value="2" <?php checked( '2', $cmp_status_pages ); ?>>
+								<?php _e('Whitelist/Blacklist', 'cmp-coming-soon-maintenance');?>
+							</div></a>
 						</fieldset>
 					</td>
 				</tr>
 
 				<tr>
-					<th><?php _e('Mode', 'cmp-coming-soon-maintenance');?></th>
+					<th><?php _e('CMP Mode', 'cmp-coming-soon-maintenance');?></th>
 					<td>
 						<fieldset class="cmp-status switch<?php echo $this->cmp_mode() == 2 ? ' active' : '';?>">
 							 <input type="radio" name="cmp-activate" value="2" <?php checked( '2', $this->cmp_mode() ); ?> <?php disabled( '0', $this->cmp_active() ); ?>>&nbsp;<?php _e('Coming Soon & Landing Page', 'cmp-coming-soon-maintenance');?><br>
 							<span class="info"><?php _e('Returns standard 200 HTTP OK response code to indexing robots. Set this option if you want to use our plugin as "Coming Soon" page.','cmp-coming-soon-maintenance')?></span>
-
 						</fieldset>
 
 						<fieldset class="cmp-status switch<?php echo $this->cmp_mode() == 1 ? ' active' : '';?>">
 							 <input type="radio" name="cmp-activate" value="1" <?php checked( '1', $this->cmp_mode() ); ?> <?php disabled( '0', $this->cmp_active() ); ?>>&nbsp;<?php _e('Maintanance Mode', 'cmp-coming-soon-maintenance');?><br>
 							<span class="info"><?php _e('Returns 503 HTTP Service unavailable code to indexing robots. Set this option if your site is down due to maintanance and you want to display Maintanance page.','cmp-coming-soon-maintenance')?></span>
-
 						</fieldset>
 
 						<fieldset class="cmp-status switch<?php echo $this->cmp_mode() == 3 ? ' active' : '';?>">

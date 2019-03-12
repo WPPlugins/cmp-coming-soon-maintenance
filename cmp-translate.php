@@ -68,7 +68,8 @@ $cmp_translate_table->prepare_items();
 	<div id="icon-users" class="icon32"></div>
     <div class="settings-wrap">
     	<div class="cmp-inputs-wrapper translate-settings">
-    		 <h2><?php _e('Edit Translation Variables', 'cmp-coming-soon-maintenance');?></h2>
+    		 <h2><?php _e('CMP Translation', 'cmp-coming-soon-maintenance');?></h2>
+             <p><?php _e('You can edit any text on CMP landing page - button labels, countdown, subscription messages, etc.', 'cmp-coming-soon-maintenance');?></p>
     		 <form name="cmp_translate_form" method="post" action="admin.php?page=cmp-translate&status=settings-saved">
     			<?php $cmp_translate_table->display(); ?>
     		<p class="cmp-submit">
