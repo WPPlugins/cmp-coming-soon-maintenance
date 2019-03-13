@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.1
-Stable tag: 3.4
+Stable tag: 3.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,11 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.4.2 - 13-Mar-19</h4>
+<ul>
+	<li>Corrected PHP syntax in Whitelist Settings causing Fatal Error on PHP! Thanks million times to @n10s</li>
+</ul>
+
 <h4>CMP 3.4.1 - 12-Mar-19</h4>
 <ul>
 	<li>Removed hardcored URL for WhiteList/Blacklist settings. Sorry guys, it is late in night!</li>

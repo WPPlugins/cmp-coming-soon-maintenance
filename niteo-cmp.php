@@ -3,7 +3,7 @@
  Plugin Name: 		CMP - Coming Soon & Maintenance Plugin
  Plugin URI: 		https://wordpress.org/plugins/cmp-coming-soon-maintenance/
  Description:       Display customizable landing page for Coming Soon, Maintenance & Under Construction page.
- Version:           3.4.1
+ Version:           3.4.2
  Author:            NiteoThemes
  Author URI:        https://www.niteothemes.com
  Text Domain:       cmp-coming-soon-maintenance
@@ -65,7 +65,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 		private function constants() {
 			// define constants
-			$this->define( 'CMP_VERSION', '3.4.1' );
+			$this->define( 'CMP_VERSION', '3.4.2' );
 			$this->define( 'CMP_DEBUG', FALSE );
 			$this->define( 'CMP_AUTHOR', 'NiteoThemes' );
 			$this->define( 'CMP_AUTHOR_HOMEPAGE', 'https://niteothemes.com' );
@@ -1789,7 +1789,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 					$page_wl_custom	= json_decode(get_option('niteoCS_page_whitelist_custom', '[]'), true);
 
-					if ( !empty( $page_wl_custom && in_array( $current_url,$page_wl_custom ) ) ) {
+					if ( !empty( $page_wl_custom ) && in_array( $current_url,$page_wl_custom ) ) {
 						return true;
 					}
 
