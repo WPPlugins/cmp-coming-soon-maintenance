@@ -3,7 +3,7 @@
  Plugin Name: 		CMP - Coming Soon & Maintenance Plugin
  Plugin URI: 		https://wordpress.org/plugins/cmp-coming-soon-maintenance/
  Description:       Display customizable landing page for Coming Soon, Maintenance & Under Construction page.
- Version:           3.4.2
+ Version:           3.4.3
  Author:            NiteoThemes
  Author URI:        https://www.niteothemes.com
  Text Domain:       cmp-coming-soon-maintenance
@@ -65,7 +65,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 		private function constants() {
 			// define constants
-			$this->define( 'CMP_VERSION', '3.4.2' );
+			$this->define( 'CMP_VERSION', '3.4.3' );
 			$this->define( 'CMP_DEBUG', FALSE );
 			$this->define( 'CMP_AUTHOR', 'NiteoThemes' );
 			$this->define( 'CMP_AUTHOR_HOMEPAGE', 'https://niteothemes.com' );
@@ -100,6 +100,9 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			add_action( 'wp_ajax_cmp_get_post_detail', array( $this, 'cmp_get_post_detail' ) );
 			add_action( 'wp_ajax_nopriv_cmp_get_post_detail', array( $this, 'cmp_get_post_detail' ) );
 			add_action( 'wp_ajax_cmp_check_update', array( $this, 'cmp_check_update' ) );
+			add_action( 'wp_ajax_cmp_ajax_dismiss_activation_notice', array( $this, 'cmp_ajax_dismiss_activation_notice' ) );
+
+			
 
 			add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), array( $this,'add_action_links' ) );
 
@@ -223,9 +226,11 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			
 			$premium_themes = array();
 
+			// array_push( $premium_themes, array('name' => 'juno', 'url' => 'https://niteothemes.com/downloads/cmp-juno-theme/?utm_source=cmp&utm_medium=referral&utm_campaign=juno', 'price' => '10') );
+			
 			array_push( $premium_themes, array('name' => 'pluto', 'url' => 'https://niteothemes.com/downloads/cmp-pluto-theme/?utm_source=cmp&utm_medium=referral&utm_campaign=pluto', 'price' => '10') );
 
-			array_push( $premium_themes, array('name' => 'mercury', 'url' => 'https://niteothemes.com/downloads/cmp-mercury-theme/?utm_sourcee=cmp&utm_medium=referral&utm_campaign=mercury', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'mercury', 'url' => 'https://niteothemes.com/downloads/cmp-mercury-theme/?utm_source=cmp&utm_medium=referral&utm_campaign=mercury', 'price' => '10') );
 
 			array_push( $premium_themes, array('name' => 'agency', 'url' => 'https://niteothemes.com/downloads/cmp-agency-theme/?utm_source=cmp&utm_medium=referral&utm_campaign=agency', 'price' => '15') );
 
@@ -445,12 +450,12 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 		/**
 		 * Return CMP active status 0 or 1
-		 *
+		 * Default is 0 after CMP plugin installation 
 		 * @since 3.1.2
 		 * @return string
 		 */
 		public function cmp_active() {
-			return get_option('niteoCS_status') === '0' ? '0': '1';
+			return get_option('niteoCS_status', '0') === '0' ? '0': '1';
 		}
 
 		/**
@@ -822,6 +827,8 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				foreach ($options as $option) {
 					update_option($option['name'], $option['value']);
 				}
+
+				update_option( 'niteoCS_activation_notice', false );
 
 				// delete archive
 				delete_option('niteoCS_archive');
@@ -1465,12 +1472,23 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 
 	    public function cmp_admin_notice() {
+			global $pagenow;
+
+			// display save messages
 			if ( isset($_GET['page']) && ($_GET['page'] == 'cmp-settings' || $_GET['page'] == 'cmp-translate' || $_GET['page'] == 'cmp-advanced') ) {
 				if (isset($_GET['status']) && $_GET['status'] == 'settings-saved') {
 					$status 	= 'success';
 					$message 	= __('CMP Settings Saved', 'cmp-coming-soon-maintenance'); 
 
 					echo '<div class="notice notice-'.$status.' is-dismissible"><p>'.$message.'.</p></div>';
+				}
+			}
+
+			// display activation notice
+			if ( !get_option( 'niteoCS_activation_notice' ) ) {
+				if ( ( $pagenow == 'plugins.php') ) {
+					// load the notices view
+					require_once( dirname( __FILE__) . '/inc/cmp-activation-notice.php' );
 				}
 			}
 			return;
@@ -1789,7 +1807,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 					$page_wl_custom	= json_decode(get_option('niteoCS_page_whitelist_custom', '[]'), true);
 
-					if ( !empty( $page_wl_custom ) && in_array( $current_url,$page_wl_custom ) ) {
+					if ( !empty( $page_wl_custom ) && in_array( $current_url, $page_wl_custom ) ) {
 						return true;
 					}
 
@@ -2158,6 +2176,21 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 				'body' 	=> apply_filters( 'the_content', get_post_field('post_content', $id) ),
 				'url' 	=> get_the_permalink( $id ),
 			));
+		}
+
+		/**
+		 * Dismiss activation notice
+		 *
+		 * @since 3.4.3
+		 * @access public
+		 * @return void
+		 */
+		function cmp_ajax_dismiss_activation_notice() {
+			check_ajax_referer( 'cmp-coming-soon-maintenance-nonce', 'nonce' );
+			// user has dismissed the welcome notice
+			update_option( 'niteoCS_activation_notice', true );
+			wp_die();
+			exit;
 		}
 	}
 

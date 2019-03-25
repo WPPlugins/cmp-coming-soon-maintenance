@@ -804,6 +804,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
             }
 
             $submit = ( ( $this->cmp_selectedTheme() == 'postery' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'postery' ) ) ? '&#xf1d9;' : $submit;
+            $submit = ( ( $this->cmp_selectedTheme() == 'juno' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'juno' ) ) ? '&#xf1d8;' : $submit;
             $submit = ( ( $this->cmp_selectedTheme() == 'agency' && !isset( $_GET['theme'] ) ) || ( isset( $_GET['theme'] ) && $_GET['theme'] == 'agency' ) ) ? '&#xf105;' : $submit;
 
             ?>
@@ -896,7 +897,12 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
             <script>
                 /* Subscribe form script */
-                var ajaxurl = '/wp-admin/admin-ajax.php';
+                <?php 
+                $url = parse_url( admin_url() );
+                $path = isset($url['path']) ? $url['path'] : '/wp-admin/';
+                ?>
+                
+                var ajaxurl = '<?php echo esc_attr($path);?>admin-ajax.php';
                 var security = '<?php echo wp_create_nonce( 'cmp-subscribe-action' );?>';
                 var msg = '';
 
@@ -1142,7 +1148,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         $subset = array_unique( array_merge( $heading_subsets, $content_subsets ) );
 
-        return '<link href="https://fonts.googleapis.com/css?family='. esc_attr( str_replace(' ', '+', $heading_font['family']) ) .':400,700,'. esc_attr(str_replace('italic', 'i', $heading_font['variant'] )) .'%7C'. esc_attr( str_replace(' ', '+', $content_font['family']) ) .':400,400i,700,'. esc_attr(str_replace('italic', '', $content_font['variant'] )) .','. esc_attr(str_replace('italic', '', $content_font['variant'] )) .'i&amp;subset=' . implode(',', $subset) . '" rel="stylesheet">';
+        return '<link href="https://fonts.googleapis.com/css?family='. esc_attr( str_replace(' ', '+', $heading_font['family']) ) .':400,700,'. esc_attr(str_replace('italic', 'i', $heading_font['variant'] )) .'%7C'. esc_attr( str_replace(' ', '+', $content_font['family']) ) .':400,400i,700,'. esc_attr(str_replace('italic', '', $content_font['variant'] )) .','. esc_attr(str_replace('italic', '', $content_font['variant'] )) .'i&amp;subset=' . implode(',', $subset) . '" rel="stylesheet">' . PHP_EOL;
     }
 
     /**
@@ -1233,7 +1239,11 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
              ?>
             <!-- blur effect -->
             <style>
-                #background-image,.slide-background,.video-banner {filter:blur(<?php echo esc_attr($blur);?>px);transform:scale(1.1);}
+                #background-image,
+                .slide-background,
+                .video-banner {filter:blur(<?php echo esc_attr($blur);?>px);}
+                #background-image,
+                .video-banner,
                 .background-overlay {transform:scale(1.1);}
                 #background-wrapper, .slick-slider {overflow:hidden;}
                 #background-image:not(.slide) {background-attachment: initial;}
@@ -1376,26 +1386,29 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
     /**
      * @since 3.2
      * echo CSS styles to head
-     *
      * @return void
      **/
-    public function cmp_enqueue_styles( $themeslug = 'hardwork', $font_ani = 'none', $slider = '0', $banner_type = '2', $fa = false ) {
+    public function cmp_enqueue_styles( $themeslug = 'hardwork', $font_ani = 'none', $slider = '0', $banner_type = '2', $fa = false, $gutenberg = false ) {
 
         $ver = $this->cmp_theme_version( $themeslug );
 
+        if ( $gutenberg !== 'none' ) {
+            echo '<link rel="stylesheet" href="'.includes_url('/css/dist/block-library/style.min.css').'" type="text/css" media="all" />' . PHP_EOL;
+        }
+        
         // theme stylesheet
-        echo '<link rel="stylesheet" href="' . $this->cmp_themeURL( $themeslug ) . $themeslug.'/style.css?v='.$ver . '" type="text/css" media="all">';
+        echo '<link rel="stylesheet" href="' . $this->cmp_themeURL( $themeslug ) . $themeslug.'/style.css?v='.$ver . '" type="text/css" media="all">' . PHP_EOL;
 
         if ( $font_ani !== 'none' ) {
-            echo '<link rel="stylesheet" href="'. esc_url( $this->cmp_asset_url('/css/animate.min.css') ) . '">';
+            echo '<link rel="stylesheet" href="'. esc_url( $this->cmp_asset_url('/css/animate.min.css') ) . '">' . PHP_EOL;
         }
 
         if ( $slider == '1' && ($banner_type == '0' || $banner_type == '1') ) {
-            echo '<link href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.css" rel="stylesheet">';
+            echo '<link href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.css" rel="stylesheet">' . PHP_EOL;
         }
 
         if ( $fa === true ) {
-            echo '<link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >';
+            echo '<link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" >' . PHP_EOL;
         }
 
     }

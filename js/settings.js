@@ -238,17 +238,13 @@ jQuery(document).ready(function($) {
           var unsplash = jQuery.parseJSON(unsplash.body);
 
           if (unsplash[0]) {
-            var img =
-              unsplash[0]["urls"]["raw"] +
-              "?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&fit=max&w=588";
+            var img = unsplash[0]["urls"]["raw"] + "?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&fit=max&w=588";
             var author = unsplash[0]["user"]["name"];
             var author_url = unsplash[0]["user"]["links"]["html"];
             var img_url = unsplash[0]["links"]["html"];
             var img_id = unsplash[0]["id"];
           } else {
-            var img =
-              unsplash["urls"]["raw"] +
-              "?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&fit=max&w=588";
+            var img =unsplash["urls"]["raw"] + "?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&fit=max&w=588";
             var author = unsplash["user"]["name"];
             var author_url = unsplash["user"]["links"]["html"];
             var img_url = unsplash["links"]["html"];
@@ -290,7 +286,7 @@ jQuery(document).ready(function($) {
             "<p>Error " +
               unsplash.response +
               ': <span style="text-transform:lowercase;">' +
-              unsplash.body +
+              JSON.parse(unsplash.body).errors +
               "</span></p>"
           );
           clearTimeout(loadingTimeout);
