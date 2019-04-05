@@ -166,7 +166,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                                 container = document.getElementById("banner-wrapper");
                             }
 
-                            container.appendChild(image);
+                            container.insertAdjacentElement('afterbegin', image);
 
                             var unsplashImg = new Image();
 
@@ -666,12 +666,12 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     $logo_type = 'text';
                     break;
 
-                
                 case 'hardwork_premium':
                 case 'fifty':
                 case 'element':
                 case 'countdown':
                 case 'pluto':
+                case 'juno':
                     $logo_type = 'graphic';
                     break;
 
@@ -694,6 +694,10 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                     switch ( $theme ) {
                         case 'fifty':
                             $logo_id = '33';
+                            break;
+
+                        case 'juno':
+                            $logo_id = '72';
                             break;
 
                         default:
@@ -776,15 +780,16 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
                         $placeholder = 'SUBSCRIBE US';
                         $niteoCS_subscribe_label = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
                         break;
-                    case 'hardwork_premium' :
+                    case 'hardwork_premium':
                         $submit = 'Subscribe';
                         $niteoCS_subscribe_label = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
                         break;
-                    case 'agency' :
+                    case 'agency':
                         $niteoCS_subscribe_label = 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.';
                         break;
-                    case 'mercury' :
-                        $niteoCS_subscribe_label = 'Yes, take me there. We HATES spam!';
+                    case 'mercury':
+                    case 'juno':
+                        $niteoCS_subscribe_label = 'Yes, take me there. We HATE spam!';
                         break;
                     default:
                         break;
@@ -1392,7 +1397,7 @@ class CMP_Coming_Soon_and_Maintenance_Render_HTML extends CMP_Coming_Soon_and_Ma
 
         $ver = $this->cmp_theme_version( $themeslug );
 
-        if ( $gutenberg !== 'none' ) {
+        if ( $gutenberg === true ) {
             echo '<link rel="stylesheet" href="'.includes_url('/css/dist/block-library/style.min.css').'" type="text/css" media="all" />' . PHP_EOL;
         }
         

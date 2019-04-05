@@ -3,7 +3,7 @@
  Plugin Name: 		CMP - Coming Soon & Maintenance Plugin
  Plugin URI: 		https://wordpress.org/plugins/cmp-coming-soon-maintenance/
  Description:       Display customizable landing page for Coming Soon, Maintenance & Under Construction page.
- Version:           3.4.3
+ Version:           3.4.4
  Author:            NiteoThemes
  Author URI:        https://www.niteothemes.com
  Text Domain:       cmp-coming-soon-maintenance
@@ -65,7 +65,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 		private function constants() {
 			// define constants
-			$this->define( 'CMP_VERSION', '3.4.3' );
+			$this->define( 'CMP_VERSION', '3.4.4' );
 			$this->define( 'CMP_DEBUG', FALSE );
 			$this->define( 'CMP_AUTHOR', 'NiteoThemes' );
 			$this->define( 'CMP_AUTHOR_HOMEPAGE', 'https://niteothemes.com' );
@@ -184,7 +184,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 		 * @return array
 		 */
 		public function cmp_countdown_themes() {
-			return array( 'frame', 'countdown', 'postery', 'countdown2', 'stylo', 'element', 'apollo', 'vega', 'agency', 'pluto' );
+			return array( 'frame', 'countdown', 'postery', 'countdown2', 'stylo', 'element', 'apollo', 'vega', 'agency', 'pluto', 'juno' );
 		}
 
 		/**
@@ -226,7 +226,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 			
 			$premium_themes = array();
 
-			// array_push( $premium_themes, array('name' => 'juno', 'url' => 'https://niteothemes.com/downloads/cmp-juno-theme/?utm_source=cmp&utm_medium=referral&utm_campaign=juno', 'price' => '10') );
+			array_push( $premium_themes, array('name' => 'juno', 'url' => 'https://niteothemes.com/downloads/cmp-juno-theme/?utm_source=cmp&utm_medium=referral&utm_campaign=juno', 'price' => '10') );
 			
 			array_push( $premium_themes, array('name' => 'pluto', 'url' => 'https://niteothemes.com/downloads/cmp-pluto-theme/?utm_source=cmp&utm_medium=referral&utm_campaign=pluto', 'price' => '10') );
 
@@ -1305,9 +1305,9 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 	            $response_duplicate 	= $translation[5]['translation'];
 	            $response_invalid 		= $translation[6]['translation'];
 	        } else {
-	            $response_ok    		= 'Thank you, your sign-up request was successful!';
-	            $response_duplicate		= 'This Email address has already been on our subscriber list.';
-	            $response_invalid 		= 'Please insert valid Email address.';
+	            $response_ok    		= 'Thank you! Your sign up request was successful.';
+	            $response_duplicate		= 'Oops! This email address is already on our list.';
+	            $response_invalid 		= 'Oops! We need a valid address. Please try again.';
 	        } 
 	        
 			$ajax = ( isset( $_POST['ajax'] ) && $_POST['ajax'] == TRUE ) ? TRUE : FALSE;

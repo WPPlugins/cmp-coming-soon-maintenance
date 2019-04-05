@@ -25,6 +25,7 @@ $( document ).ready(function() {
 		"postery" : '1',
 		"stylo" : '1',
 		"vega" : '1',
+		"juno" : '1',
 		"pluto" : '4'
 	}
 

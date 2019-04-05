@@ -4,11 +4,11 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JF
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
 Tested up to: 5.1
-Stable tag: 3.4.3
+Stable tag: 3.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display beautiful Coming soon(under construction), Maintenance or Landing page on your website, packed with premium features for free.
+Beautiful Coming soon, Maintenance or Landing page on your website, packed with premium features for free.
 
 == Description ==
 CMP – Coming Soon & Maintenance plugin has all premium features you ever wished for, and it is free! It is also super fast and user friendly. You can activate your Maintenance, Coming soon(under construction) or Landing page with a single click. But it is also customizable in many ways - you can select a layout from predefined Themes, set custom logo, background graphics (including YouTube videos or Unsplash images), custom content, subscribe forms, popular social networks icons, typography, colors, SEO, and many more.
@@ -63,6 +63,7 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 18. CMP - Agency Theme
 19. CMP - Mercury Theme
 20. CMP - Pluto Theme
+21. CMP - Juno Theme
 
 
 == Installation ==
@@ -123,6 +124,11 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.4.4 - 05-April-19</h4>
+<ul>
+	<liNew CMP Theme: Juno! Enjoy as usual :) </li>
+</ul>
+
 <h4>CMP 3.4.3 - 25-Mar-19</h4>
 <ul>
 	<li>Resolved Unsplash Image overlay issues. Thanks to @heartwired for noticing!</li>
