@@ -64,14 +64,14 @@ if ( isset( $_POST['niteoCS_page-whitelist'] ) ) {
 if ( isset( $_POST['niteoCS-whitelist-custom'] ) ) {
 	$url_list = explode("\r\n", $_POST['niteoCS-whitelist-custom']);
 
-	if ( !empty($url_list) && $url_list[0] !== '' ) {
-		foreach ($url_list as $url ) {
+	if ( !empty( $url_list) && $url_list[0] !== '' ) {
+		foreach ( $url_list as $url ) {
 			if ( !empty($url) ) {
-				$sanitized_list[] = esc_url_raw( trailingslashit($url) );
+				$sanitized_whitelist[] = esc_url_raw( trailingslashit($url) );
 			}
 		}
 
-		update_option('niteoCS_page_whitelist_custom', json_encode(array_filter($sanitized_list)));
+		update_option('niteoCS_page_whitelist_custom', json_encode( array_filter($sanitized_whitelist) ));
 
 	} else {
 		update_option('niteoCS_page_whitelist_custom', '[]');
@@ -100,6 +100,23 @@ if ( isset( $_POST['niteoCS_page-blacklist'] ) ) {
 
 } else if ($_SERVER['REQUEST_METHOD'] == 'POST' ){
 	update_option('niteoCS_page_blacklist', '[]');
+}
+
+if ( isset( $_POST['niteoCS-blacklist-custom'] ) ) {
+	$url_blacklist = explode("\r\n", $_POST['niteoCS-blacklist-custom']);
+
+	if ( !empty( $url_blacklist) && $url_blacklist[0] !== '' ) {
+		foreach ( $url_blacklist as $bl_url ) {
+			if ( !empty($bl_url) ) {
+				$sanitized_blacklist[] = esc_url_raw( trailingslashit($bl_url) );
+			}
+		}
+
+		update_option('niteoCS_page_blacklist_custom', json_encode( array_filter($sanitized_blacklist) ));
+
+	} else {
+		update_option('niteoCS_page_blacklist_custom', '[]');
+	}
 }
 
 // update cmp bypass roles if set
@@ -167,18 +184,19 @@ if ( isset( $_POST['niteoCS_footer_scripts'] ) ) {
 	update_option('niteoCS_footer_scripts', '[]');
 }
 
-$niteoCS_page_filter 		= get_option('niteoCS_page_filter', '0');
-$niteoCS_page_whitelist		= json_decode(get_option('niteoCS_page_whitelist', '[]'), true);
+$niteoCS_page_filter 			= get_option('niteoCS_page_filter', '0');
+$niteoCS_page_whitelist			= json_decode(get_option('niteoCS_page_whitelist', '[]'), true);
 $niteoCS_page_whitelist_custom	= json_decode(get_option('niteoCS_page_whitelist_custom', '[]'), true);
-$niteoCS_page_blacklist		= json_decode(get_option('niteoCS_page_blacklist', '[]'), true);
-$niteoCS_roles				= json_decode(get_option('niteoCS_roles', '[]'), true);
-$niteoCS_roles_topbar		= json_decode(get_option('niteoCS_roles_topbar', '[]'), true);
-$head_scripts				= json_decode(get_option('niteoCS_head_scripts', '[]'), true);
-$footer_scripts				= json_decode(get_option('niteoCS_footer_scripts', '[]'), true);
-$bypass						= get_option('niteoCS_bypass', '0');
-$bypass_id 					= get_option('niteoCS_bypass_id', md5( get_home_url() ));
-$bypass_expire 				= get_option('niteoCS_bypass_expire', '172800');
-$topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
+$niteoCS_page_blacklist			= json_decode(get_option('niteoCS_page_blacklist', '[]'), true);
+$niteoCS_page_blacklist_custom	= json_decode(get_option('niteoCS_page_blacklist_custom', '[]'), true);
+$niteoCS_roles					= json_decode(get_option('niteoCS_roles', '[]'), true);
+$niteoCS_roles_topbar			= json_decode(get_option('niteoCS_roles_topbar', '[]'), true);
+$head_scripts					= json_decode(get_option('niteoCS_head_scripts', '[]'), true);
+$footer_scripts					= json_decode(get_option('niteoCS_footer_scripts', '[]'), true);
+$bypass							= get_option('niteoCS_bypass', '0');
+$bypass_id 						= get_option('niteoCS_bypass_id', md5( get_home_url() ));
+$bypass_expire 					= get_option('niteoCS_bypass_expire', '172800');
+$topbar_icon 					= get_option('niteoCS_topbar_icon', '1');
 
 ?>
 
@@ -242,15 +260,13 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 									<p class="cmp-hint" style="margin-top:0"><?php _e('By default CMP is enabled on all pages. Leave this field empty to use default settings.', 'cmp-coming-soon-maintenance');?></p>
 									
-									<h4><?php _e('Or you can also insert manually the Page URLs.', 'cmp-coming-soon-maintenance');?></h4>
+									<h4><?php _e('You can also add the Page URLs manually.', 'cmp-coming-soon-maintenance');?></h4>
 									<textarea name="niteoCS-whitelist-custom" cols="40" rows="5"><?php 
 										if ( !empty($niteoCS_page_whitelist_custom) ) {
-											foreach ($niteoCS_page_whitelist_custom as $url) {
-												echo esc_url($url) . PHP_EOL;
+											foreach ($niteoCS_page_whitelist_custom as $wl_url) {
+												echo esc_url($wl_url) . PHP_EOL;
 											}
 										} ?></textarea>
-									<p class="cmp-hint" style="margin-top:0"><?php _e('Insert separate URL at each line. Please make sure your Permalinks work correctly!', 'cmp-coming-soon-maintenance');?></p>
-
 								</fieldset>
 
 								<fieldset class="page-whitelist-switch x2" style="margin-top: 1em;">
@@ -266,7 +282,16 @@ $topbar_icon 				= get_option('niteoCS_topbar_icon', '1');
 
 									<p class="cmp-hint" style="margin-top:0"><?php _e('If you want to exclude some pages from CMP you can select them here.', 'cmp-coming-soon-maintenance');?></p>
 
+									<h4><?php _e('You can also add the Page URLs manually.', 'cmp-coming-soon-maintenance');?></h4>
+									<textarea name="niteoCS-blacklist-custom" cols="40" rows="5"><?php 
+										if ( !empty($niteoCS_page_blacklist_custom) ) {
+											foreach ($niteoCS_page_blacklist_custom as $bl_url) {
+												echo esc_url($bl_url) . PHP_EOL;
+											}
+										} ?></textarea>
 								</fieldset>
+
+								<p class="cmp-hint page-whitelist-switch x1 x2" style="margin-top:0"><?php _e('Insert separate URL at each line. Please make sure your Permalinks work correctly!<br> You can also use asterisk (*) as a wildcard to match any string.', 'cmp-coming-soon-maintenance');?></p>
 
 								<p class="page-whitelist-switch x0"><?php _e('CMP landing page is displayed on all pages by default. You can enable Page Whitelist to display CMP only on specific page(s) or Page Blacklist to exclude CMP landing page on specific page(s) by enabling Page Whitelist or Page Blacklist here.', 'cmp-coming-soon-maintenance');?></p>
 

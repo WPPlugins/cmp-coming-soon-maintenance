@@ -3,8 +3,9 @@ Contributors: niteo
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JFJ8NCBYLW&lc=US&item_name=NiteoThemes&item_number=comingsoon&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted
 Tags: coming soon, landing page, launch page, maintenance mode, under construction
 Requires at least: 3.0
+Requires PHP: 5.3
 Tested up to: 5.1
-Stable tag: 3.4.4
+Stable tag: 3.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +66,8 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 20. CMP - Pluto Theme
 21. CMP - Juno Theme
 
+<h3>Administration page overview</h3>
+[youtube https://www.youtube.com/watch?v=uxuJfHzwdtE]
 
 == Installation ==
 
@@ -97,17 +100,17 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 
 
 == Frequently Asked Questions == 
-<h4>I can't see the landing page I've just activated!</h4>
-<p>As long as you're logged in as admin, you cannot see it. That`s the purpose of our plugin - it displays Maintenance or Coming Soon page only to guest visitors of your page. Meanwhile you can work on your real website and display CMP Landing Page to your visitors. You can preview the page by clicking on "preview" tab, logout from Wordpress or access your website from a different browser.</p>
+<h4>I can't see the CMP landing page I've just activated!</h4>
+<p>As long as you're logged in as admin, you cannot see it. That`s the purpose of our plugin - it displays Maintenance or Coming Soon page only to guest visitors of your page while you can work on your real website. You can preview the page by clicking on "preview" tab, by logging out from Wordpress or accessing your website from a different browser (or anonymous tab)</p>
 
-<h4>I can still see the landing page I've just deactivated!</h4>
-<p>Please make sure to delete cache from your caching plugin, hosting provider and browser as well. Then check your website again. We did our best to cooperate with all most used caching plugins, but sometimes it just does not work as expected and you still need to delete it manually in caching plugin option.</p>
+<h4>I can still see the landing page I've just deactivated! I even deleted the plugin but it is still there!</h4>
+<p>This is 100% caching issue! Please make sure to delete cache from your caching plugins, hosting provider cache and browser as well. CMP plugin supports all most popular caching plugins, but sometimes it just does not work as expected and you still need to delete it manually in caching plugin option.</p>
 
 <h4>I love the landing page so much, can I use it forever?</h4>
 <p>Yes of course! You can use CMP landing pages as your main splash page! Just make sure to set CMP plugin to "Coming Soon & Landing Page" mode which returns correct response codes to web search engines.</p>
 
 <h4>How can I translate text on buttons, countdown text and others?</h4>
-<p>Simply check out CMP Settings  > CMP Translation sub-menu where you can translate or modify all these texts!</p>
+<p>Go to CMP Settings  > CMP Translation sub-menu where you can translate or modify every string used!</p>
 
 <h4>What are 503 or 200 HTTP codes, huh?</h4>
 <p>OK, it`s easy - if you want to display Coming Soon page you usually wants to search engines (like Google) to be able to index your website. In that case you want the response code set to 200 HTTP "OK" - set Coming Soon mode or Landing Page.</p>
@@ -124,9 +127,15 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.4.5 - 10-April-19</h4>
+<ul>
+	<li>You can use custom URLs for CMP Blacklist as well now + added wildcard support for the URLs.</li>
+</ul>
+
+
 <h4>CMP 3.4.4 - 05-April-19</h4>
 <ul>
-	<liNew CMP Theme: Juno! Enjoy as usual :) </li>
+	<li>New CMP Theme: Juno! Enjoy as usual :) </li>
 </ul>
 
 <h4>CMP 3.4.3 - 25-Mar-19</h4>

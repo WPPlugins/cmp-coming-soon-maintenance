@@ -3,7 +3,7 @@
  Plugin Name: 		CMP - Coming Soon & Maintenance Plugin
  Plugin URI: 		https://wordpress.org/plugins/cmp-coming-soon-maintenance/
  Description:       Display customizable landing page for Coming Soon, Maintenance & Under Construction page.
- Version:           3.4.4
+ Version:           3.4.5
  Author:            NiteoThemes
  Author URI:        https://www.niteothemes.com
  Text Domain:       cmp-coming-soon-maintenance
@@ -65,7 +65,7 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 		private function constants() {
 			// define constants
-			$this->define( 'CMP_VERSION', '3.4.4' );
+			$this->define( 'CMP_VERSION', '3.4.5' );
 			$this->define( 'CMP_DEBUG', FALSE );
 			$this->define( 'CMP_AUTHOR', 'NiteoThemes' );
 			$this->define( 'CMP_AUTHOR_HOMEPAGE', 'https://niteothemes.com' );
@@ -1799,16 +1799,20 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 				// whitelist
 				case '1':
-					$page_list = json_decode( get_option('niteoCS_page_whitelist', '[]'), true );
+					$whitelist = json_decode( get_option('niteoCS_page_whitelist', '[]'), true );
 					
-					if ( !empty( $page_list ) && in_array( $page_id, $page_list ) ) {
+					if ( !empty( $whitelist ) && in_array( $page_id, $whitelist ) ) {
 						return true;
 					}
 
 					$page_wl_custom	= json_decode(get_option('niteoCS_page_whitelist_custom', '[]'), true);
 
-					if ( !empty( $page_wl_custom ) && in_array( $current_url, $page_wl_custom ) ) {
-						return true;
+					if ( !empty( $page_wl_custom ) ) {
+						foreach ($page_wl_custom as $url ) {
+							if ( fnmatch( $url, $current_url ) ) {
+								return true;
+							}
+						}
 					}
 
 					return false;
@@ -1816,8 +1820,22 @@ if ( ! class_exists( 'CMP_Coming_Soon_and_Maintenance' ) ) :
 
 				// blacklist
 				case '2':
-					$page_list = json_decode( get_option('niteoCS_page_blacklist', '[]'), true );
-					return ( in_array( $page_id, $page_list ) ) ? false : true;
+					$blacklist = json_decode( get_option('niteoCS_page_blacklist', '[]'), true );
+					if ( !empty( $blacklist ) && in_array( $page_id, $blacklist ) ) {
+						return false;
+					}
+
+					$page_bl_custom	= json_decode(get_option('niteoCS_page_blacklist_custom', '[]'), true);
+
+					if ( !empty( $page_bl_custom ) ) {
+						foreach ($page_bl_custom as $url ) {
+							if ( fnmatch( $url, $current_url ) ) {
+								return false;
+							}
+						}
+					}
+
+					return true;
 					break;
 
 				default:
