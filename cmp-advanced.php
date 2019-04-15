@@ -248,7 +248,7 @@ $topbar_icon 					= get_option('niteoCS_topbar_icon', '1');
 
 							<td>
 								<fieldset class="page-whitelist-switch x1" style="margin-top: 1em;">
-									<h4><?php _e('You can limit to display CMP Page only to specific pages.', 'cmp-coming-soon-maintenance');?></h4>
+									<h4><?php _e('CMP Whitelist - limit CMP Page to specific pages only.', 'cmp-coming-soon-maintenance');?></h4>
 									<select name="niteoCS_page-whitelist[]" class="cmp-whitelist" multiple="multiple">
 										<option value="-1" <?php echo in_array('-1', $niteoCS_page_whitelist) ? 'selected' : '';?>><?php _e('Homepage', 'cmp-coming-soon-maintenance');?></option>
 										<?php
@@ -270,7 +270,7 @@ $topbar_icon 					= get_option('niteoCS_topbar_icon', '1');
 								</fieldset>
 
 								<fieldset class="page-whitelist-switch x2" style="margin-top: 1em;">
-									<h4><?php _e('CMP Blacklist - Select the pages to NOT display CMP landing page.', 'cmp-coming-soon-maintenance');?></h4>
+									<h4><?php _e('CMP Blacklist - select the pages to NOT display CMP landing page.', 'cmp-coming-soon-maintenance');?></h4>
 									<select name="niteoCS_page-blacklist[]" class="cmp-blacklist" multiple="multiple">
 										<option value="-1" <?php echo in_array('-1', $niteoCS_page_blacklist) ? 'selected' : '';?>><?php _e('Homepage', 'cmp-coming-soon-maintenance');?></option>
 										<?php

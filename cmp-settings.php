@@ -660,6 +660,8 @@ add_thickbox();
 
 		</div>
 
+		<a href="https://niteothemes.com/cmp-bundle/" target="_blank" class="cmp-bundle-banner"><img src="<?php echo plugins_url('img/banner_bundle.jpg', __FILE__);?>" alt="CMP Bundle Banner"></a>
+
 		<?php 
 		// add theme selector settings
 		if ( file_exists(dirname(__FILE__) . '/inc/settings/settings-theme-selector.php' ) ) {

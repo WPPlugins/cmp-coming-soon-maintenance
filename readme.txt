@@ -5,7 +5,7 @@ Tags: coming soon, landing page, launch page, maintenance mode, under constructi
 Requires at least: 3.0
 Requires PHP: 5.3
 Tested up to: 5.1
-Stable tag: 3.4.5
+Stable tag: 3.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 	<li>Plugin is fully translatable.</li>
 </ul>
 
+<h3>Administration page overview</h3>
+https://www.youtube.com/watch?v=uxuJfHzwdtE
+
 == Screenshots ==
 1. CMP - Postery Theme
 2. CMP - Hardwork Theme
@@ -65,9 +68,6 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 19. CMP - Mercury Theme
 20. CMP - Pluto Theme
 21. CMP - Juno Theme
-
-<h3>Administration page overview</h3>
-[youtube https://www.youtube.com/watch?v=uxuJfHzwdtE]
 
 == Installation ==
 
@@ -127,6 +127,12 @@ Packed with functions like Whitelist/Blacklist to enable CMP only on specific pa
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 3.4.6 - 15-April-19</h4>
+<ul>
+	<li>Changed required user capatibility to access CMP Settings page to resolve issue with local admin on multisite installations.</li>
+</ul>
+
+
 <h4>CMP 3.4.5 - 10-April-19</h4>
 <ul>
 	<li>You can use custom URLs for CMP Blacklist as well now + added wildcard support for the URLs.</li>
