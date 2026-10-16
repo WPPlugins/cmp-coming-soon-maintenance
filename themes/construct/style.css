@@ -59,7 +59,6 @@ h1,h2,h3,h4,h5,h6{font-weight: 400;}
 .section-body p{width:70%;max-width: 900px;margin:0.5em auto;}
 .section-social{background-color: #f8f8f8;}
 .section-footer{background-color: #2a2829;color:#a3a1a2;padding: 1em;font-size:1em;}
-.background-overlay{position: absolute;top: 0;right: 0;bottom: 0;left: 0;}
 #background-image, .video-banner{position: absolute;top: 0;right: 0;bottom: 0;left: 0;background-attachment: scroll!important;background-position: center center;background-repeat: no-repeat;background-size: cover;}
 #background-image {opacity: 0;    -webkit-transition: opacity 400ms;  transition: opacity 400ms;}
 #background-image.loaded {opacity: 1;}
@@ -117,25 +116,7 @@ div.wpcf7-response-output { border:none;margin: 0; padding: 0;}
     transition: opacity 1500ms;
 }
 
-.cmp-form-notes p {
-    width: 100%;
-}
 
-.cmp-subscribe {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
-}
-
-.cmp-form-inputs {
-    -webkit-box-ordinal-group: 2;
-        -ms-flex-order: 1;
-            order: 1;
-}
 
 
 @media only screen and (min-width : 1024px) {

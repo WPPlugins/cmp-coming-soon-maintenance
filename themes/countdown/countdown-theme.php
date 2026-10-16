@@ -26,7 +26,9 @@
         $themeslug = 'countdown';
         
         // get theme related settings
-        $font_color_light           = $this->hex2hsl( $font_color, '20' );
+
+        $font_color_light           = $this->hex2hsl($font_color, '20');
+        $background_overlay         = $this->hex2rgba($overlay_color, $overlay_opacity);
 
         // get global settings
         $niteoCS_counter            = get_option('niteoCS_counter', '1');
@@ -37,7 +39,7 @@
         
         <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 
-        <link rel="stylesheet" href="<?php echo plugin_dir_url( dirname( __FILE__ ) ) . $themeslug.'/style.css?v='.CMP_VERSION;?>" type="text/css" media="all">
+        <link rel="stylesheet" href="<?php echo plugin_dir_url( dirname( __FILE__ ) ) . $themeslug.'/style.css?v='.$this->version;?>" type="text/css" media="all">
        
         <style>
             body,input, select, textarea, button {font-family:'<?php echo esc_attr( $content_font['family'] );?>', 'sans-serif';color:<?php echo esc_attr( $font_color ); ?>;}
@@ -53,6 +55,7 @@
             ::-moz-placeholder {color: <?php echo esc_attr( $font_color_light );?>;}
             .input-icon:before,input[type="email"],input[type="text"]{color: <?php echo esc_attr( $font_color_light );?>;}
             /* input[type="email"],input[type="text"] {border:1px solid <?php echo esc_attr( $font_color_light );?>;} */
+            .background-overlay{background-color:<?php echo esc_attr( $background_overlay );?>;}
             footer, footer a {color: <?php echo esc_attr( $font_color_light );?>;}
             .social-list.body a {background-color: <?php echo esc_attr( $font_color ); ?>;}
             .social-list.body a:hover {background-color: <?php echo esc_attr( $active_color ); ?>;}
@@ -88,8 +91,10 @@
 
         <div id="background-wrapper">
             <?php
+            $overlay = ( $overlay_opacity == '0' ) ? false : true;
+
             if ( method_exists ( $html, 'cmp_background' ) ) {
-                echo $html->cmp_background( $banner_type, $themeslug );
+                echo $html->cmp_background( $banner_type, $themeslug, $overlay );
 
             } ?>
         </div>
@@ -213,6 +218,11 @@
         </div>
 
         <?php 
+        // render footer javascripts
+        if ( method_exists ( $html, 'cmp_javascripts' ) ) {
+            $html->cmp_javascripts( $banner_type, $themeslug );
+        } 
+
         if ( $niteoCS_counter == '1') { ?>
             <script>
             // Set the date we're counting down to
@@ -269,11 +279,6 @@
             }, 1000);
             </script>
             <?php 
-        } 
-
-        // render footer javascripts
-        if ( method_exists ( $html, 'cmp_javascripts' ) ) {
-            $html->cmp_javascripts( $banner_type, $themeslug );
         } ?>
     </body>
 </html>

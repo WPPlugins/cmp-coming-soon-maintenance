@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 ?>
 
-<div class="table-wrapper content wrapper-disabled" id="contact-form-section">
+<div class="table-wrapper content wrapper-disabled closed" id="contact-form-section">
 	<h3><?php _e('Contact Form', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="content">
 	<tbody>
@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 		</th>
 
 		<td id="contact-form-disabled">
-			<p><?php _e('Contact Form is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
+			<p><?php _e('Contact Form is disabled or is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
 		</td>
 
 	</tbody>

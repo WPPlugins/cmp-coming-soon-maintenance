@@ -16,14 +16,7 @@
 }
 
 
-.delay-small {
-  animation-delay: 300ms;
-}
 
-
-.delay-big {
-  animation-delay: 600ms;
-}
 
 @-webkit-keyframes fadeInDown {
   from {

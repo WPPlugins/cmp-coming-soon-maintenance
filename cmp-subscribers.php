@@ -19,23 +19,22 @@ $cmp_subs_list_table->prepare_items();
 <div class="wrap cmp-coming-soon-maintenance">
 	<h1></h1>
 	<div id="icon-users" class="icon32"></div>
-	<div class="settings-wrap">
-		<div class="cmp-inputs-wrapper subscribers-settings">
-			<?php wp_nonce_field('cmp_process_bulk_action', '_nonce'); ?>
-			 <h2><?php _e('View / Edit CMP Subscribers', 'cmp-coming-soon-maintenance');?></h2>
-			 <p><?php _e('If you use MailChimp integration, you must check your Subscribers directly in MailChimp!', 'cmp-coming-soon-maintenance');?></p>
-			 <form name="cmp_subscribe_form" method="post" action="admin.php?page=cmp-subscribers">
-				<?php $cmp_subs_list_table->display(); ?>
-			</form>
+	<div class="cmp-inputs-wrapper subscribers-settings">
+		<?php wp_nonce_field('cmp_process_bulk_action', '_nonce'); ?>
+		 <h2><?php _e('View / Edit Subscribers', 'cmp-coming-soon-maintenance');?></h2>
+		 <form name="cmp_subscribe_form" method="post" action="admin.php?page=cmp-subscribers">
+			<?php $cmp_subs_list_table->display(); ?>
+		</form>
 
-			<button id="export_csv" class="button"><?php _e('Export All Subscribers','cmp-coming-soon-maintenance');?></button>
-		</div>
-		<?php 
-		// get sidebar with "widgets"
-		if ( file_exists(dirname(__FILE__) . '/cmp-sidebar.php') ) {
-			require (dirname(__FILE__) . '/cmp-sidebar.php');
-		} ?>
+		<button id="export_csv" class="button"><?php _e('Export All Subscribers','cmp-coming-soon-maintenance');?></button>
 	</div>
+	<?php 
+	// get sidebar with "widgets"
+	if ( file_exists(dirname(__FILE__) . '/cmp-sidebar.php') ) {
+		require (dirname(__FILE__) . '/cmp-sidebar.php');
+	}
+
+	?>
 </div>
 
 

@@ -28,7 +28,7 @@ if ( isset($_POST['niteoCS_social_background_color_'.$themeslug]) ) {
 }
 
 // set theme defaults
-$banner_type     				= get_option('niteoCS_banner', '2');
+$banner_type     				= get_option('niteoCS_banner['.$themeslug.']', '2');
 $active_color      				= get_option('niteoCS_active_color['.$themeslug.']', '#f37004');
 $font_color         			= get_option('niteoCS_font_color['.$themeslug.']', '#686868');
 $background_color   			= get_option('niteoCS_background_color['.$themeslug.']', '#ffffff');
@@ -46,7 +46,7 @@ $content_font = array(
     'variant'       => get_option('niteoCS_font_content_variant['.$themeslug.']', 'regular'),
     'size'          => get_option('niteoCS_font_content_size['.$themeslug.']', '17'),
     'spacing'       => get_option('niteoCS_font_content_spacing['.$themeslug.']', '0'),
-    'line-height'   => get_option('niteoCS_font_content_lineheight['.$themeslug.']', '1.6'),
+    'line-height'   => get_option('niteoCS_font_content_lineheight['.$themeslug.']', '1.5'),
 );
 
 $heading_font['variant'] = ($heading_font['variant'] =='regular')  ? '400' : $heading_font['variant'];

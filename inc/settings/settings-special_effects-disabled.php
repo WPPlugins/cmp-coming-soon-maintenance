@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 ?>
 
-<div class="table-wrapper theme-setup wrapper-disabled">
+<div class="table-wrapper theme-setup wrapper-disabled closed">
 	<h3><?php _e('Special Effects', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="theme-setup">
 	<tbody>
@@ -15,19 +15,13 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 					<p>
 						<label title="Constellation">
-						 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="constellation">&nbsp;<?php _e('Constellation', 'cmp-coming-soon-maintenance');?>
-						</label>
-					</p>
-
-					<p>
-						<label title="Floating Bubbles">
-						 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="bubbles">&nbsp;<?php _e('Floating Bubbles', 'cmp-coming-soon-maintenance');?>
+						 	<input disabled type="radio" class="special-effect" name="niteoCS_special_effect_<?php echo esc_attr( $themeslug );?>" value="constellation">&nbsp;<?php _e('Constellation', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
 
 					<p>
 						<label title="Disabled">
-						 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="disabled" checked>&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
+						 	<input disabled type="radio" class="special-effect" name="niteoCS_special_effect_<?php echo esc_attr( $themeslug );?>" checked="checked" value="disabled">&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
 						</label>
 					</p>
 
@@ -36,7 +30,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 			<td>
 				<fieldset class="special-effect-switch disabled">
-					<p><?php _e('Special Effects are not supported by selected Theme. Please activate another Theme with Special Effects Support.', 'cmp-coming-soon-maintenance')?></p>
+					<p><?php _e('Special Effects are disabled or they are not supported by selected Theme.', 'cmp-coming-soon-maintenance')?></p>
 
 				</fieldset>
 

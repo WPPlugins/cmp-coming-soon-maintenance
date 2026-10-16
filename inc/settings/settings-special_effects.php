@@ -1,16 +1,16 @@
 <?php 
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
-if ( isset( $_POST['niteoCS_special_effect'] ) ) {
-	update_option( 'niteoCS_special_effect', sanitize_text_field($_POST['niteoCS_special_effect']) );
+if ( isset( $_POST['niteoCS_special_effect_'.$themeslug] ) ) {
+	update_option( 'niteoCS_special_effect['.$themeslug.']', sanitize_text_field($_POST['niteoCS_special_effect_'.$themeslug]) );
 }
 
-if ( isset( $_POST['niteoCS_constellation_color'] ) ) {
-	update_option( 'niteoCS_special_effect[constellation][color]', sanitize_text_field($_POST['niteoCS_constellation_color']) );
+if ( isset( $_POST['niteoCS_constellation_color_'.$themeslug] ) ) {
+	update_option( 'niteoCS_special_effect['.$themeslug.'][constellation][color]', sanitize_text_field($_POST['niteoCS_constellation_color_'.$themeslug]) );
 }
 
-$special_effect  		= get_option('niteoCS_special_effect', 'disabled');
-$constellation_color 	= get_option('niteoCS_special_effect[constellation][color]', '#ffffff');
+$special_effect  		= get_option('niteoCS_special_effect['.$themeslug.']', 'disabled');
+$constellation_color 	= get_option('niteoCS_special_effect['.$themeslug.'][constellation][color]', '#ffffff');
 
 ?>
 
@@ -27,19 +27,13 @@ $constellation_color 	= get_option('niteoCS_special_effect[constellation][color]
 
 							<p>
 								<label title="Constellation">
-								 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="constellation" <?php checked( 'constellation', $special_effect );?>>&nbsp;<?php _e('Constellation', 'cmp-coming-soon-maintenance');?>
-								</label>
-							</p>
-
-							<p>
-								<label title="Floating Bubbles">
-								 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="bubbles" <?php checked( 'bubbles', $special_effect );?>>&nbsp;<?php _e('Floating Bubbles', 'cmp-coming-soon-maintenance');?>
+								 	<input type="radio" class="special-effect" name="niteoCS_special_effect_<?php echo esc_attr( $themeslug );?>" value="constellation" <?php checked( 'constellation', $special_effect );?>>&nbsp;<?php _e('Constellation', 'cmp-coming-soon-maintenance');?>
 								</label>
 							</p>
 
 							<p>
 								<label title="Disabled">
-								 	<input type="radio" class="special-effect" name="niteoCS_special_effect" value="disabled" <?php checked( 'disabled', $special_effect );?>>&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
+								 	<input type="radio" class="special-effect" name="niteoCS_special_effect_<?php echo esc_attr( $themeslug );?>" value="disabled" <?php checked( 'disabled', $special_effect );?>>&nbsp;<?php _e('Disabled', 'cmp-coming-soon-maintenance');?>
 								</label>
 							</p>
 
@@ -48,13 +42,15 @@ $constellation_color 	= get_option('niteoCS_special_effect[constellation][color]
 
 					<td>
 						<fieldset class="special-effect-switch disabled">
-							<p><?php _e('Background effects are disabled', 'cmp-coming-soon-maintenance')?></p>
+							<p><?php _e('Disabled', 'cmp-coming-soon-maintenance')?></p>
 
 						</fieldset>
 
-						<fieldset class="special-effect-switch constellation bubbles">
-							<label for="niteoCS_constellation_color"><?php _e('Effect Color', 'cmp-coming-soon-maintenance');?></label><br><br>
-							<input type="text" name="niteoCS_constellation_color" id="niteoCS_constellation_color" value="<?php echo esc_attr( $constellation_color ); ?>" data-default-color="#ffffff" class="regular-text code"><br>
+						<fieldset class="special-effect-switch constellation">
+						<label for="niteoCS_constellation_color_<?php echo esc_attr( $themeslug );?>"><?php _e('Constellation color', 'cmp-coming-soon-maintenance');?></label><br><br>
+						<input type="text" name="niteoCS_constellation_color_<?php echo esc_attr( $themeslug );?>" id="niteoCS_constellation_color" value="<?php echo esc_attr( $constellation_color ); ?>" data-default-color="#ffffff" class="regular-text code"><br>
+
+
 						</fieldset>
 
 					</td>

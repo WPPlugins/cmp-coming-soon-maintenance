@@ -27,7 +27,7 @@
 
         <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 
-        <link rel="stylesheet" href="<?php echo plugin_dir_url( dirname( __FILE__ ) ) . $themeslug.'/style.css?ver='.CMP_VERSION;?>" type="text/css" media="all">
+        <link rel="stylesheet" href="<?php echo plugin_dir_url( dirname( __FILE__ ) ) . $themeslug.'/style.css?ver='.$this->version;?>" type="text/css" media="all">
 
        
         <style>
@@ -62,13 +62,12 @@
         // echo pattern copyright
         if ( $banner_type == 3 ) {
              echo '<!-- Background pattern from Subtle Patterns --!>';
-        } ?>
+        } 
+        ?>
 
     </head>
 
     <body id="body">
-
-
         <section class="section section-logo">
             <?php 
             // display logo
@@ -129,14 +128,6 @@
         // include paraxify script if banner is image
         if ( $banner_type != 5 && $banner_type != 4 ) { ?>
             <script type='text/javascript' src='<?php echo plugin_dir_url( dirname( __FILE__ ) ) . $themeslug .'/paraxify.min.js';?>'></script>
-            <script>
-                // run paraxify
-                myParaxify = paraxify('.image', {
-                    speed: 1,
-                    boost: 0.5
-                });
-            </script>
-
             <?php 
         } 
 

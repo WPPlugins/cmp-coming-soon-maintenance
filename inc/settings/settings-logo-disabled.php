@@ -1,7 +1,7 @@
 <?php 
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 ?>
-<div class="table-wrapper theme-setup wrapper-disabled">
+<div class="table-wrapper theme-setup wrapper-disabled closed">
 	<h3><?php _e('Logo Setup', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="theme-setup">
 		<tbody>
@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 				</fieldset>
 			</th>
 			<td>
-				<p class="disabled-logo"><?php _e('Logo settings is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
+				<p class="disabled-logo"><?php _e('Logo settings is disabled or is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
 			</td>
 
 		</tr>

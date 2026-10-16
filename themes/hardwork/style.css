@@ -9,8 +9,13 @@ Nicolas Gallagher and Jonathan Neal http://necolas.github.com/normaalize.css/
 */
 
 body{
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
     margin:0;
     min-height: 100vh;
     position: relative;
@@ -30,28 +35,33 @@ img {
     height: auto;
 }
 
-.logo-wrapper.image {
-    margin-bottom: 2em;
-}
-
 .section {
-    flex-grow: 1;
+    -webkit-box-flex: 1;
+        -ms-flex-positive: 1;
+            flex-grow: 1;
     padding: 2em;
     text-align: center;
     position: relative;
 }
 
 .section-body {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: center;
-  flex-direction: column;
-  flex-grow: 10;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-flex: 10;
+      -ms-flex-positive: 10;
+          flex-grow: 10;
     width: 70%;
     max-width: 1170px;
-    min-height: calc(100vh - 7em);
     margin: 0 auto;
 }
-
 
 
 
@@ -67,6 +77,7 @@ img {
 }
 
 .section-body p {
+    margin: 0.5em auto 0.5em auto;
     font-size: 1em;
     line-height: 1.5em;
 }
@@ -112,7 +123,7 @@ img {
 
 #background-image {
     opacity: 0;
-    -o-transition: opacity .5s;
+    -webkit-transition: opacity .5s;
     transition: opacity .5s;
 }
 
@@ -123,7 +134,7 @@ img {
 
 .video-banner iframe,
 .video-banner video {
-    -o-transition: opacity 1500ms;
+    -webkit-transition: opacity 1500ms;
     transition: opacity 1500ms;
 }
 
@@ -149,13 +160,13 @@ img {
     width: 2.5em;
     line-height: 3em;
     background: transparent;
-    -o-transition: background 300ms linear;
+    -webkit-transition: background 300ms linear;
     transition: background 300ms linear;
     border-radius: 5px;
 } 
 .social-list i{
     font-size: 1em;
-    -o-transition: all 300ms linear;
+    -webkit-transition: all 300ms linear;
     transition: all 300ms linear;
 }
 .social-list a:hover i {
@@ -191,7 +202,7 @@ img {
 }
 
 @media only screen and (max-width : 560px) {
-    .section {padding: 4em 1em; min-height: calc(100vh - 11em);}
+    .section {padding: 4em 1em;}
     .section-body {width: auto;}
     .graphic-logo {max-height: 200px;padding-bottom: 0;max-width: 100%;}
     .section-body,

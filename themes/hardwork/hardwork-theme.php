@@ -26,15 +26,16 @@
         ?>
         
 
-        <link rel="stylesheet" href="<?php echo plugin_dir_url( dirname( __FILE__ ) ) . $themeslug.'/style.css?ver='.CMP_VERSION ;?>" type="text/css" media="all">
+        <link rel="stylesheet" href="<?php echo plugin_dir_url( dirname( __FILE__ ) ) . $themeslug.'/style.css?ver='.$this->version ;?>" type="text/css" media="all">
 
         <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
         
         <style>
             body,input {font-family:'<?php echo esc_attr($content_font['family']);?>', 'sans-serif';color:<?php echo esc_attr( $font_color ); ?>;}
             <?php 
-            if ( $footer_opacity  != '0' ) { ?>
-                .social-list {background-color: <?php echo esc_attr( $this->hex2rgba( $footer_background, $footer_opacity ) );?>;}
+            if ( $overlay_opacity  != '0' ) { ?>
+                .background-overlay {background-color:<?php echo esc_attr( $overlay_color ); ?>;opacity:<?php echo esc_attr( $overlay_opacity ); ?>;}
+                .social-list{background-color: <?php echo $this->hex2rgba( esc_attr( $overlay_color ), 0.4);?>;}
                 <?php 
             } ?>
             a {color:<?php echo esc_attr( $font_color ); ?>;}
@@ -69,8 +70,10 @@
         <div id="background-wrapper">
 
         <?php
+        $overlay = ( $overlay_opacity == '0' ) ? false : true;
+
         if ( method_exists ( $html, 'cmp_background' ) ) {
-            echo $html->cmp_background( $banner_type, $themeslug );
+            echo $html->cmp_background( $banner_type, $themeslug, $overlay );
 
         } ?>
 

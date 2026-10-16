@@ -1,73 +1,106 @@
 === CMP - Coming Soon & Maintenance Plugin by NiteoThemes ===
 Contributors: niteo
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=KV2JFJ8NCBYLW&lc=US&item_name=NiteoThemes&item_number=comingsoon&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted
-Tags: coming soon, landing page, launch page, maintenance mode, under construction
+Tags: coming soon, coming soon page, launch page, maintenance mode, under construction
 Requires at least: 3.0
-Requires PHP: 5.3
-Tested up to: 5.1
-Stable tag: 3.4.6
+Requires PHP: 5.6
+Tested up to: 7.1
+Stable tag: 4.1.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Beautiful Coming soon, Maintenance or Landing page on your website, packed with premium features for free.
 
 == Description ==
-CMP – Coming Soon & Maintenance plugin has all premium features you ever wished for, and it is free! It is also super fast and user friendly. You can activate your Maintenance, Coming soon(under construction) or Landing page with a single click. But it is also customizable in many ways - you can select a layout from predefined Themes, set custom logo, background graphics (including YouTube videos or Unsplash images), custom content, subscribe forms, popular social networks icons, typography, colors, SEO, and many more.
+CMP – Coming Soon & Maintenance plugin has all premium features you ever wished for, and it is free! It is also super fast and user friendly. You can activate your Maintenance, Coming soon(under construction) or a Landing page with a single click. Customizable in many ways - you can select a layout from predefined Themes, set custom logo, background graphics (including YouTube videos or Unsplash images), custom text or graphic content, subscribe form, social networks icons, change typography, colors, SEO, and many more.
 
 Packed with functions like Whitelist/Blacklist to enable CMP only on specific pages, User Roles Management, custom URL Bypass, Translation strings, custom Subscribers option and many more you would not believe it is free. No ADS too, guaranteed!
 
 <h3>Live Preview</h3>
-<a href="http://cmp.niteothemes.com/?cmp_preview=true&selector=true&utm_source=wordpress.org&utm_medium=referral" target="_blank">Click for CMP preview>></a>
+<a href="https://niteothemes.com/cmp-coming-soon-maintenance/?utm_source=wordpress.org&utm_medium=referral" target="_blank">Click for CMP preview>></a>
 
-<p>TIP! You can change to different CMP Theme or change the background in the right sidebar by clicking on "settings icon".</p>
+<p>TIP! Change to another CMP Theme, background or special effects in the right sidebar.</p>
 
-<h3>Features</h3>
+<h3>Best Features</h3>
 <ul>
-	<li>You can choose from 3 bundled Themes (many more downloadable - freebies and premium) with completely different design. We try to develop new CPM Theme every month for you!</li>
-	<li>Our Plugin works with any WordPress Theme and on all desktop or mobile devices (yes it is 100% responsive).</li>
-	<li>Some of CMP themes supports custom Subscribe Form to store emails in your database or you can use your MailChimp account via MailChimp API integration.</li>
-	<li>Fullscreen background media supports Video (YouTube, custom file video), Images or Image Slider (Unsplash library, custom images), Patterns, Color Gradients or Solid Colors.</li>
-	<li>You can search from more than million of free beautiful professional photos from most popular <a href="http://unsplash.com" target="_blank">Unsplash source</a> with built-in search API (random images, search by keyword, category, etc).</li>
+	<li>You can choose from 3 bundled free themes and 20+ downloadable themes - both freebies and premium - with completely different design. New CMP Theme is released every 1-2 months!</li>
+	<li>CMP plugin works with any WordPress Theme and on all desktop and mobile devices (yes it is 100% responsive!).</li>
+	<li>Custom Subscribe Form to collect E-mails in local database, MailChimp, MailPoet or Mailster.</li>
+	<li>Set fullscreen background media including Videos (YouTube, custom video file), Images or Image Slider, Patterns, Color Gradients or Solid Colors with a graphic overlay.</li>
+	<li>You can search from more than 1.000.000+ of free beautiful professional photos from most popular <a href="http://unsplash.com" target="_blank">Unsplash source</a> via our built-in search API (random images, search by keyword, category, etc).</li>
 	<li>You can set custom Logo, choose from 100 most popular Google fonts and customize Font Weight, Letter Spacing and Line Height.</li>
 	<li>Display beautiful icons for any Social network on your website.</li>
-	<li>Background 3D effects on selected Themes.</li>
+	<li>Background 3D effects on all downloaded CMP Themes.</li>
 	<li>CMP Landing page can be enabled on specific pages only (Blacklist and Whitelist) if required.</li>
-	<li>Customizable WordPress roles to bypass CMP and display your full website.</li>
-	<li>You can generate bypass URL parameter to bypass CMP page for your customers for website preview.</li>
-	<li>Configurable Countdown Action - disable plugin or redirect to another website.</li>
-	<li>Customize SEO meta tags to search engines and editable favicon.</li>
+	<li>WordPress roles to bypass CMP and display your full website for logged-in users.</li>
+	<li>Bypass URL to preview a website for your customers.</li>
+	<li>WPML and Polylang is fully supported to display your awesome Coming soon page in more languages.</li>
+	<li>All strings are Fully translatable.</li>
+	<li>Display Login Icon Button on Coming soon pages.</li>
+	<li>Compatible with custom WordPress login URL.</li>
+	<li>GDPR ready.</li>
+	<li>Configurable Countdown Action - disable Coming soon / Maintenance mode, Hide counter or redirect to another website.</li>
+	<li>Configurable SEO meta tags for search engines, editable favicon, Search Engine Visibility and No-cache Headers.</li>
 	<li>Set response code to search engines (200 OK, 503 Maintenance).</li>
 	<li>Redirect Mode to redirect your website to another website.</li>
-	<li>Insert Google Analytics Code or any 3rd party tracking code.</li>
-	<li>Insert any custom CSS code.</li>
-	<li>Plugin is fully translatable.</li>
+	<li>Support for any website Analytics like Google Analytics or similar.</li>
+	<li>Subscribe feature protected by Google Recaptcha integration.</li>
+	<li>Insert any Custom CSS code.</li>
 </ul>
+
+<h3>Compatible Plugins</h3>
+<ul>
+	<li><a href="https://wordpress.org/plugins/insert-headers-and-footers/" target="_blank">Insert Headers and Footers</a> fully compatible.</li>
+	<li><a href="https://wordpress.org/plugins/simpleanalytics/" target="_blank">Simple Analytics</a> fully compatible.</li>
+	<li><a href="https://wordpress.org/plugins/mailpoet/" target="_blank">MailPoet – Emails and Newsletters in WordPress</a> fully integrated.</li>
+	<li><a href="https://mailster.co/" target="_blank">Mailster – The Ultimate Newsletter Plugin for WordPress</a> fully integrated.</li>
+	<li><a href="https://wordpress.org/plugins/mailoptin/" target="_blank">MailOptin – WordPress Popup, Optin Form, Email Newsletter Plugin</a> fully integrated.</li>
+	<li><a href="https://wordpress.org/plugins/wps-hide-login/" target="_blank">WPS Hide Login full automatic compatibility.</li>
+	<li><a href="https://wordpress.org/plugins/cookie-notice/" target="_blank">Cookie Notice for GDPR & CCPA full automatic compatibility.</li>
+	<li><a href="https://wordpress.org/plugins/weglot/" target="_blank">Translate WP website – Weglot Translate full automatic compatibility.</li>
+	<li>We are working on more plugins to be compatible with CMP - feel free to send us suggestions what plugin you might need together with CMP.</li>
+</ul>
+
+<h3>Customize WordPress Login Page?</h3>
+<p>Check out our latest plugin for a login page customization - <a href="https://wordpress.org/plugins/clp-custom-login-page/">CLP - Custom Login Page</a>. It's super easy and awesome!</p>
 
 <h3>Administration page overview</h3>
 https://www.youtube.com/watch?v=uxuJfHzwdtE
 
+
+
 == Screenshots ==
-1. CMP - Postery Theme
-2. CMP - Hardwork Theme
-3. CMP - Countdown Theme
-4. CMP - Fifty Theme
-5. CMP - Fifty Theme
-6. CMP - Construct Theme
-7. CMP - Frame Theme
-8. CMP - Hardwork Theme
-9. CMP - Theme detail selector
-10. CMP - Content Settings
-11. CMP - Content Settings
-12. CMP - Variables translation
-13. CMP - Orbit Theme
-14. CMP - Stylo Theme
-15. CMP - Element Theme
+1. CMP - Hardwork responsive
+2. CMP - Mercury Theme
+3. CMP - Mercury Theme
+4. CMP - Mercury Theme
+5. CMP - Hardwork Theme
+6. CMP - Apollo Theme
+7. CMP - Hardwork Theme
+8. CMP - Element Theme
+9. CMP - Element Theme
+10. CMP - Fifty Theme
+11. CMP - Hardwork Premium Theme
+12. CMP - Fifty Theme
+13. CMP - Fifty Theme
+14. CMP - Orbit Theme
+15. CMP - Hardwork Premium Theme
 16. CMP - Apollo Theme
-17. CMP - Vega Theme
-18. CMP - Agency Theme
-19. CMP - Mercury Theme
-20. CMP - Pluto Theme
-21. CMP - Juno Theme
+17. CMP - Hardwork Theme
+18. CMP - Postery Theme
+19. CMP - Hardwork Premium Theme
+20. CMP - Frame Theme
+21. CMP - Countdown Theme
+22. CMP - Frame Theme
+23. CMP - Stylo Theme
+24. CMP - Vega Theme
+25. CMP - Vega Theme
+26. CMP - Agency Theme
+27. CMP - Eclipse Theme
+28. CMP - Juno Theme
+29. CMP - Pluto Theme
+30. CMP - Tempie Theme
+31. CMP - Libra Theme
 
 == Installation ==
 
@@ -127,6 +160,584 @@ https://www.youtube.com/watch?v=uxuJfHzwdtE
 <p>Nothing is better than a good feedback! Please go to <a href="https://wordpress.org/support/plugin/cmp-coming-soon-maintenance/reviews/">Plugin reviews</a> and rate it! Alternatively you can click on a Donate button too!:)</p>
 
 == Changelog ==
+<h4>CMP 4.1.22</h4>
+<ul>
+	<li>Fixed PHP 8.2 deprecation notice "Creation of dynamic property ...::$jquery" by declaring the property.</li>
+	<li>Fixed PHP 8.4+ deprecation warnings in the subscribers CSV export by passing the <code>fputcsv()</code> escape parameter explicitly. Export output is unchanged.</li>
+</ul>
+<h4>CMP 4.1.21</h4>
+<ul>
+	<li>Fixed a maintenance-mode bypass in 4.1.19 and 4.1.20 where Page Whitelist entries added as custom URLs no longer matched, serving those pages to visitors. Custom Whitelist/Blacklist URLs now match case-insensitively against the decoded request path (query strings are ignored).</li>
+</ul>
+<h4>CMP 4.1.20</h4>
+<ul>
+	<li>Prevent custom login URL aliases from bypassing maintenance mode when WordPress resolves a content page.</li>
+</ul>
+<h4>CMP 4.1.19 - 07-September-26</h4>
+<ul>
+	<li>Hardened the WordPress login entry point, but CVE-2026-13413 remains exploitable via custom login URLs. Versions 4.1.19 and below are affected.</li>
+</ul>
+<h4>CMP 4.1.18 - 22-August-26</h4>
+<ul>
+	<li>Hardened login path matching for CVE-2026-13413, an unauthenticated maintenance-mode bypass; the fix was incomplete. Reported by Meher Sudhakar Abbireddi.</li>
+	<li>Fixed CVE-2026-13414, an unauthenticated maintenance-mode disable action. Reported by Revanth Hari Narayana Matte.</li>
+	<li>Fixed CVE-2026-13415, an Editor-level arbitrary option update in settings import. Reported by Revanth Hari Narayana Matte.</li>
+	<li>Fixed CVE-2026-13416, a stored cross-site scripting issue in social icon settings. Reported by Revanth Hari Narayana Matte.</li>
+	<li>Bump compatibility with WP 7.1</li>
+</ul>
+<h4>CMP 4.1.17 - 04-Mar-26</h4>
+<ul>
+	<li>Bump compatibility with WP 6.9</li>
+</ul>
+<h4>CMP 4.1.16 - 02-December-25</h4>
+<ul>
+	<li>Bump compatibility with WP 6.9</li>
+</ul>
+<h4>CMP 4.1.15 - 30-April-25</h4>
+<ul>
+	<li>Bump compatibility with WP 6.7</li>
+	<li>Address WordPress CMP – Coming Soon & Maintenance Plugin <= 4.1.14 is vulnerable to Arbitrary File Upload</li>
+</ul>
+<h4>CMP 4.1.14 - 14-April-25</h4>
+<ul>
+	<li>Bump compatibility with WP 6.6</li>
+</ul>
+<h4>CMP 4.1.13 - 25-July-24</h4>
+<ul>
+	<li>Bump compatibility with WP 6.5</li>
+</ul>
+<h4>CMP 4.1.12 - 03-April-24</h4>
+<ul>
+	<li>Added Medium social icon</li>
+</ul>
+<h4>CMP 4.1.11 - 12-Mar-24</h4>
+<ul>
+	<li>Fix security vulnerability when getting Mailchimp forms.</li>
+</ul>
+<h4>CMP 4.1.10 - 28-Aug-23</h4>
+<ul>
+	<li>Tested with WordPress 6.3</li>
+	<li>Remove PHP 8.2 deprecated warnings</li>
+</ul>
+<h4>CMP 4.1.9 - 09-Jun-23</h4>
+<ul>
+	<li>Updated compatibility with image lazy load options for EWWW Image Optimizer and Easy Image Optimizer plugins.</li>
+</ul>
+<h4>CMP 4.1.7 - 02-Mar-23</h4>
+<ul>
+	<li>Fix security issue when post details could be loaded by Ajax unauthorized request./li>
+	<li>Added compatibility with image lazy load options for EWWW Image Optimizer and Easy Image Optimizer plugins.</li>
+</ul>
+
+<h4>CMP 4.1.6 - 13-Dec-22</h4>
+<ul>
+	<li>Updated compatibility with translaction plugins./li>
+</ul>
+
+<h4>CMP 4.1.5 - 04-Nov-22</h4>
+<ul>
+	<li>Compatibility check with WP 6.1</li>
+</ul>
+
+<h4>CMP 4.1.4 - 11-Oct-22</h4>
+<ul>
+	<li>Resolve counter issue in Titan theme</li>
+</ul>
+
+<h4>CMP 4.1.3 - 01-Oct-22</h4>
+<ul>
+	<li>Small security update</li>
+</ul>
+
+<h4>CMP 4.1.2 - 17-May-22</h4>
+<ul>
+	<li>Added option to load font awesome from a local server. Requested by @blauemango</li>
+	<li>Changed Bypass settings to be set in days instead of seconds. Suggested by @pierreb</li>
+	<li>Confirmed compatibility with WordPress 6.0</li>
+</ul>
+<h4>CMP 4.1.1 - 25-Mar-22</h4>
+<ul>
+	<li>Resolved issue when using CF7 form in the CMP content and error message "This request is invalid"</li>
+</ul>
+<h4>CMP 4.1 - 11-Mar-22</h4>
+<ul>
+	<li>New CMP Theme Nova!</li>
+</ul>
+<h4>CMP 4.0.20 - 07-Feb-22</h4>
+<ul>
+	<li>WordPress 4.9 compatibility</li>
+</ul>
+<h4>CMP 4.0.19 - 14-Jan-22</h4>
+<ul>
+	<li>Fixed security issue, when unauthenticated user could update the CSS styles for CMP themes.</li>
+	<li>Updated purge caching function</li>
+</ul>
+<h4>CMP 4.0.18 - 22-Nov-21</h4>
+<ul>
+	<li>Updated compatibility with CF7 new API.</li>
+</ul>
+<h4>CMP 4.0.17 - 01-Nov-21</h4>
+<ul>
+	<li>New CMP Theme - Loki</li>
+</ul>
+<h4>CMP 4.0.16 - 12-Sept-21</h4>
+<ul>
+	<li>Added new arabic font Tajawal.</li>
+</ul>
+
+== Changelog ==
+<h4>CMP 4.0.15 - 12-Jul-21</h4>
+<ul>
+	<li>Updated compatibility with WordPress 5.8</li>
+</ul>
+
+<h4>CMP 4.0.14 - 24-May-21</h4>
+<ul>
+	<li>Resolved issue, when CMP could be bypassed by cmp_theme parameter.</li>
+</ul>
+<h4>CMP 4.0.13 - 03-May-21</h4>
+<ul>
+	<li>Added Twitch TV social icon.</li>
+	<li>Updated JS AJAX URL with relative path, to avoid issues with CORS.</li>
+</ul>
+
+<h4>CMP 4.0.12 - 03-May-21</h4>
+<ul>
+	<li>Resolved saving issue with W3 Total Cache plugin.</li>
+</ul>
+<h4>CMP 4.0.11 - 30-Apr-21</h4>
+<ul>
+	<li>Added socials icons for Wikipedia and IMDb. Suggested by @artgoddess, thanks!</li>
+	<li>Updated cache clearing compatibility with caching plugins.</li>
+</ul>
+<h4>CMP 4.0.10 - 16-Apr-21</h4>
+<ul>
+	<li>Fixed 2 possible security issues.</li>
+</ul>
+<h4>CMP 4.0.9 - 13-Apr-21</h4>
+<ul>
+	<li>Orion - New CMP theme available!</li>
+	<li>Some minor code changes.</li>
+</ul>
+<h4>CMP 4.0.8 - 16-Mar-21</h4>
+<ul>
+	<li>Resolved Unsplash Image loading, broken since API Unsplash changes.</li>
+	<li>New Social Icon for TikTok.</li>
+</ul>
+<h4>CMP 4.0.7 - 11-Mar-21</h4>
+<ul>
+	<li>Updated Jetpack compatibility with stats counter.</li>
+</ul>
+<h4>CMP 4.0.6 - 10-Mar-21</h4>
+<ul>
+	<li>Removed PHP notice.</li>
+</ul>
+
+<h4>CMP 4.0.5 - 09-Mar-21</h4>
+<ul>
+	<li>Added compatibility with JetPack stats.</li>
+	<li>WordPres 4.7 compatibility.</li>
+</ul>
+
+<h4>CMP 4.0.4 - 01-Mar-21</h4>
+<ul>
+	<li>Updated JS subscribe function to accept plus characters in email addresses.</li>
+</ul>
+
+<h4>CMP 4.0.3 - 19-Feb-21</h4>
+<ul>
+	<li>Updated Unsplash Image preview size to match UI size.</li>
+	<li>Change verify email function from wp_email to FILTER_VALIDATE_EMAIL filter.</li>
+	<li>Changed Countdown Default background image to match it's thumbnail.</li>
+</ul>
+<h4>CMP 4.0.2 - 17-Feb-21</h4>
+<ul>
+	<li>Resolved PHP notice error on subscribe form.</li>
+</ul>
+
+<h4>CMP 4.0.1 - 16-Feb-21</h4>
+<ul>
+	<li>Resolved Cookie Notice compatibility causing errors after Cookie Notice latest update.</li>
+</ul>
+<h4>CMP 4.0.0 - 15-Feb-21</h4>
+<ul>
+	<li>New CMP Theme: Titan.</li>
+	<li>Added new settings for Popup window with email subscription.</li>
+	<li>Added notification email option when a customer subscribes.</li>
+</ul>
+
+<h4>CMP 3.9.8 - 01-Feb-21</h4>
+<ul>
+	<li>Resolved issue with bypassing WP JSON api on admin pages.</li>
+</ul>
+<h4>CMP 3.9.7 - 07-Jan-21</h4>
+<ul>
+	<li>Resolved PHP Warning when "HTTP_HOST" array key was not present. - @seath thanks for reporting it.</li>
+	<li>Added support for Litespeed Cache optimization plugin. - requested by @artgoddess</li>
+	<li>New option to allow or block RSS feed and REST API - requested by @artgoddess</li>
+</ul>
+
+<h4>CMP 3.9.6 - 07-Jan-21</h4>
+<ul>
+	<li>Resolved issue with displaying Language Switcher even with settings set to off if WPML plugin was enabled.</li>
+</ul>
+<h4>CMP 3.9.5 - 30-Dec-20</h4>
+<ul>
+	<li>Resolved issue with not displaying RSS feed icon</li>
+</ul>
+<h4>CMP 3.9.4 - 30-Dec-20</h4>
+<ul>
+	<li>New Social Icon: RSS Feed</li>
+	<li>Updated NiteoThemes Logo</li>
+</ul>
+
+<h4>CMP 3.9.3 - 17-Dec-20</h4>
+<ul>
+	<li>New CMP Theme: Saturn</li>
+</ul>
+
+== Changelog ==
+<h4>CMP 3.9.2 - 28-Nov-20</h4>
+<ul>
+	<li>Resolved issue with fatal error on website./li>
+</ul>
+<h4>CMP 3.9.1 - 28-Nov-20</h4>
+<ul>
+	<li>Resolved issue with not saving Social Icons settings./li>
+</ul>
+<h4>CMP 3.9.0 - 27-Nov-20</h4>
+<ul>
+	<li>Added compatibility with Weglot plugin./li>
+	<li>Added Goodreads social icon to social settings./li>
+	<li>WordPress 5.6 compatibility./li>
+</ul>
+<h4>CMP 3.8.9 - 02-Nov-20</h4>
+<ul>
+	<li>Resolved issue when translation settings of "You must agree with our Terms and Conditions." and "Oops! Email is empty." messages could not be translated./li>
+</ul>
+<h4>CMP 3.8.8 - 14-Oct-20</h4>
+<ul>
+	<li>New CMP Theme: Scout</li>
+	<li>Added new subscribe error messages - when there is no email inserted and GDPR checkbox not checked.</li>
+</ul>
+<h4>CMP 3.8.7 - 04-Oct-20</h4>
+<ul>
+	<li>Resolved issue with confict between CMP and WooCommerce Order Status Manager when using Font Awesome icons. Thanks to @swiss13 for reporting this and helping us to resolve it.</li>
+</ul>
+
+<h4>CMP 3.8.6 - 09-Sept-20</h4>
+<ul>
+	<li>Resolved PHP notices generated by WPML Language Switcher if there are not languages configured in WPML.</li>
+</ul>
+
+<h4>CMP 3.8.5 - 01-Sept-20</h4>
+<ul>
+	<li>New CMP Theme - Atlas! Check it out.</li>
+	<li>Updated icons to use Font Awesome 5.</li>
+	<li>Added Discord Social Icon.</li>
+</ul>
+
+<h4>CMP 3.8.4 - 13-Aug-20</h4>
+<ul>
+	<li>Resolved issue with not updating Social Icon URL after WordPress update 5.5</li>
+</ul>
+
+<h4>CMP 3.8.3 - 05-Aug-20</h4>
+<ul>
+	<li>Resolved bug in Typography settings when font variants did not load correctly.</li>
+	<li>Updated compatibility with Cookie Notice plugin.</li>
+</ul>
+
+<h4>CMP 3.8.2 - 03-Aug-20</h4>
+<ul>
+	<li>Small UI typography changes.</li>
+	<li>Import / Export function works with Favicon image correctly now.</li>
+	<li>Compatibility with WordPress version 5.5</li>
+</ul>
+
+<h4>CMP 3.8.1 - 16-July-20</h4>
+<ul>
+	<li>Resolved UI issue with multiple social media icons.</li>
+</ul>
+
+<h4>CMP 3.8 - 16-July-20</h4>
+<ul>
+	<li>Changed default GDPR checkbox state to unchecked as suggested by Thomas Clausen (@tntc1978)</li>
+	<li>Added Copy to Clipboard button for Bypass URL.</li>
+	<li>Updated WhatsApp social icon URL to work on IOS, reported by @hideki1991</li>
+	<li>Updated YouTube icon and few UI updates, thanks to @duber777</li>
+	<li>Tighten security for few AJAX functions.</li>
+</ul>
+
+<h4>CMP 3.7.9 - 30-Jun-20</h4>
+<ul>
+	<li>Updated WPML compatibility - replaced deprecated WPML functions with new equivalents.</li>
+</ul>
+
+<h4>CMP 3.7.8 - 27-Jun-20</h4>
+<ul>
+	<li>Security update resolving few small security issues.</li>
+	<li>Updated code to disable CMP mode for Elementor and Divi add-ons by expired counter.</li>
+</ul>
+
+<h4>CMP 3.7.7 - 02-Jun-20</h4>
+<ul>
+	<li>New Coming Soon theme: Mosaic!</li>
+	<li>New option to disable or enable compatibility with Cookie notice plugin.</li>
+</ul>
+<h4>CMP 3.7.6 - 14-May-20</h4>
+<ul>
+	<li>New option to display checkbox for Subscribe form GDPR message.</li>
+	<li>Compatibility added with 3rd party plugin Cookie Notice.</li>
+	<li>Resolved issue with clearing cache and Coming Soon mode disabling by expired counter. @leighjones123 thanks for your investigation and input!</li>
+</ul>
+
+<h4>CMP 3.7.5.1 - 11-May-20</h4>
+<ul>
+	<li>Resolved issue with Construct theme background image.</li>
+	<li>New option to set custom Logo link URL - suggested by @ct001</li>
+	<li>Resolved issue with Google fonts not loading.</li>
+</ul>
+<h4>CMP 3.7.5 - 09-May-20</h4>
+<ul>
+	<li>Added Multilanguage functionality via Polylang and WPML support.</li>
+</ul>
+
+<h4>CMP 3.7.4.3 - 22-April-20</h4>
+<ul>
+	<li>Added support to upload custom images for mobile devices.</li>
+</ul>
+
+<h4>CMP 3.7.4.2 - 19-April-20</h4>
+<ul>
+	<li>Added support for WP Optimize cache.</li>
+	<li>New Advanced settings to disable automatic paragraphs - wpautop() - in the content editor.</li>
+	<li>Some minor UI changes - new descriptions and hints added.</li>
+</ul>
+
+<h4>CMP 3.7.4.1 - 14-April-20</h4>
+<ul>
+	<li>Resolved issue with missing submit button and double content editor in some cases.</li>
+</ul>
+
+<h4>CMP 3.7.4 - 13-April-20</h4>
+<ul>
+	<li>CMP Headliner Theme</li>
+</ul>
+
+<h4>CMP 3.7.3 - 08-April-20</h4>
+<ul>
+	<li>CMP Elementor Add-on released.</li>
+	<li>New Countdown action: Hide Counter</li>
+</ul>
+
+<h4>CMP 3.7.2.1 - 29-Mar-20</h4>
+<ul>
+	<li>Bug fix to repair niteothemes.com licensing server.</li>
+
+</ul>
+<h4>CMP 3.7.2 - 29-Mar-20</h4>
+<ul>
+	<li>New Feature: Display login button on Coming Soon pages to navigate to login WordPress URL.</li>
+	<li>Change email notification flag from set_transient to update_option since it's not working properly for some users using caching plugins.</li>
+	<li>Added Advanced Tab to Basic Settings for a faster navigation.</li>
+</ul>
+
+<h4>CMP 3.7.1 - 12-Mar-20</h4>
+<ul>
+	<li>Introducing CMP & Divi Integration!</li>
+	<li>Compatibility with WordPres 5.4</li>
+</ul>
+
+<h4>CMP 3.7.0 - 05-Mar-20</h4>
+<ul>
+	<li>New CMP Theme: Thor!</li>
+	<li>Google Recaptcha integration for CMP Subscribe feature. Reported by @n10s, thanks!</li>
+	<li>Resolved issue with blurred Unsplash images on mobile devices. Great feature requested by @lchikamoto</li>
+</ul>
+
+<h4>CMP 3.6.15 - 19-Feb-20</h4>
+<ul>
+	<li>Resolved bug with Heading animation settings.</li>
+</ul>
+
+<h4>CMP 3.6.14 - 07-Feb-20</h4>
+<ul>
+	<li>CMP Redirect mode now works as expected together with Bypass URL.</li>
+	<li>Resolved few unresolved PHP notices. @wecodify thanks!</li>
+</ul>
+
+
+<h4>CMP 3.6.13 - 09-Jan-20</h4>
+<ul>
+	<li>Background YouTube video now supports starting time parameter.</li>
+</ul>
+
+<h4>CMP 3.6.12 - 08-Jan-20</h4>
+<ul>
+	<li>Resolved issue with spamming emails about expired Countdown Timer.</li>
+	<li>Added 100% compatibility with WPS Hide Login plugin.</li>
+	<li>Added Activate button to installed CMP themes to resolve issue that in some cases the toolbar buttons on thumbnail hover did not display correctly.</li>
+</ul>
+
+<h4>CMP 3.6.11 - 30-Dec-19</h4>
+<ul>
+	<li>WordPress Ajax URL added to Whitelist.</li>
+</ul> 
+
+<h4>CMP 3.6.10 - 30-Dec-19</h4>
+<ul>
+	<li>After recieveing few complaints that last update locked out admin screens, wp-admin.php has been whitelisted without home_url in a case WordPress URLs misconfiguration.</li>
+</ul> 
+
+<h4>CMP 3.6.9 - 29-Dec-19</h4>
+<ul>
+	<li>Enhanced Blacklist and Whitelist feature to support URL parameters.</li>
+	<li>Added support for custom login URL.</li>
+	<li>Fixed CSS styles to load correctly on translated admin pages.</li>
+</ul> 
+
+<h4>CMP 3.6.8 - 16-Dec-19</h4>
+<ul>
+	<li>To Celebrate Winter Time we added a beautiful Snowing Effect!</li>
+	<li>Admin Ajax is Whitelisted automatically now. That should resolve issues with some 3rd party plugins requiring Ajax.</li>
+</ul> 
+
+<h4>CMP 3.6.7 - 21-Nov-19</h4>
+<ul>
+	<li>Resolved issue with gradient background not displaying correctly in admin settings for Countdown theme. Thanks @isaacmuniz for letting us know!</li>
+</ul> 
+
+<h4>CMP 3.6.6 - 09-Nov-19</h4>
+<ul>
+	<li>Another new CMP Theme - Delta!</li>
+	<li>Resolved stying issue with Custom CSS editor. Thanks to @mariobeach for reporting it!</li>
+</ul> 
+
+<h4>CMP 3.6.5 - 28-Oct-19</h4>
+<ul>
+	<li>MailOPtin plugin integration.</li>
+	<li>Added compatibility with WordPress 5.3 release.</li>
+</ul> 
+
+<h4>CMP 3.6.4 - 14-Oct-19</h4>
+<ul>
+	<li>Resolved persiting bug with http string added in social media links icons.</li>
+	<li>New Advanced option to choose between CMP Top Bar layouts - full and compact.</li>
+	<li>Slightly redesigned CMP Settings admin screen.</li>
+</ul> 
+
+<h4>CMP 3.6.3 - 11-Oct-19</h4>
+<ul>
+	<li>Updated URL attribute for Email social network to resolve issue with outputed http string.</li>
+</ul> 
+
+<h4>CMP 3.6.2 - 09-Oct-19</h4>
+<ul>
+	<li>New CMP Theme Libra!</li>
+	<li>Updated social networks names with correct letter capitalization.</li>
+	<li>Removed Google+ from social networks.</li>
+</ul> 
+
+<h4>CMP 3.6.1 - 26-Sept-19</h4>
+<ul>
+	<li>Changes in Custom Analytics code: it can contain any Javascript code now. It also requires code wrapped in '<script>' tags. Make sure to test your analytics after this update.</li>
+	<li>Updated YouTube fullscreen background video to hide video title correctly. Thanks to @theking007</li>
+</ul>
+
+<h4>CMP 3.6 - 26-Aug-19</h4>
+<ul>
+	<li>Added new Subscribe integration with Mailster premium WordPress plugin.</li>
+	<li>New settings to enable or disable email notifications for countdown expiration and CMP status change under Advanced settings. Advised by @iclicknz.</li>
+	<li>New Settings to enable or disable background video autolooping - requested by @aetasserenus.</li>
+	<li>Removed PHP noticed from niteo-cmp.php file on line 781 - noticed by @scarpinoc.</li>
+</ul>
+
+<h4>CMP 3.5.9 - 05-Aug-19</h4>
+<ul>
+	<li>Resolved issue with CF7 integration.</li>
+</ul>
+
+<h4>CMP 3.5.8 - 02-Aug-19</h4>
+<ul>
+	<li>Added new Subscribe integration with MailPoet WordPress plugin.</li>
+	<li>Minor tweaks of Subscribe process.</li>
+	<li>Updated scripts to support latest version of Contact Form 7 plugin.</li>
+</ul>
+
+<h4>CMP 3.5.7 - 11-Jul-19</h4>
+<ul>
+	<li>New Theme - Tempie - great for a small maintenance!</li>
+	<li>Resolved few PHP Notices with PHP debug - thanks to @scarpinoc for a notice!</li>
+	<li>Added Recaptcha support for Contact Form 7 subscribe forms - thanks to @sprockettechweb!</li>
+</ul>
+
+<h4>CMP 3.5.6 - 22-Jun-19</h4>
+<ul>
+	<li>New feature - CMP Import and Export! You can now import/export/backup CMP Settings under CMP Advanced submenu!</li>
+	<li>Added Support Headers and Footers plugin and SimpleAnalytics plugin!</li>
+	<li>Redesigned CMP Advanced Menu!</li>
+</ul>
+
+<h4>CMP 3.5.5 - 13-Jun-19</h4>
+<ul>
+	<li>YouTube brand name corrected - @khpro!</li>
+</ul>
+
+<h4>CMP 3.5.4 - 12-Jun-19</h4>
+<ul>
+	<li>Resolved issue with SEO image not properly set for Open Graph Protocol - thanks to @jeegrobot!</li>
+</ul>
+
+<h4>CMP 3.5.3 - 09-Jun-19</h4>
+<ul>
+	<li>Fixed broken templates preview links</li>
+</ul>
+
+<h4>CMP 3.5.2 - 05-Jun-19</h4>
+<ul>
+	<li>Minor internal changes..</li>
+</ul>
+
+
+<h4>CMP 3.5.1 - 30-May-19</h4>
+<ul>
+	<li>Added mimes filter to alllow custom fonts to upload via media library.</li>
+</ul>
+
+<h4>CMP 3.5 - 29-May-19</h4>
+<ul>
+	<li>Beautiful new CMP Theme: TimeX!</li>
+	<li>New awesome feature: possibility to use custom fonts!</li>
+	<li>New layout of Font customization for better preview - it is visible even on smaller screens now.</li>
+	<li>Font Family is loaded and displayed on hover instead of click-selection from dropdown fonts list.</li>
+	<li>Updated PO/MO translation files to include new translation strings which came with few lasts updates.</li>
+</ul>
+
+<h4>CMP 3.4.10 - 08-May-19</h4>
+<ul>
+	<li>Resolved issue with missing styles for topbar under theme preview. Caused by last update..sorry guys</li>
+</ul>
+
+<h4>CMP 3.4.9 - 08-May-19</h4>
+<ul>
+	<li>Resolved conflict with WP Bakery builder - thanks to @7dotmarketing!</li>
+	<li>Resolved sytling conflict with Proxy & VPN blocker plugin - thanks to EU Zheninjas!</li>
+</ul>
+
+<h4>CMP 3.4.8 - 07-May-19</h4>
+<ul>
+	<li>New CMP Theme: Ares! Check it out guys.</li>
+	<li>New wp.org plugin screenshots.</li>
+	<li>Minor tweaks and bug fixes in the code.</li>
+</ul>
+
+<h4>CMP 3.4.7 - 16-April-19</h4>
+<ul>
+	<li>Resolved issue with re-enabling the Whitelist if Blacklist was set when saving basic settings in some specific cases. Big thanks to Linus for noticing!</li>
+	<li>Hide CMP Bundle banner if CMP Theme Manager is intalled</li>
+</ul>
+
 <h4>CMP 3.4.6 - 15-April-19</h4>
 <ul>
 	<li>Changed required user capatibility to access CMP Settings page to resolve issue with local admin on multisite installations.</li>

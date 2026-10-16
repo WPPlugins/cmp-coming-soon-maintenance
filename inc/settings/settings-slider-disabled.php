@@ -1,7 +1,7 @@
 <?php 
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 ?>
-<div class="table-wrapper content slider wrapper-disabled">
+<div class="table-wrapper theme-setup slider wrapper-disabled closed">
 	<h3><?php _e('Image Slider Setup', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="theme-setup slider">
 		<tr>
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 			</th>
 
 			<td id="slider-disabled">
-				<p><?php _e('Slider settings is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
+				<p><?php _e('Slider settings is disabled or is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
 			</td>
 
 	</table>

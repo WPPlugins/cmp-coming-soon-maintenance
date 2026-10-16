@@ -32,7 +32,8 @@ if ( ! class_exists( 'cmp_render_settings' ) ) {
 
             <tr><th>
                 <p class="cmp-submit">
-                    <input type="submit" name="submit" class="button cmp-button submit" value="<?php _e('Save All Changes', 'cmp-coming-soon-maintenance'); ?>" form="csoptions"/>
+                    <?php wp_nonce_field('save_options','save_options_field'); ?>
+                    <input type="submit" name="submit" class="button cmp-button submit" value="<?php _e('Save All Changes', 'cmp-coming-soon-maintenance'); ?>" id="submitChanges" />
                 </p>
             </th></tr>
 

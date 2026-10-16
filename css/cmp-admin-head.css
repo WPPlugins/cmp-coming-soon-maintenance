@@ -1,4 +1,4 @@
-/* #wpadminbar ul li#wp-admin-bar-cmp-admin-notice{background:#2c3e50;} */
+#wpadminbar ul li#wp-admin-bar-cmp-admin-notice{background:#2c3e50;}
 
 #toplevel_page_cmp-settings img {
   max-width: 20px!important;
@@ -21,7 +21,7 @@
 #wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-wrapper {
   display: inline-block;
 }
-#wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar {
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle {
     cursor: pointer;
     display: inline-block;
     position: relative;
@@ -35,7 +35,7 @@
     border: none;
 }
 
-#wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar:before, #wpadminbar #cmp-toggle-adminbar:after {
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle:before, #wpadminbar .toggle:after {
     position: absolute;
     line-height: 32px;
     font-size: 11px;
@@ -52,42 +52,49 @@
     display: inline-block;
     position: relative;
     z-index: 1;
-    background: #e63946;
+    background: #c0392b;
     width: 40px;
     height: 20px;
     top: 5px;
     left: 5px;
-    border-radius: 3px;
     -webkit-transition: all 200ms ease-in-out;
     transition: all 200ms ease-in-out;
     -webkit-transform: translateX(0px);
     transform: translateX(0px);
 }
 
-#wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar.status-1 .toggle_handler {
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-checkbox:checked + .toggle .toggle_handler {
     -webkit-transform: translateX(40px);
     transform: translateX(40px);
-    background: #2d936c;
+    background: #27ae60;
+}
+
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-wrapper:hover .toggle_handler {
+  background: #e74c3c;
+}
+
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-wrapper:hover .toggle-checkbox:checked + .toggle .toggle_handler {
+  background: #2ecc71;
 }
 
 
-#wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar:before {
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle:before {
     content: "OFF";
     left: 15px;
     color: #ffffff;
 }
 
-#wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar:after {
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle:after {
     content: "ON";
     right: 16px;
     color: #ffffff;
 }
 
-#wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar.status-1:before {
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-checkbox:checked + .toggle:before {
     color: #ffffff;
 }
 
-#wpadminbar #wp-admin-bar-cmp-admin-notice #cmp-toggle-adminbar.status-1:after {
+#wpadminbar #wp-admin-bar-cmp-admin-notice .toggle-checkbox:checked + .toggle:after {
     color: #ffffff;
 }
 

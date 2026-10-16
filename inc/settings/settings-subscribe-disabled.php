@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 ?>
 
-<div class="table-wrapper content wrapper-disabled" id="subscribe-section">
+<div class="table-wrapper content wrapper-disabled closed" id="subscribe-section">
 	<h3><?php _e('Subscribe Form', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="content">
 	<tbody>
@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 				</legend>
 
 				<p>
-					<label title="CMP Subscribe Form">
-					 	<input disabled type="radio" name="niteoCS_subscribe_type" value="2">&nbsp;<?php _e('CMP Subscribe Form', 'cmp-coming-soon-maintenance');?>
+					<label title="Niteo Subscribe">
+					 	<input disabled type="radio" name="niteoCS_subscribe_type" value="2">&nbsp;<?php _e('Niteo Subscribe', 'cmp-coming-soon-maintenance');?>
 					</label>
 				</p>
 
@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 		</th>
 
 		<td id="subscribe-disabled">
-			<p><?php _e('Subscribe Form is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
+			<p><?php _e('Subscribe Form is disabled or is not supported by selected Theme.', 'cmp-coming-soon-maintenance');?></p>
 		</td>
 
 	</tbody>

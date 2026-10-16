@@ -1,7 +1,7 @@
 jQuery(document).ready(function($){
 
-	headingVariant = jQuery('.cmp-coming-soon-maintenance .headings-google-font-variant').val();
-	contentVariant = jQuery('.cmp-coming-soon-maintenance .content-google-font-variant').val();
+	headingVariant = jQuery('.headings-google-font-variant').val();
+	contentVariant = jQuery('.content-google-font-variant').val();
 
 	fontVariant = function( variant ) {
 		switch(variant) {
@@ -71,11 +71,12 @@ jQuery(document).ready(function($){
 	}
 
 	var heading_font = fonts.google.filter(function (element) { 
-	    return element.id === jQuery('.cmp-coming-soon-maintenance .headings-google-font option:selected').val();
+	    return element.id === jQuery('.headings-google-font option:selected').val();
 	});
 
+
 	var content_font = fonts.google.filter(function (element) { 
-	    return element.id === jQuery('.cmp-coming-soon-maintenance .content-google-font option:selected').val();
+	    return element.id === jQuery('.content-google-font option:selected').val();
 	});
 
 	if (heading_font.length) {
@@ -93,24 +94,24 @@ jQuery(document).ready(function($){
 
 
 	// ini select2 
-	$HeadingFont = jQuery( '.cmp-coming-soon-maintenance .headings-google-font' ).select2({
+	$HeadingFont = jQuery( '.headings-google-font' ).select2({
 		data: fonts.google,
 		width: '100%',
 	});
 
 	// ini select2 
-	$contentFont = jQuery( '.cmp-coming-soon-maintenance .content-google-font' ).select2({
+	$contentFont = jQuery( '.content-google-font' ).select2({
 		data: fonts.google,
 		width: '100%',
 	});
 
 	// ini select2 
-	$HeadingFontVariant = jQuery('.cmp-coming-soon-maintenance .headings-google-font-variant').select2({
+	$HeadingFontVariant = jQuery('.headings-google-font-variant').select2({
 		data: heading_font_variant,
 	})
 
 	// ini select2 
-	$contentFontVariant = jQuery('.cmp-coming-soon-maintenance .content-google-font-variant').select2({
+	$contentFontVariant = jQuery('.content-google-font-variant').select2({
 		data: content_font_variant,
 	})
 
@@ -231,7 +232,7 @@ jQuery(document).ready(function($){
 		
 	});
 
-	jQuery('.cmp-coming-soon-maintenance .font-selector input[type=range]').on('input', function () {
+	jQuery('.font-selector input[type=range]').on('input', function () {
 		var type = jQuery(this).data('type');
 		var css = jQuery(this).data('css');
 		var value = jQuery(this).val();

@@ -3,7 +3,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 
 ?>
 <tr>
-	<th><?php _e('Social Icons Location', 'cmp-coming-soon-maintenance');?></th>
+	<th><h4><?php _e('Social Icons Location', 'cmp-coming-soon-maintenance');?></h4></th>
 	<td>
 		<fieldset>
 			<select name="niteoCS_social_location">

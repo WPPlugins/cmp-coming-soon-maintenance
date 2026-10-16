@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 	<h3><?php _e('Customize Colors', 'cmp-coming-soon-maintenance');?></h3>
 	<table class="theme-setup">
 	<tr>
-		<th><?php _e('Active Color', 'cmp-coming-soon-maintenance');?></th>
+		<th><h4><?php _e('Active Color', 'cmp-coming-soon-maintenance');?></h4></th>
 		<td>
 			<fieldset>
 				<input type="text" name="niteoCS_active_color_<?php echo esc_attr($themeslug);?>" id="niteoCS_active_color" value="<?php echo esc_attr( $active_color); ?>" data-default-color="#f37004" class="regular-text code"><br>
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 	</tr>
 
 	<tr>
-		<th><?php _e('Font Color', 'cmp-coming-soon-maintenance');?></th>
+		<th><h4><?php _e('Font Color', 'cmp-coming-soon-maintenance');?></h4></th>
 		<td>
 			<fieldset>
 				<input type="text" name="niteoCS_font_color_<?php echo esc_attr($themeslug);?>" id="niteoCS_font_color" value="<?php echo esc_attr( $font_color); ?>" data-default-color="#686868" class="regular-text code"><br>
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 	</tr>
 
 	<tr>
-		<th><?php _e('Background Color', 'cmp-coming-soon-maintenance');?></th>
+		<th><h4><?php _e('Background Color', 'cmp-coming-soon-maintenance');?></h4></th>
 		<td>
 			<fieldset>
 				<input type="text" name="niteoCS_background_color_<?php echo esc_attr($themeslug);?>" id="niteoCS_background_color" value="<?php echo esc_attr( $background_color); ?>" data-default-color="#ffffff" class="regular-text code"><br>
@@ -34,7 +34,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 	</tr>
 
 	<tr>
-		<th><?php _e('Social Background Color', 'cmp-coming-soon-maintenance');?></th>
+		<th><h4><?php _e('Social Background Color', 'cmp-coming-soon-maintenance');?></h4></th>
 		<td>
 			<fieldset>
 				<input type="text" name="niteoCS_social_background_color_<?php echo esc_attr($themeslug);?>" id="niteoCS_social_background_color" value="<?php echo esc_attr( $social_background_color ); ?>" data-default-color="#f8f8f8" class="regular-text code"><br>
